@@ -1,0 +1,281 @@
+{
+ "nodos-tarjetas": {
+  "origen": "medios-nodos",
+  "w": 1100,
+  "h": 782,
+  "x": 49.06,
+  "y": 19.73,
+  "ancho": 32.57,
+  "alto": 33.26
+ },
+ "buscador-ctrl-k": {
+  "origen": "vincular-drag",
+  "w": 1005,
+  "h": 90,
+  "x": 63.09,
+  "y": 0.29,
+  "ancho": 26.25,
+  "alto": 2.94
+ },
+ "ribbon-areas": {
+  "origen": "ribbon",
+  "w": 1100,
+  "h": 127,
+  "x": 0.0,
+  "y": 0.0,
+  "ancho": 78.62,
+  "alto": 15.37
+ },
+ "barra-estado": {
+  "origen": "backups",
+  "w": 1100,
+  "h": 41,
+  "x": 0.0,
+  "y": 96.53,
+  "ancho": 65.2,
+  "alto": 3.47
+ },
+ "tn-kpis": {
+  "origen": "tiendanube-dashboard",
+  "w": 1212,
+  "h": 180,
+  "x": 1.57,
+  "y": 17.67,
+  "ancho": 95.36,
+  "alto": 20.52
+ },
+ "tn-autosync": {
+  "origen": "tiendanube-dashboard",
+  "w": 1100,
+  "h": 387,
+  "x": 46.42,
+  "y": 49.03,
+  "ancho": 48.78,
+  "alto": 24.86
+ },
+ "tn-tarjetas": {
+  "origen": "tiendanube-grilla",
+  "w": 1100,
+  "h": 563,
+  "x": 18.43,
+  "y": 12.11,
+  "ancho": 46.27,
+  "alto": 33.86
+ },
+ "tn-categorias": {
+  "origen": "tiendanube-grilla",
+  "w": 642,
+  "h": 765,
+  "x": 0.63,
+  "y": 8.97,
+  "ancho": 16.78,
+  "alto": 28.59
+ },
+ "tn-filtros": {
+  "origen": "tiendanube-grilla",
+  "w": 1100,
+  "h": 42,
+  "x": 37.65,
+  "y": 4.04,
+  "ancho": 62.35,
+  "alto": 3.36
+ },
+ "ml-estados": {
+  "origen": "meli-listado",
+  "w": 1100,
+  "h": 403,
+  "x": 0.78,
+  "y": 21.51,
+  "ancho": 59.81,
+  "alto": 27.37
+ },
+ "ml-precio": {
+  "origen": "meli-listado",
+  "w": 1100,
+  "h": 1100,
+  "x": 62.94,
+  "y": 54.74,
+  "ancho": 34.4,
+  "alto": 43.01
+ },
+ "reglas-tabla": {
+  "origen": "reglas",
+  "w": 1100,
+  "h": 445,
+  "x": 0.78,
+  "y": 7.32,
+  "ancho": 57.21,
+  "alto": 33.22
+ },
+ "prov-tarjetas": {
+  "origen": "proveedores",
+  "w": 1100,
+  "h": 223,
+  "x": 1.72,
+  "y": 24.44,
+  "ancho": 73.34,
+  "alto": 18.57
+ },
+ "drag-linea": {
+  "origen": "vincular-drag",
+  "w": 1100,
+  "h": 464,
+  "x": 23.51,
+  "y": 38.65,
+  "ancho": 47.41,
+  "alto": 24.95
+ },
+ "vinc-criterios": {
+  "origen": "vinculacion-inteligente",
+  "w": 1240,
+  "h": 213,
+  "x": 0.94,
+  "y": 11.82,
+  "ancho": 97.56,
+  "alto": 23.99
+ },
+ "vinc-reglas": {
+  "origen": "vinculacion-inteligente",
+  "w": 1240,
+  "h": 65,
+  "x": 0.94,
+  "y": 86.15,
+  "ancho": 97.56,
+  "alto": 7.32
+ },
+ "pedidos-estados": {
+  "origen": "pedidos",
+  "w": 1100,
+  "h": 505,
+  "x": 0.0,
+  "y": 16.22,
+  "ancho": 48.11,
+  "alto": 32.44
+ },
+ "pedidos-total": {
+  "origen": "pedidos",
+  "w": 1005,
+  "h": 156,
+  "x": 49.29,
+  "y": 4.63,
+  "ancho": 26.42,
+  "alto": 6.03
+ },
+ "rma-equipo": {
+  "origen": "rma",
+  "w": 1255,
+  "h": 140,
+  "x": 0.78,
+  "y": 22.85,
+  "ancho": 98.12,
+  "alto": 15.61
+ },
+ "rma-repuestos": {
+  "origen": "rma",
+  "w": 1255,
+  "h": 385,
+  "x": 0.78,
+  "y": 51.84,
+  "ancho": 98.12,
+  "alto": 42.92
+ },
+ "eisen-cuadrante": {
+  "origen": "eisenhower",
+  "w": 1100,
+  "h": 437,
+  "x": 0.78,
+  "y": 12.92,
+  "ancho": 49.26,
+  "alto": 28.09
+ },
+ "eisen-barra": {
+  "origen": "eisenhower",
+  "w": 1260,
+  "h": 68,
+  "x": 0.78,
+  "y": 4.49,
+  "ancho": 98.51,
+  "alto": 7.64
+ },
+ "pub-pieza": {
+  "origen": "publicitus",
+  "w": 1100,
+  "h": 1938,
+  "x": 52.12,
+  "y": 9.53,
+  "ancho": 31.58,
+  "alto": 79.6
+ },
+ "pub-herramientas": {
+  "origen": "publicitus",
+  "w": 1100,
+  "h": 142,
+  "x": 0.78,
+  "y": 29.37,
+  "ancho": 35.27,
+  "alto": 6.5
+ },
+ "redes-ribbon": {
+  "origen": "ribbon",
+  "w": 1100,
+  "h": 176,
+  "x": 0.0,
+  "y": 5.35,
+  "ancho": 36.95,
+  "alto": 10.03
+ },
+ "back-kpis": {
+  "origen": "backups",
+  "w": 1100,
+  "h": 108,
+  "x": 34.56,
+  "y": 5.38,
+  "ancho": 64.02,
+  "alto": 8.96
+ },
+ "back-componentes": {
+  "origen": "backups",
+  "w": 1100,
+  "h": 443,
+  "x": 2.36,
+  "y": 36.95,
+  "ancho": 54.99,
+  "alto": 31.58
+ },
+ "back-crear": {
+  "origen": "backups",
+  "w": 1100,
+  "h": 240,
+  "x": 61.12,
+  "y": 77.27,
+  "ancho": 36.76,
+  "alto": 11.42
+ },
+ "back-presets": {
+  "origen": "backups",
+  "w": 1100,
+  "h": 139,
+  "x": 2.36,
+  "y": 25.98,
+  "ancho": 55.77,
+  "alto": 10.08
+ },
+ "integ-lista": {
+  "origen": "db-integridad",
+  "w": 1100,
+  "h": 498,
+  "x": 0.79,
+  "y": 14.61,
+  "ancho": 50.47,
+  "alto": 32.58
+ },
+ "integ-botones": {
+  "origen": "db-integridad",
+  "w": 1100,
+  "h": 99,
+  "x": 53.23,
+  "y": 88.54,
+  "ancho": 45.35,
+  "alto": 5.84
+ }
+}

@@ -12,3 +12,13 @@ Para agregar un producto: crear su carpeta con `index.html`, sumar la tarjeta en
 y volver a poner la franja al pie.
 
 San Martín de los Andes, Argentina
+
+## MAGNETO: subpáginas de funciones
+
+`magneto/` tiene cinco subpáginas (mostrador, tiendas-online, proveedores, taller-y-equipo, seguridad)
+con primeros planos de las capturas. Se generan con:
+
+    python _herramientas/magneto_recortes.py     # recortes en magneto/img/cerca/
+    python _herramientas/magneto_subpaginas.py   # páginas + tarjetas de la portada
+
+El texto de cada función está en `AREAS` dentro de `magneto_subpaginas.py`. El estilo compartido está en `magneto/estilo.css`.
