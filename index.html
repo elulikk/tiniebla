@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiniebla Studio · Apps, herramientas y juegos</title>
+<meta name="description" content="Tiniebla Studio: el software de elulikk. Sistemas para negocios, herramientas de escritorio, apps de celular y juegos, cada uno con su página.">
+<meta property="og:title" content="Tiniebla Studio">
+<meta property="og:description" content="Sistemas para negocios, herramientas, apps y juegos. Hecho en San Martín de los Andes.">
+<meta property="og:image" content="https://elulikk.github.io/tiniebla/marca/avatar-1024.png">
+<meta name="theme-color" content="#0B0A0D">
+<link rel="icon" type="image/png" sizes="32x32" href="marca/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="marca/favicon-48.png">
+<link rel="apple-touch-icon" href="marca/app-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0A0D; --bg2:#141218; --card:#18161C; --line:#2A2630;
+  --ink:#F2EDE4; --mut:#A59DAA; --red:#C61F2B; --red2:#E0343F;
+  --head:'Archivo Black','Arial Black',sans-serif; --body:'Archivo',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+nav{position:sticky;top:0;z-index:5;background:rgba(11,10,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+nav .brand{display:flex;align-items:center;margin-right:auto}
+nav .brand img{height:34px;width:auto;display:block}
+nav .links{display:flex;gap:18px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav .links a{text-decoration:none;color:var(--mut);font-size:.92rem;font-weight:500}
+nav .links a:hover{color:var(--ink)}
+
+.hero{position:relative;overflow:hidden;padding:72px 0 56px;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:auto -20% -60% auto;width:70vw;height:70vw;max-width:900px;max-height:900px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(198,31,43,.28),transparent);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center}
+.kicker{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red2);margin-bottom:14px}
+h1{font-family:var(--head);font-weight:400;font-size:clamp(2.4rem,6.6vw,4.6rem);line-height:1;letter-spacing:-.01em;margin:0 0 20px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--red2)}
+.lead{color:var(--mut);font-size:clamp(1.05rem,2vw,1.22rem);max-width:56ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--red)}
+.btn.primary{background:var(--red);color:var(--ink)}
+.btn:hover{filter:brightness(1.12)}
+.hero .dog{width:100%;height:auto;max-width:380px;justify-self:center;filter:drop-shadow(0 24px 60px rgba(198,31,43,.25))}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:34px;color:var(--mut);font-size:.92rem}
+.stats b{display:block;font-family:var(--head);font-weight:400;font-size:1.8rem;color:var(--ink);line-height:1.1}
+
+section.cat{padding:64px 0 8px}
+.cat-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:22px}
+h2{font-family:var(--head);font-weight:400;font-size:clamp(1.6rem,3.4vw,2.2rem);margin:0;line-height:1.1}
+h2 span{color:var(--red2)}
+.cat-head p{margin:0;color:var(--mut);max-width:52ch}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-4px);border-color:var(--red)}
+.cover{aspect-ratio:16/9;background:var(--bg2);overflow:hidden;position:relative}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .5s ease}
+.card:hover .cover img{transform:scale(1.04)}
+.cover.type{display:grid;place-items:center;background:
+  radial-gradient(120% 90% at 85% 110%,color-mix(in srgb,var(--c,#C61F2B) 55%,transparent),transparent 60%),
+  linear-gradient(160deg,#1d1a22,#0f0e12)}
+.cover.type span{font-family:var(--head);font-size:clamp(1.6rem,3.2vw,2.1rem);letter-spacing:.02em;color:var(--ink);text-shadow:0 4px 24px rgba(0,0,0,.6);padding:0 18px;text-align:center}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.card h3{font-family:var(--head);font-weight:400;font-size:1.35rem;margin:0;line-height:1.15}
+.card p{margin:0;color:var(--mut);font-size:.96rem}
+.go{margin-top:auto;padding-top:8px;font-weight:700;color:var(--red2);font-size:.92rem}
+.go::after{content:" →";transition:margin .2s}.card:hover .go::after{margin-left:4px}
+
+.about{margin:80px 0 0;padding:56px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.about .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px}
+.about h3{font-family:var(--head);font-weight:400;font-size:1.1rem;margin:0 0 6px;color:var(--ink)}
+.about p{margin:0;color:var(--mut);font-size:.95rem}
+
+footer{padding:40px 0 56px;color:var(--mut);font-size:.9rem;text-align:center}
+footer img{height:30px;width:auto;margin-bottom:14px;opacity:.9}
+footer a{color:var(--ink)}
+
+@media(max-width:820px){
+  .hero{padding:44px 0 40px}
+  .hero .wrap{grid-template-columns:1fr}
+  .hero .dog{max-width:170px;order:-1;justify-self:start}
+  nav .links{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="./" aria-label="Tiniebla Studio, inicio"><img src="marca/logo-horizontal-oscuro.svg" alt="Tiniebla Studio" width="106" height="34"></a>
+  <div class="links">
+    <a href="#negocio">Negocio</a>
+    <a href="#herramientas">Herramientas</a>
+    <a href="#apps">Apps</a>
+    <a href="#juegos">Juegos</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="kicker">Tiniebla Studio</span>
+    <h1>Software sólido por fuera, <em>buenísimo</em> por dentro.</h1>
+    <p class="lead">Sistemas para negocios, herramientas de escritorio, apps de celular y juegos. Cada uno hecho para gente común, rápido en el equipo real y con los datos en tu máquina.</p>
+    <div class="cta">
+      <a class="btn primary" href="#negocio">Ver los productos</a>
+      <a class="btn" href="https://github.com/elulikk">GitHub</a>
+    </div>
+    <div class="stats">
+      <div><b>13</b>productos</div>
+      <div><b>4</b>rubros</div>
+      <div><b>100%</b>en español</div>
+    </div>
+  </div>
+  <img class="dog" src="marca/perra-oscuro.svg" alt="Tiniebla, la perra negra del logo" width="380" height="387">
+</div></header>
+
+<main class="wrap">
+
+<section class="cat" id="negocio">
+  <div class="cat-head"><h2>Para tu <span>negocio</span></h2><p>Gestión, ventas y atención para comercios y servicios.</p></div>
+  <div class="grid">
+    <a class="card" href="magneto/">
+      <div class="cover"><img src="magneto/img/tiendanube-dashboard.webp" alt="" loading="lazy"></div>
+      <div class="body"><span class="tag">ERP de escritorio</span><h3>MAGNETO</h3>
+      <p>Mostrador, stock, caja, proveedores, servicio técnico, TiendaNube y Mercado Libre en un solo sistema.</p><span class="go">Conocer MAGNETO</span></div>
+    </a>
+    <a class="card" href="fixi/">
+      <div class="cover"><img src="fixi/img/01.jpg" alt="" loading="lazy"></div>
+      <div class="body"><span class="tag">Marketplace · Servicio técnico</span><h3>Fixi</h3>
+      <p>Contá qué se rompió y los técnicos de tu zona te ofertan precio, plazo y reputación.</p><span class="go">Conocer Fixi</span></div>
+    </a>
+    <a class="card" href="advanced-whatsapp/">
+      <div class="cover"><img src="advanced-whatsapp/screenshots/24.png" alt="" loading="lazy"></div>
+      <div class="body"><span class="tag">Escritorio y Android</span><h3>Advanced WhatsApp</h3>
+      <p>WhatsApp Desktop para Windows con resúmenes con IA, mensajes programados y notas de voz.</p><span class="go">Conocer Advanced WhatsApp</span></div>
+    </a>
+    <a class="card" href="excelcleaner/">
+      <div class="cover"><img src="excelcleaner/img/captura-resultado.png" alt="" loading="lazy"></div>
+      <div class="body"><span class="tag">Windows · Gratis</span><h3>Excel Reaper</h3>
+      <p>Adelgaza los Excel que pesan muchísimo o tardan en abrir. Sin instalar, sin tocar tu original.</p><span class="go">Conocer Excel Reaper</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="cat" id="herramientas">
+  <div class="cat-head"><h2><span>Herramientas</span> de taller</h2><p>Para servicio técnico y para quien desarrolla.</p></div>
+  <div class="grid">
+    <a class="card" href="inkoverflow/">
+      <div class="cover type" style="--c:#2f7bd8"><span>InkOverflow</span></div>
+      <div class="body"><span class="tag">Escritorio · Impresoras Epson</span><h3>InkOverflow</h3>
+      <p>Banco de trabajo para EcoTank por USB: almohadillas, limpieza, reseteo de contadores e informe en PDF.</p><span class="go">Conocer InkOverflow</span></div>
+    </a>
+    <a class="card" href="nodiscnolive/">
+      <div class="cover type" style="--c:#d8892f"><span>NoDiscNoLive</span></div>
+      <div class="body"><span class="tag">Escritorio · Windows</span><h3>NoDiscNoLive</h3>
+      <p>Diagnóstico de discos con las causas probables de la falla y un informe en PDF, en español.</p><span class="go">Conocer NoDiscNoLive</span></div>
+    </a>
+    <a class="card" href="mindweaver/">
+      <div class="cover type" style="--c:#8a4fd8"><span>MindWeaver</span></div>
+      <div class="body"><span class="tag">App web</span><h3>MindWeaver</h3>
+      <p>Mapas mentales para planificar proyectos y armar tutoriales, con asistente de IA y exportación a PDF.</p><span class="go">Conocer MindWeaver</span></div>
+    </a>
+    <a class="card" href="editron/">
+      <div class="cover type" style="--c:#2fb38a"><span>EdiTron</span></div>
+      <div class="body"><span class="tag">Desarrollo</span><h3>EdiTron</h3>
+      <p>Editor visual de package.json que además genera lo necesario para compilar apps de Google AI Studio en Windows.</p><span class="go">Conocer EdiTron</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="cat" id="apps">
+  <div class="cat-head"><h2>Apps de <span>celular</span></h2><p>Android primero, livianas y sin cuenta.</p></div>
+  <div class="grid">
+    <a class="card" href="anvil/">
+      <div class="cover"><img src="anvil/img/home.webp" alt="" loading="lazy"></div>
+      <div class="body"><span class="tag">Android · APK de 1,1 MB</span><h3>ANVIL</h3>
+      <p>Torneos, prácticas y juntadas de levantamiento olímpico, desde el celu.</p><span class="go">Conocer ANVIL</span></div>
+    </a>
+    <a class="card" href="mapworld/">
+      <div class="cover"><img src="mapworld/screenshots/10.webp" alt="" loading="lazy"></div>
+      <div class="body"><span class="tag">App web y Android</span><h3>MapWorld</h3>
+      <p>Dibujá o generá continentes y pueblos, o convertí una zona real del mundo en un mapa dibujado.</p><span class="go">Conocer MapWorld</span></div>
+    </a>
+  </div>
+</section>
+
+<section class="cat" id="juegos">
+  <div class="cat-head"><h2><span>Juegos</span> y experimentos</h2><p>Para jugar en el navegador o en la compu.</p></div>
+  <div class="grid">
+    <a class="card" href="fogata-master/">
+      <div class="cover"><img src="fogata-master/screenshots/16.webp" alt="" loading="lazy"></div>
+      <div class="body"><span class="tag">Navegador · Phaser 3</span><h3>Fogata Master</h3>
+      <p>Arrastrá la leña, encajala en la fogata y mirá cómo el calor hace crecer todo.</p><span class="go">Conocer Fogata Master</span></div>
+    </a>
+    <a class="card" href="into-the-void/">
+      <div class="cover"><img src="into-the-void/screenshots/1.webp" alt="" loading="lazy"></div>
+      <div class="body"><span class="tag">Navegador · Three.js</span><h3>Into the Void</h3>
+      <p>El sistema solar completo a escala real 1:1, con nave, planetas procedurales y atmósferas.</p><span class="go">Conocer Into the Void</span></div>
+    </a>
+    <a class="card" href="warmachine/">
+      <div class="cover type" style="--c:#C61F2B"><span>WARMACHINE</span></div>
+      <div class="body"><span class="tag">Godot 4</span><h3>WARMACHINE</h3>
+      <p>Shooter-RPG de plataformas en 2D con armas, enemigos e ítems definidos como datos.</p><span class="go">Conocer WARMACHINE</span></div>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<section class="about" aria-label="Cómo trabajamos"><div class="wrap">
+  <div><h3>A prueba de cualquiera</h3><p>Una cosa principal por pantalla, palabras simples y botones grandes.</p></div>
+  <div><h3>Nada se pierde</h3><p>Colas con reintento, guardado seguro y backups con un clic.</p></div>
+  <div><h3>Rápido en el equipo real</h3><p>Medido en un celu de gama media o una PC de oficina, no en la de desarrollo.</p></div>
+  <div><h3>Local primero</h3><p>Tus datos viven en tu máquina, salvo que haga falta otra cosa.</p></div>
+</div></section>
+
+<footer><div class="wrap">
+  <img src="marca/logo-horizontal-oscuro.svg" alt="Tiniebla Studio" width="94" height="30"><br>
+  Tiniebla Studio · hecho por <a href="https://github.com/elulikk">elulikk</a><br>
+  San Martín de los Andes, Argentina
+</div></footer>
+
+</body>
+</html>

@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAGNETO · El sistema que atrae todo tu negocio</title>
+<meta name="description" content="MAGNETO, el ERP de escritorio de MAGNUM: mostrador, stock, caja, proveedores, servicio técnico, TiendaNube y Mercado Libre en un solo sistema. Tus datos, en tu máquina, bajo tus reglas.">
+<meta property="og:title" content="MAGNETO · El sistema que atrae todo tu negocio">
+<meta property="og:description" content="Un solo sistema para el mostrador, el depósito, la caja y las tiendas online. Soberano: tus datos, tu base, tus reglas.">
+<meta property="og:image" content="img/tiendanube-grilla.webp">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" type="image/png" href="img/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#0b0d10;
+  --fondo-2:#111419;
+  --superficie:#161a20;
+  --superficie-2:#1d222a;
+  --borde:#262c36;
+  --borde-fuerte:#323a46;
+  --texto:#e9edf2;
+  --texto-2:#a7b0bd;
+  --texto-3:#6d7785;
+  --rojo:#e02b2b;
+  --rojo-suave:#ff5a4f;
+  --azul:#2457b8;
+  --azul-claro:#4f8cff;
+  --verde:#2ecc71;
+  --verde-app:#27ae60;
+  --ambar:#f5c518;
+  --violeta:#9b59b6;
+  --cian:#1fb6d6;
+  --radio:18px;
+  --sombra:0 30px 80px -20px rgba(0,0,0,.65);
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--fondo);color:var(--texto);
+  font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.6;overflow-x:hidden;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--rojo);color:#fff}
+.contenedor{width:min(1200px,100% - 32px);margin-inline:auto}
+.hero .contenedor>*,.recorrido-grilla>*,.filosofia-grilla>*,.panel-texto>*{min-width:0}
+
+/* ---------- Grano + rejilla de fondo ---------- */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(1200px 600px at 85% -10%,rgba(36,87,184,.18),transparent 60%),
+    radial-gradient(900px 500px at -10% 30%,rgba(224,43,43,.13),transparent 60%);
+}
+main,header,footer{position:relative;z-index:1}
+
+/* ---------- Navegación ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  background:rgba(11,13,16,.72);border-bottom:1px solid rgba(255,255,255,.06);
+}
+.nav .contenedor{display:flex;align-items:center;gap:24px;height:64px}
+.nav-logo img{height:30px;width:auto}
+.nav-enlaces{display:flex;gap:6px;margin-left:auto}
+.nav-enlaces a{font-size:.82rem;font-weight:600;color:var(--texto-2);padding:8px 12px;border-radius:10px;letter-spacing:.02em;transition:.2s}
+.nav-enlaces a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav-tira{display:flex;gap:0;position:absolute;left:0;right:0;bottom:-1px;height:2px}
+.nav-tira span{flex:1}
+@media (max-width:860px){.nav-enlaces{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:min(calc(100vh - 64px),940px);display:flex;align-items:center;overflow:hidden;padding:70px 0 90px}
+#campo{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:180px;background:linear-gradient(transparent,var(--fondo));pointer-events:none}
+.hero .contenedor{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.insignia{
+  display:inline-flex;align-items:center;gap:10px;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--texto-2);border:1px solid var(--borde-fuerte);background:rgba(22,26,32,.7);padding:7px 14px 7px 8px;border-radius:999px;
+}
+.insignia i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 0 rgba(46,204,113,.6);animation:latido 2s infinite}
+@keyframes latido{70%{box-shadow:0 0 0 10px rgba(46,204,113,0)}100%{box-shadow:0 0 0 0 rgba(46,204,113,0)}}
+.hero h1{font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.02;font-weight:900;letter-spacing:-.035em;margin:22px 0 22px}
+.hero h1 .polo-n{color:var(--rojo-suave)}
+.hero h1 .polo-s{color:var(--azul-claro)}
+.hero h1 .subrayado{position:relative;white-space:nowrap}
+.hero h1 .subrayado::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.14em;background:linear-gradient(90deg,var(--rojo),var(--azul-claro));border-radius:4px;transform-origin:left;animation:trazo 1.2s .6s cubic-bezier(.7,0,.2,1) both}
+@keyframes trazo{from{transform:scaleX(0)}}
+.hero p.bajada{font-size:clamp(1.02rem,1.6vw,1.2rem);color:var(--texto-2);max-width:560px}
+.hero p.bajada b{color:var(--texto)}
+.acciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.boton{
+  display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.92rem;padding:14px 22px;border-radius:14px;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.boton.primario{background:linear-gradient(135deg,var(--rojo),#b51d1d);color:#fff;box-shadow:0 10px 30px -8px rgba(224,43,43,.6)}
+.boton.primario:hover{transform:translateY(-2px);box-shadow:0 16px 40px -8px rgba(224,43,43,.75)}
+.boton.secundario{border:1px solid var(--borde-fuerte);color:var(--texto);background:rgba(22,26,32,.6)}
+.boton.secundario:hover{border-color:var(--azul-claro);transform:translateY(-2px)}
+.datos-hero{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;padding-top:28px;border-top:1px solid var(--borde)}
+.datos-hero div{min-width:110px}
+.datos-hero strong{display:block;font-size:1.7rem;font-weight:800;letter-spacing:-.02em}
+.datos-hero span{font-size:.78rem;color:var(--texto-3);font-weight:500}
+
+/* Ventana de la app */
+.ventana{
+  border-radius:14px;overflow:hidden;background:#1e1e1e;border:1px solid #3a3a3a;
+  box-shadow:var(--sombra),0 0 0 1px rgba(0,0,0,.5);
+}
+.ventana-barra{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;background:#2b2b2b;border-bottom:1px solid #3a3a3a}
+.ventana-barra img{height:16px;width:16px}
+.ventana-barra em{font-style:normal;font-size:.72rem;color:#bbb;font-weight:600;letter-spacing:.04em}
+.ventana-barra .ctrl{margin-left:auto;display:flex;gap:14px;color:#aaa;font-size:.8rem}
+.hero-ventanas{position:relative;perspective:1600px}
+.hero-ventanas .ventana.frente{position:relative;z-index:2;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.hero-ventanas:hover .ventana.frente{transform:translateY(-6px)}
+.hero-ventanas .ventana.atras{position:absolute;z-index:1;width:70%;right:-14%;top:-12%;opacity:.45;box-shadow:0 40px 90px -20px rgba(0,0,0,.85)}
+.flotante{
+  position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;
+  background:rgba(22,26,32,.92);border:1px solid var(--borde-fuerte);font-size:.78rem;font-weight:600;box-shadow:0 20px 40px -12px rgba(0,0,0,.6);
+  animation:flotar 6s ease-in-out infinite;
+}
+.flotante b{font-family:var(--mono);font-weight:600}
+.flotante.f1{top:-6%;left:-8%}
+.flotante.f2{top:38%;left:-14%;animation-delay:-2s}
+.flotante.f3{bottom:-7%;right:6%;animation-delay:-4s}
+@keyframes flotar{50%{transform:translateY(-10px)}}
+.punto{width:9px;height:9px;border-radius:50%;flex:none}
+@media (max-width:980px){
+  .hero .contenedor{grid-template-columns:1fr}
+  .hero-ventanas{margin-top:20px}
+  .hero-ventanas .ventana.frente{transform:none}
+  .flotante.f2{left:-2%}
+  .flotante.f1{left:2%}
+}
+@media (max-width:560px){.hero-ventanas .ventana.atras,.flotante.f2{display:none}}
+
+/* ---------- Secciones ---------- */
+section{padding:120px 0;position:relative}
+.rotulo{font-family:var(--mono);font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--rojo-suave);display:flex;align-items:center;gap:10px}
+.rotulo::before{content:"";width:26px;height:2px;background:currentColor}
+.titulo{font-size:clamp(2rem,4.4vw,3.3rem);font-weight:900;letter-spacing:-.03em;line-height:1.08;margin:16px 0 18px;max-width:900px}
+.titulo .tenue{color:var(--texto-3)}
+.intro{color:var(--texto-2);max-width:700px;font-size:1.06rem}
+
+/* ---------- Marquesina ---------- */
+.marquesina{border-block:1px solid var(--borde);background:var(--fondo-2);overflow:hidden;padding:18px 0}
+.marquesina-pista{display:flex;gap:48px;width:max-content;animation:desliza 40s linear infinite}
+.marquesina span{font-weight:800;font-size:1rem;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-3);white-space:nowrap;display:flex;align-items:center;gap:48px}
+.marquesina span::after{content:"◆";color:var(--rojo);font-size:.6rem}
+@keyframes desliza{to{transform:translateX(-50%)}}
+
+/* ---------- Soberanía ---------- */
+.soberania{background:linear-gradient(180deg,transparent,rgba(36,87,184,.05) 40%,transparent)}
+.pilares{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.pilar{
+  position:relative;padding:30px 28px 28px;border-radius:var(--radio);background:var(--superficie);border:1px solid var(--borde);
+  overflow:hidden;transition:border-color .3s,transform .3s;
+}
+.pilar::before{
+  content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.07),transparent 45%);
+}
+.pilar:hover{border-color:var(--borde-fuerte);transform:translateY(-4px)}
+.pilar:hover::before{opacity:1}
+.pilar .icono{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;margin-bottom:20px}
+.pilar .icono svg{width:24px;height:24px}
+.pilar h3{font-size:1.18rem;font-weight:800;letter-spacing:-.01em;margin-bottom:8px}
+.pilar p{color:var(--texto-2);font-size:.94rem}
+.pilar code{font-family:var(--mono);font-size:.82em;background:var(--superficie-2);padding:2px 6px;border-radius:6px;color:var(--texto)}
+.pilar .num{position:absolute;top:22px;right:24px;font-family:var(--mono);font-size:.72rem;color:var(--texto-3)}
+@media (max-width:960px){.pilares{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.pilares{grid-template-columns:1fr}}
+
+.declaracion{
+  margin-top:70px;padding:44px clamp(24px,5vw,60px);border-radius:24px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(224,43,43,.14),rgba(36,87,184,.16));border:1px solid var(--borde-fuerte);
+}
+.declaracion blockquote{font-size:clamp(1.3rem,2.6vw,2rem);font-weight:800;line-height:1.3;letter-spacing:-.02em;max-width:900px}
+.declaracion blockquote em{font-style:normal;background:linear-gradient(90deg,var(--rojo-suave),var(--azul-claro));-webkit-background-clip:text;background-clip:text;color:transparent}
+.declaracion cite{display:block;margin-top:18px;font-style:normal;font-family:var(--mono);font-size:.8rem;color:var(--texto-2)}
+.declaracion img{position:absolute;right:-40px;bottom:-60px;width:260px;opacity:.12;transform:rotate(-12deg)}
+
+/* ---------- Diagrama de flujo ---------- */
+.flujo-marco{margin-top:56px;border-radius:24px;border:1px solid var(--borde);background:var(--superficie);padding:clamp(16px,3vw,40px);overflow:hidden}
+.flujo-marco svg{width:100%;height:auto;display:block}
+.flujo-marco .linea{fill:none;stroke-width:2;stroke-dasharray:6 8;animation:corre 1.4s linear infinite}
+@keyframes corre{to{stroke-dashoffset:-28}}
+.flujo-marco text{font-family:Montserrat,sans-serif}
+.flujo-leyenda{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;font-size:.82rem;color:var(--texto-2)}
+.flujo-leyenda span{display:flex;align-items:center;gap:8px}
+
+/* ---------- Recorrido ---------- */
+.recorrido-grilla{display:grid;grid-template-columns:330px 1fr;gap:28px;margin-top:56px;align-items:start}
+.pestanias{display:flex;flex-direction:column;gap:6px;position:sticky;top:90px}
+.pestania{
+  text-align:left;font:inherit;color:var(--texto-2);background:transparent;border:1px solid transparent;cursor:pointer;
+  padding:14px 16px;border-radius:14px;display:flex;gap:14px;align-items:flex-start;transition:.2s;
+}
+.pestania:hover{background:var(--superficie);color:var(--texto)}
+.pestania[aria-selected="true"]{background:var(--superficie);border-color:var(--borde-fuerte);color:var(--texto)}
+.pestania .barra{width:4px;align-self:stretch;border-radius:4px;background:var(--borde-fuerte);flex:none;transition:.2s}
+.pestania[aria-selected="true"] .barra{background:var(--c,var(--rojo))}
+.pestania strong{display:block;font-size:.95rem;font-weight:700}
+.pestania small{display:block;font-size:.78rem;color:var(--texto-3);margin-top:2px;line-height:1.4}
+.vitrina{position:relative}
+.panel{display:none;animation:aparece .5s cubic-bezier(.2,.7,.2,1)}
+.panel.activo{display:block}
+@keyframes aparece{from{opacity:0;transform:translateY(14px) scale(.99)}}
+.panel .ventana{cursor:zoom-in}
+.panel-texto{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;margin-top:26px}
+.panel-texto h3{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.panel-texto p{color:var(--texto-2);font-size:.96rem}
+.lista-tilde{list-style:none;display:grid;gap:10px}
+.lista-tilde li{position:relative;padding-left:28px;font-size:.9rem;color:var(--texto-2)}
+.lista-tilde li::before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:6px;background:var(--verde-app) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
+.lista-tilde b{color:var(--texto);font-weight:700}
+@media (max-width:1000px){
+  .recorrido-grilla{grid-template-columns:1fr}
+  .pestanias{position:static;flex-direction:row;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+  .pestania{flex:none;min-width:200px}
+  .pestania small{display:none}
+}
+@media (max-width:700px){.panel-texto{grid-template-columns:1fr}}
+
+/* ---------- Galería ---------- */
+.galeria{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:56px}
+.tarjeta-captura{
+  grid-column:span 4;border-radius:16px;overflow:hidden;background:var(--superficie);border:1px solid var(--borde);
+  cursor:zoom-in;transition:transform .35s,border-color .35s;position:relative;
+}
+.tarjeta-captura.ancha{grid-column:span 8}
+.tarjeta-captura:hover{transform:translateY(-5px);border-color:var(--borde-fuerte)}
+.tarjeta-captura .marco-img{aspect-ratio:16/10;overflow:hidden}
+.tarjeta-captura img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .8s}
+.tarjeta-captura:hover img{transform:scale(1.04)}
+.tarjeta-captura figcaption{padding:16px 18px}
+.tarjeta-captura figcaption strong{display:block;font-weight:700;font-size:.95rem}
+.tarjeta-captura figcaption span{font-size:.82rem;color:var(--texto-3)}
+@media (max-width:900px){.tarjeta-captura,.tarjeta-captura.ancha{grid-column:span 6}}
+@media (max-width:600px){.tarjeta-captura,.tarjeta-captura.ancha{grid-column:span 12}}
+
+/* ---------- Comparativa ---------- */
+.tabla-marco{margin-top:56px;border-radius:22px;border:1px solid var(--borde);overflow:auto;background:var(--superficie)}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{padding:18px 22px;text-align:left;border-bottom:1px solid var(--borde);font-size:.92rem;vertical-align:top}
+thead th{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-3);font-weight:700;background:var(--fondo-2)}
+thead th.magneto{color:#fff;background:linear-gradient(180deg,rgba(224,43,43,.25),rgba(36,87,184,.18))}
+tbody th{font-weight:700;color:var(--texto);width:24%}
+td.magneto{background:rgba(46,204,113,.05);color:var(--texto);font-weight:600}
+td{color:var(--texto-2)}
+tr:last-child td,tr:last-child th{border-bottom:0}
+.si,.no,.medio{display:inline-flex;width:20px;height:20px;border-radius:6px;margin-right:8px;vertical-align:-4px;align-items:center;justify-content:center;font-size:.75rem;font-weight:900;color:#fff}
+.si{background:var(--verde-app)}.no{background:#b83a3a}.medio{background:#b8862a}
+
+/* ---------- Filosofía ---------- */
+.filosofia-grilla{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:20px}
+.reglas-lista{display:grid;gap:14px}
+.regla{display:flex;gap:18px;padding:22px;border-radius:16px;background:var(--superficie);border:1px solid var(--borde)}
+.regla .n{font-family:var(--mono);font-weight:600;color:var(--rojo-suave);font-size:.9rem;padding-top:2px}
+.regla h4{font-size:1.02rem;font-weight:800;margin-bottom:4px}
+.regla p{color:var(--texto-2);font-size:.9rem}
+.botones-demo{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.botones-demo span{font-weight:800;font-size:.78rem;letter-spacing:.04em;padding:12px 16px;border-radius:8px;color:#fff}
+.terminal{border-radius:16px;background:#07090c;border:1px solid var(--borde);font-family:var(--mono);font-size:.82rem;overflow:hidden;box-shadow:var(--sombra)}
+.terminal .ventana-barra{background:#11151b;border-color:var(--borde)}
+.terminal pre{padding:22px;color:#9fe3b0;white-space:pre-wrap;line-height:1.75;min-height:330px}
+.terminal .gris{color:#5b6573}.terminal .amar{color:var(--ambar)}.terminal .azu{color:var(--azul-claro)}.terminal .roj{color:var(--rojo-suave)}
+.cursor{display:inline-block;width:8px;height:1.1em;background:#9fe3b0;vertical-align:-3px;animation:parpadeo 1s steps(1) infinite}
+@keyframes parpadeo{50%{opacity:0}}
+@media (max-width:900px){.filosofia-grilla{grid-template-columns:1fr}}
+
+/* ---------- Stack ---------- */
+.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.capa{padding:26px;border-radius:18px;background:var(--superficie);border:1px solid var(--borde);position:relative;overflow:hidden}
+.capa::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c)}
+.capa small{font-family:var(--mono);font-size:.72rem;color:var(--texto-3);letter-spacing:.1em;text-transform:uppercase}
+.capa h4{font-size:1.25rem;font-weight:800;margin:8px 0 8px}
+.capa p{font-size:.88rem;color:var(--texto-2)}
+@media (max-width:960px){.stack{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.stack{grid-template-columns:1fr}}
+
+/* ---------- Cierre ---------- */
+.cierre{text-align:center;padding:140px 0 120px;overflow:hidden}
+.cierre .iman{width:150px;margin:0 auto 34px;filter:drop-shadow(0 20px 50px rgba(224,43,43,.35));animation:vibra 3.6s ease-in-out infinite}
+@keyframes vibra{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-8px)}}
+.cierre h2{font-size:clamp(2.2rem,5.4vw,4.2rem);font-weight:900;letter-spacing:-.035em;line-height:1.05}
+.cierre p{color:var(--texto-2);margin:18px auto 0;max-width:620px}
+.aviso-uso{display:inline-flex;align-items:center;gap:10px;margin-top:34px;font-size:.82rem;font-weight:600;color:var(--texto-2);padding:10px 18px;border-radius:999px;border:1px dashed var(--borde-fuerte)}
+
+footer{border-top:1px solid var(--borde);padding:34px 0;color:var(--texto-3);font-size:.82rem}
+footer .contenedor{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer img{height:22px;width:auto;opacity:.85}
+
+/* ---------- Visor ---------- */
+.visor{position:fixed;inset:0;z-index:100;background:rgba(5,6,8,.92);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out;backdrop-filter:blur(6px)}
+.visor.abierto{display:flex;animation:aparece .3s}
+.visor img{max-width:min(1400px,100%);max-height:88vh;border-radius:12px;box-shadow:var(--sombra);border:1px solid var(--borde-fuerte)}
+.visor p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--texto-2);font-size:.85rem}
+
+/* ---------- Aparición ---------- */
+.js .revelar{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .revelar.visto{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .revelar{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="nav">
+  <div class="contenedor">
+    <a href="#inicio" class="nav-logo" aria-label="MAGNETO, inicio"><img src="img/logo.png" alt="MAGNETO" width="109" height="30"></a>
+    <nav class="nav-enlaces" aria-label="Secciones">
+      <a href="#soberania">Soberanía</a>
+      <a href="#conexiones">Conexiones</a>
+      <a href="#recorrido">Recorrido</a>
+      <a href="#comparativa">Comparativa</a>
+      <a href="#filosofia">Filosofía</a>
+      <a href="#motor">Motor</a>
+    </nav>
+  </div>
+  <div class="nav-tira" aria-hidden="true">
+    <span style="background:#2ecc71"></span><span style="background:#3498db"></span><span style="background:#1fb6d6"></span><span style="background:#9b59b6"></span><span style="background:#e74c3c"></span><span style="background:#e67e22"></span><span style="background:#7f8c8d"></span><span style="background:#16a085"></span><span style="background:#8e44ad"></span><span style="background:#f1c40f"></span>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <canvas id="campo" aria-hidden="true"></canvas>
+  <div class="contenedor">
+    <div>
+      <span class="insignia revelar"><i></i>ERP de escritorio · By MAGNUM · En producción todos los días</span>
+      <h1 class="revelar">El sistema que <span class="polo-n">atrae</span> todo tu negocio a <span class="subrayado polo-s">un solo lugar</span>.</h1>
+      <p class="bajada revelar">MAGNETO junta <b>el mostrador, el depósito, la caja, el servicio técnico y las tiendas online</b> en un programa que corre en tu propia máquina, sobre tu propia base de datos. Un precio, un stock y una verdad para cada artículo: en el local, en TiendaNube y en Mercado Libre.</p>
+      <div class="acciones revelar">
+        <a href="#recorrido" class="boton primario">Recorrer MAGNETO
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#soberania" class="boton secundario">Por qué es soberano</a>
+      </div>
+      <div class="datos-hero revelar">
+        <div><strong data-cuenta="9367">9.367</strong><span>artículos de proveedores vinculables</span></div>
+        <div><strong data-cuenta="1915">1.915</strong><span>publicaciones sincronizadas en la nube</span></div>
+        <div><strong data-cuenta="11">11</strong><span>sincronizaciones automáticas por día</span></div>
+      </div>
+    </div>
+
+    <div class="hero-ventanas revelar">
+      <div class="flotante f1"><span class="punto" style="background:var(--verde)"></span>Auto-Sync <b>activo</b></div>
+      <div class="flotante f3"><span class="punto" style="background:var(--ambar)"></span>Dólar <b>$1.628,37</b></div>
+      <div class="flotante f2"><span class="punto" style="background:var(--azul-claro)"></span>Precio ML <b>= igual</b> ✓</div>
+      <div class="ventana frente">
+        <div class="ventana-barra"><img src="img/icono.png" alt=""><em>MAGNETO — TIENDANUBE</em><span class="ctrl">— ▢ ✕</span></div>
+        <img src="img/tiendanube-grilla.webp" alt="Catálogo de TiendaNube dentro de MAGNETO: grilla de productos con precio, cuotas, etiquetas de stock y envío gratis" width="1275" height="892">
+      </div>
+      <div class="ventana atras" aria-hidden="true">
+        <div class="ventana-barra"><img src="img/icono.png" alt=""><em>MERCADOLIBRE</em></div>
+        <img src="img/meli-listado.webp" alt="" width="1279" height="1023">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquesina" aria-hidden="true">
+  <div class="marquesina-pista">
+    <span>Punto de venta</span><span>Stock</span><span>Caja y arqueo</span><span>Cuentas corrientes</span><span>Proveedores</span><span>Pedidos</span><span>Servicio técnico</span><span>TiendaNube</span><span>Mercado Libre</span><span>Facturación ARCA</span><span>Publicitus</span><span>ERIK · IA</span><span>Backups</span><span>Roles y permisos</span>
+    <span>Punto de venta</span><span>Stock</span><span>Caja y arqueo</span><span>Cuentas corrientes</span><span>Proveedores</span><span>Pedidos</span><span>Servicio técnico</span><span>TiendaNube</span><span>Mercado Libre</span><span>Facturación ARCA</span><span>Publicitus</span><span>ERIK · IA</span><span>Backups</span><span>Roles y permisos</span>
+  </div>
+</div>
+
+<!-- ================= SOBERANÍA ================= -->
+<section id="soberania" class="soberania">
+  <div class="contenedor">
+    <p class="rotulo revelar">01 · Soberanía</p>
+    <h2 class="titulo revelar">El software trabaja para vos. <span class="tenue">No al revés.</span></h2>
+    <p class="intro revelar">La mayoría de los sistemas de gestión te alquilan tu propio negocio: tus datos viven en un servidor ajeno, el precio sube cuando quieren y la función que necesitás "está en el roadmap". MAGNETO nace del lado contrario. Estos son sus seis principios.</p>
+
+    <div class="pilares">
+      <article class="pilar revelar">
+        <span class="num">/01</span>
+        <div class="icono" style="background:rgba(36,87,184,.18);color:var(--azul-claro)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+        </div>
+        <h3>Tus datos, en tu base</h3>
+        <p>Todo vive en <code>PostgreSQL</code> instalado en tu red. Ventas, clientes, stock y caja son tablas tuyas: las consultás, las respaldás y las migrás cuando quieras. Nadie más tiene la llave.</p>
+      </article>
+      <article class="pilar revelar">
+        <span class="num">/02</span>
+        <div class="icono" style="background:rgba(224,43,43,.16);color:var(--rojo-suave)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.6-2"/></svg>
+        </div>
+        <h3>Sin rehenes ni suscripciones</h3>
+        <p>No hay un "plan" que caduque ni un módulo bloqueado detrás de un pago mensual. Si mañana desaparece un proveedor de servicios, el mostrador sigue vendiendo.</p>
+      </article>
+      <article class="pilar revelar">
+        <span class="num">/03</span>
+        <div class="icono" style="background:rgba(46,204,113,.15);color:var(--verde)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>Escritorio nativo, velocidad real</h3>
+        <p>Una app de Windows hecha con Qt, no una página web disfrazada. Pantalla de inicio en menos de medio segundo y módulos que cargan recién cuando los abrís.</p>
+      </article>
+      <article class="pilar revelar">
+        <span class="num">/04</span>
+        <div class="icono" style="background:rgba(31,182,214,.15);color:var(--cian)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg>
+        </div>
+        <h3>API propia, abierta a tus apps</h3>
+        <p>MAGNETO expone su propia API REST (<code>FastAPI :8700</code>). El asistente, el celular y cualquier herramienta futura le piden los datos a él: el sistema es el centro, no un satélite.</p>
+      </article>
+      <article class="pilar revelar">
+        <span class="num">/05</span>
+        <div class="icono" style="background:rgba(155,89,182,.18);color:#c08ae0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+        </div>
+        <h3>IA a elección, no impuesta</h3>
+        <p>Gemini, Claude, OpenAI o Groq: elegís el motor y lo cambiás desde la configuración. La inteligencia artificial es una herramienta más del sistema, no un candado.</p>
+      </article>
+      <article class="pilar revelar">
+        <span class="num">/06</span>
+        <div class="icono" style="background:rgba(245,197,24,.14);color:var(--ambar)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        </div>
+        <h3>Backups completos, en un ZIP</h3>
+        <p>Base de datos, configuración, certificados, listas de proveedores e imágenes en un solo archivo, con respaldos programados. Restaurar el negocio entero es abrir un ZIP.</p>
+      </article>
+    </div>
+
+    <div class="declaracion revelar">
+      <img src="img/icono.png" alt="" aria-hidden="true">
+      <blockquote>Cada precio, cada unidad de stock y cada venta se decide en <em>tu</em> mostrador y viaja hacia afuera. Nunca al revés.</blockquote>
+      <cite>— El principio de diseño de MAGNETO</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONEXIONES ================= -->
+<section id="conexiones">
+  <div class="contenedor">
+    <p class="rotulo revelar">02 · Conexiones</p>
+    <h2 class="titulo revelar">Atrae todas las fuentes. <span class="tenue">Ordena todos los canales.</span></h2>
+    <p class="intro revelar">Listas de precios en Excel, planillas de Drive, la base SQL, pedidos sacados de una foto: MAGNETO los lee, los vincula con tu catálogo y reparte el resultado a cada canal de venta con sus propias reglas.</p>
+
+    <div class="flujo-marco revelar">
+      <svg viewBox="0 0 1100 520" role="img" aria-label="Diagrama: fuentes de datos a la izquierda entran a MAGNETO en el centro, que reparte a los canales de venta a la derecha">
+        <defs>
+          <linearGradient id="gEntrada" x1="0" x2="1"><stop offset="0" stop-color="#4f8cff" stop-opacity=".25"/><stop offset="1" stop-color="#4f8cff"/></linearGradient>
+          <linearGradient id="gSalida" x1="0" x2="1"><stop offset="0" stop-color="#ff5a4f"/><stop offset="1" stop-color="#ff5a4f" stop-opacity=".25"/></linearGradient>
+          <radialGradient id="gNucleo"><stop offset="0" stop-color="#e02b2b" stop-opacity=".35"/><stop offset="1" stop-color="#e02b2b" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- líneas de entrada -->
+        <g stroke="url(#gEntrada)">
+          <path class="linea" d="M250 70 C 380 70, 380 260, 455 260"/>
+          <path class="linea" d="M250 170 C 380 170, 390 260, 455 260"/>
+          <path class="linea" d="M250 270 C 360 270, 400 260, 455 260"/>
+          <path class="linea" d="M250 370 C 380 370, 390 260, 455 260"/>
+          <path class="linea" d="M250 470 C 380 470, 380 260, 455 260"/>
+        </g>
+        <g stroke="url(#gSalida)">
+          <path class="linea" d="M645 260 C 720 260, 720 70, 850 70"/>
+          <path class="linea" d="M645 260 C 720 260, 730 170, 850 170"/>
+          <path class="linea" d="M645 260 C 740 260, 740 270, 850 270"/>
+          <path class="linea" d="M645 260 C 720 260, 730 370, 850 370"/>
+          <path class="linea" d="M645 260 C 720 260, 720 470, 850 470"/>
+        </g>
+        <!-- entradas -->
+        <g font-size="15" font-weight="700" fill="#e9edf2">
+          <g><rect x="30" y="44" width="220" height="52" rx="12" fill="#1d222a" stroke="#323a46"/><circle cx="56" cy="70" r="6" fill="#4f8cff"/><text x="74" y="75">Listas de proveedores</text></g>
+          <g><rect x="30" y="144" width="220" height="52" rx="12" fill="#1d222a" stroke="#323a46"/><circle cx="56" cy="170" r="6" fill="#4f8cff"/><text x="74" y="175">Excel · CSV · Drive</text></g>
+          <g><rect x="30" y="244" width="220" height="52" rx="12" fill="#1d222a" stroke="#323a46"/><circle cx="56" cy="270" r="6" fill="#4f8cff"/><text x="74" y="275">Pedidos (foto + IA)</text></g>
+          <g><rect x="30" y="344" width="220" height="52" rx="12" fill="#1d222a" stroke="#323a46"/><circle cx="56" cy="370" r="6" fill="#4f8cff"/><text x="74" y="375">Cotización del dólar</text></g>
+          <g><rect x="30" y="444" width="220" height="52" rx="12" fill="#1d222a" stroke="#323a46"/><circle cx="56" cy="470" r="6" fill="#4f8cff"/><text x="74" y="475">Base SQL existente</text></g>
+        </g>
+        <!-- núcleo -->
+        <circle cx="550" cy="260" r="170" fill="url(#gNucleo)"/>
+        <rect x="455" y="165" width="190" height="190" rx="36" fill="#111419" stroke="#e02b2b" stroke-width="2"/>
+        <image href="img/icono.png" x="490" y="182" width="120" height="120"/>
+        <text x="550" y="330" text-anchor="middle" font-size="17" font-weight="900" fill="#fff" letter-spacing="3">MAGNETO</text>
+        <text x="550" y="390" text-anchor="middle" font-size="12" font-weight="600" fill="#a7b0bd">PostgreSQL · reglas · precios · stock</text>
+        <!-- salidas -->
+        <g font-size="15" font-weight="700" fill="#e9edf2">
+          <g><rect x="850" y="44" width="220" height="52" rx="12" fill="#1d222a" stroke="#323a46"/><circle cx="876" cy="70" r="6" fill="#2ecc71"/><text x="894" y="75">Mostrador y caja</text></g>
+          <g><rect x="850" y="144" width="220" height="52" rx="12" fill="#1d222a" stroke="#323a46"/><circle cx="876" cy="170" r="6" fill="#1fb6d6"/><text x="894" y="175">TiendaNube</text></g>
+          <g><rect x="850" y="244" width="220" height="52" rx="12" fill="#1d222a" stroke="#323a46"/><circle cx="876" cy="270" r="6" fill="#f5c518"/><text x="894" y="275">Mercado Libre</text></g>
+          <g><rect x="850" y="344" width="220" height="52" rx="12" fill="#1d222a" stroke="#323a46"/><circle cx="876" cy="370" r="6" fill="#9b59b6"/><text x="894" y="375">ERIK · WhatsApp</text></g>
+          <g><rect x="850" y="444" width="220" height="52" rx="12" fill="#1d222a" stroke="#323a46"/><circle cx="876" cy="470" r="6" fill="#e67e22"/><text x="894" y="475">Facturación ARCA</text></g>
+        </g>
+      </svg>
+      <div class="flujo-leyenda">
+        <span><i class="punto" style="background:#4f8cff"></i>Lo que entra: se lee, se mapea y se recuerda cómo</span>
+        <span><i class="punto" style="background:#ff5a4f"></i>Lo que sale: cada canal con su precio, su regla y su categoría</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RECORRIDO ================= -->
+<section id="recorrido" style="background:linear-gradient(180deg,transparent,var(--fondo-2) 30%,var(--fondo-2) 70%,transparent)">
+  <div class="contenedor">
+    <p class="rotulo revelar">03 · Recorrido</p>
+    <h2 class="titulo revelar">Pantallas reales. <span class="tenue">De un negocio real.</span></h2>
+    <p class="intro revelar">Nada de maquetas: estas capturas salen de MAGNETO funcionando en el local. Elegí un módulo para ver qué hace y por qué está pensado así.</p>
+
+    <div class="recorrido-grilla">
+      <div class="pestanias" role="tablist" aria-label="Módulos de MAGNETO">
+        <button class="pestania" role="tab" aria-selected="true" aria-controls="p-nube" id="t-nube" style="--c:#1fb6d6"><span class="barra"></span><span><strong>TiendaNube</strong><small>Catálogo, sync programado y pipeline de subida</small></span></button>
+        <button class="pestania" role="tab" aria-selected="false" aria-controls="p-meli" id="t-meli" style="--c:#f5c518"><span class="barra"></span><span><strong>Mercado Libre</strong><small>Precio por reglas con cada costo a la vista</small></span></button>
+        <button class="pestania" role="tab" aria-selected="false" aria-controls="p-prov" id="t-prov" style="--c:#2ecc71"><span class="barra"></span><span><strong>Proveedores</strong><small>Vincular arrastrando y soltando</small></span></button>
+        <button class="pestania" role="tab" aria-selected="false" aria-controls="p-pago" id="t-pago" style="--c:#9b59b6"><span class="barra"></span><span><strong>Medios de pago</strong><small>Un mapa de nodos con recargos heredados</small></span></button>
+        <button class="pestania" role="tab" aria-selected="false" aria-controls="p-rma" id="t-rma" style="--c:#e74c3c"><span class="barra"></span><span><strong>Servicio técnico</strong><small>Órdenes con repuestos y mano de obra</small></span></button>
+        <button class="pestania" role="tab" aria-selected="false" aria-controls="p-pub" id="t-pub" style="--c:#4f8cff"><span class="barra"></span><span><strong>Publicitus</strong><small>Piezas para redes desde el producto</small></span></button>
+        <button class="pestania" role="tab" aria-selected="false" aria-controls="p-back" id="t-back" style="--c:#27ae60"><span class="barra"></span><span><strong>Centro de backups</strong><small>Qué, cuándo y dónde respaldar</small></span></button>
+      </div>
+
+      <div class="vitrina">
+        <div class="panel activo" id="p-nube" role="tabpanel" aria-labelledby="t-nube">
+          <div class="ventana"><div class="ventana-barra"><img src="img/icono.png" alt=""><em>DASHBOARD TIENDANUBE</em></div><img src="img/tiendanube-dashboard.webp" alt="Dashboard de TiendaNube en MAGNETO con publicaciones, stock, precios fijos, envío gratis y horarios de auto-sync" loading="lazy" width="1271" height="877"></div>
+          <div class="panel-texto">
+            <div><h3>La tienda online es un reflejo, no una isla</h3><p>MAGNETO decide qué se publica, a qué precio y en qué categoría. TiendaNube recibe el resultado por un pipeline maestro, con sincronizaciones automáticas a lo largo del día y un registro de eventos en tiempo real.</p></div>
+            <ul class="lista-tilde"><li><b>Auto-Sync</b> con horarios configurables</li><li><b>Reglas de categorización</b> que mapean rubros de proveedor a la tienda</li><li><b>Campañas</b> temporales que se crean y se borran solas</li><li><b>Image Manager</b> para cuadrar y optimizar fotos</li></ul>
+          </div>
+        </div>
+
+        <div class="panel" id="p-meli" role="tabpanel" aria-labelledby="t-meli">
+          <div class="ventana"><div class="ventana-barra"><img src="img/icono.png" alt=""><em>LISTADO MERCADOLIBRE</em></div><img src="img/meli-listado.webp" alt="Listado de Mercado Libre en MAGNETO: estado, precio MAGNETO, precio en ML, próxima sincronización y desglose de costos" loading="lazy" width="1279" height="1023"></div>
+          <div class="panel-texto">
+            <div><h3>Cada peso explicado antes de publicarlo</h3><p>Para cada publicación se ve el precio base de MAGNETO, la regla aplicada, la comisión, el envío a tu cargo y el precio final que va a quedar. La sincronización solo toca lo que cambió.</p></div>
+            <ul class="lista-tilde"><li><b>Estados claros</b>: al día, pausado, sin SKU</li><li><b>Stock MAG → ML</b> lado a lado</li><li><b>Desglose de costos</b> de Mercado Libre</li><li><b>Comparador de precios</b> y ventas con neto real</li></ul>
+          </div>
+        </div>
+
+        <div class="panel" id="p-prov" role="tabpanel" aria-labelledby="t-prov">
+          <div class="ventana"><div class="ventana-barra"><img src="img/icono.png" alt=""><em>VINCULAR DRAG &amp; DROP</em></div><img src="img/vincular-drag.webp" alt="Vinculación por arrastrar y soltar entre artículos del proveedor y el catálogo de MAGNETO" loading="lazy" width="1276" height="1022"></div>
+          <div class="panel-texto">
+            <div><h3>Miles de artículos de proveedor, un solo catálogo</h3><p>Arrastrás un artículo del proveedor sobre el tuyo y quedan vinculados: desde ahí, costo y disponibilidad se actualizan solos con cada lista nueva. Para volúmenes grandes, la vinculación inteligente propone pares por código de barras, número de parte o nombre.</p></div>
+            <ul class="lista-tilde"><li><b>Importador universal</b> que recuerda cada mapeo</li><li><b>Vinculación inteligente</b> con revisión antes de guardar</li><li><b>Pedidos por ingresar</b> con recepción y carga de stock</li><li><b>Reportes de reposición</b>: qué pedir y a quién</li></ul>
+          </div>
+        </div>
+
+        <div class="panel" id="p-pago" role="tabpanel" aria-labelledby="t-pago">
+          <div class="ventana"><div class="ventana-barra"><img src="img/icono.png" alt=""><em>MEDIOS DE PAGO · MAPA DE NODOS</em></div><img src="img/medios-nodos.webp" alt="Mapa de nodos de medios de pago: tarjetas, cuotas, billeteras virtuales y efectivo con sus recargos" loading="lazy" width="1274" height="887"></div>
+          <div class="panel-texto">
+            <div><h3>Recargos y descuentos que se entienden de un vistazo</h3><p>Los medios de pago se arman como un árbol: Tarjetas → Visa → 3 cuotas. Cada nodo hereda y ajusta su recargo o descuento, y el mismo árbol se ve como tabla cuando hace falta editar rápido.</p></div>
+            <ul class="lista-tilde"><li><b>Varios medios</b> en una misma venta</li><li><b>Diferencias</b> que van solas a la cuenta corriente</li><li><b>Arqueo</b> discriminado por medio de pago</li></ul>
+          </div>
+        </div>
+
+        <div class="panel" id="p-rma" role="tabpanel" aria-labelledby="t-rma">
+          <div class="ventana"><div class="ventana-barra"><img src="img/icono.png" alt=""><em>EDITAR RMA</em></div><img src="img/rma.webp" alt="Orden de servicio técnico con equipo, repuestos y mano de obra" loading="lazy" width="1279" height="897"></div>
+          <div class="panel-texto">
+            <div><h3>El taller, con la misma seriedad que la caja</h3><p>Cada equipo entra con su falla, accesorios y contraseña; se le cargan repuestos del stock y mano de obra por empleado, y la orden pasa directo a factura para cobrarla.</p></div>
+            <ul class="lista-tilde"><li><b>Línea de tiempo auditable</b> de cada estado</li><li><b>Repuestos</b> que descuentan stock real</li><li><b>Costo del servicio</b> calculado solo</li></ul>
+          </div>
+        </div>
+
+        <div class="panel" id="p-pub" role="tabpanel" aria-labelledby="t-pub">
+          <div class="ventana"><div class="ventana-barra"><img src="img/icono.png" alt=""><em>PUBLICITUS</em></div><img src="img/publicitus.webp" alt="Publicitus: editor de piezas para redes sociales con producto, precio y cuotas" loading="lazy" width="1276" height="892"></div>
+          <div class="panel-texto">
+            <div><h3>Del catálogo a la historia de Instagram</h3><p>Elegís productos y Publicitus arma la pieza con foto, precio y cuotas reales sacados del sistema. Exporta tandas enteras de una vez, con capas editables y ayuda de IA para los fondos.</p></div>
+            <ul class="lista-tilde"><li><b>Precios siempre actualizados</b> desde MAGNETO</li><li><b>Exportar tanda</b> en un clic</li><li><b>Calendario global</b> y gestión social</li></ul>
+          </div>
+        </div>
+
+        <div class="panel" id="p-back" role="tabpanel" aria-labelledby="t-back">
+          <div class="ventana"><div class="ventana-barra"><img src="img/icono.png" alt=""><em>BACKUPS</em></div><img src="img/backups.webp" alt="Centro de backups: presets, qué respaldar, backups automáticos y espacio usado" loading="lazy" width="1273" height="893"></div>
+          <div class="panel-texto">
+            <div><h3>Tu negocio entero cabe en un archivo</h3><p>Base de datos, configuración, certificados fiscales, mapeos, listas de proveedores, imágenes y manuales. Elegís un preset o armás el tuyo, programás el automático y decidís dónde guardar una copia extra.</p></div>
+            <ul class="lista-tilde"><li><b>Backups programados</b> con ejecutor automático</li><li><b>Avisos</b> cuando el ZIP incluye claves</li><li><b>Restaurar</b> desde la app o con un doble clic</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALERÍA ================= -->
+<section id="galeria" style="padding-top:40px">
+  <div class="contenedor">
+    <p class="rotulo revelar">04 · Más adentro</p>
+    <h2 class="titulo revelar">Hasta los rincones <span class="tenue">están resueltos.</span></h2>
+    <div class="galeria">
+      <figure class="tarjeta-captura ancha revelar" data-grande="img/proveedores.webp"><div class="marco-img"><img src="img/proveedores.webp" alt="Tarjetas de proveedores con cantidad de artículos y stock" loading="lazy"></div><figcaption><strong>Proveedores de un vistazo</strong><span>Artículos, categorías, stock informado y novedades de cada lista.</span></figcaption></figure>
+      <figure class="tarjeta-captura revelar" data-grande="img/db-integridad.webp"><div class="marco-img"><img src="img/db-integridad.webp" alt="Asistente de integridad de base de datos" loading="lazy"></div><figcaption><strong>Integridad de la base</strong><span>Compara el esquema real con el original y repara lo que falte.</span></figcaption></figure>
+      <figure class="tarjeta-captura revelar" data-grande="img/vinculacion-inteligente.webp"><div class="marco-img"><img src="img/vinculacion-inteligente.webp" alt="Vinculación inteligente de artículos" loading="lazy"></div><figcaption><strong>Vinculación inteligente</strong><span>Criterios priorizados y nada se guarda sin tu tilde.</span></figcaption></figure>
+      <figure class="tarjeta-captura revelar" data-grande="img/pedidos.webp"><div class="marco-img"><img src="img/pedidos.webp" alt="Pedidos importados por proveedor" loading="lazy"></div><figcaption><strong>Pedidos por ingresar</strong><span>Estados por color y recepción ítem por ítem.</span></figcaption></figure>
+      <figure class="tarjeta-captura revelar" data-grande="img/eisenhower.webp"><div class="marco-img"><img src="img/eisenhower.webp" alt="Matriz de Eisenhower de tareas" loading="lazy"></div><figcaption><strong>Tareas del equipo</strong><span>Lista, Kanban y matriz de Eisenhower.</span></figcaption></figure>
+      <figure class="tarjeta-captura ancha revelar" data-grande="img/reglas.webp"><div class="marco-img"><img src="img/reglas.webp" alt="Reglas de categorización" loading="lazy"></div><figcaption><strong>Reglas de categorización</strong><span>El rubro del proveedor se convierte solo en la categoría correcta de tu tienda.</span></figcaption></figure>
+      <figure class="tarjeta-captura ancha revelar" data-grande="img/ribbon.webp"><div class="marco-img"><img src="img/ribbon.webp" alt="Ribbon de MAGNETO con pestañas por área" loading="lazy"></div><figcaption><strong>Una ribbon por área</strong><span>Cada sector tiene su color y cada usuario ve solo los botones que tiene permitidos.</span></figcaption></figure>
+      <figure class="tarjeta-captura revelar" data-grande="img/medios-nodos.webp"><div class="marco-img"><img src="img/medios-nodos.webp" alt="Mapa de nodos de medios de pago" loading="lazy"></div><figcaption><strong>Mapa de nodos</strong><span>Medios de pago con recargos heredados.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARATIVA ================= -->
+<section id="comparativa">
+  <div class="contenedor">
+    <p class="rotulo revelar">05 · Comparativa</p>
+    <h2 class="titulo revelar">Frente a lo de siempre, <span class="tenue">no hay discusión.</span></h2>
+    <p class="intro revelar">Las dos alternativas habituales para un comercio que vende en el local y online: un ERP en la nube por suscripción, o el combo de planillas y paneles sueltos.</p>
+    <div class="tabla-marco revelar">
+      <table>
+        <thead><tr><th>Criterio</th><th class="magneto">MAGNETO</th><th>ERP en la nube por suscripción</th><th>Planillas + paneles sueltos</th></tr></thead>
+        <tbody>
+          <tr><th>Dónde están tus datos</th><td class="magneto"><span class="si">✓</span>En tu PostgreSQL, en tu red</td><td><span class="no">✕</span>En el servidor del proveedor</td><td><span class="medio">~</span>Desparramados en archivos</td></tr>
+          <tr><th>Si se corta internet</th><td class="magneto"><span class="si">✓</span>El mostrador sigue vendiendo</td><td><span class="no">✕</span>Se frena todo</td><td><span class="medio">~</span>Depende de qué planilla</td></tr>
+          <tr><th>Costo en el tiempo</th><td class="magneto"><span class="si">✓</span>Sin abono por usuario ni por módulo</td><td><span class="no">✕</span>Abono mensual que sube</td><td><span class="medio">~</span>Gratis, pagado en horas</td></tr>
+          <tr><th>Precio único en todos los canales</th><td class="magneto"><span class="si">✓</span>Reglas por canal desde un solo precio base</td><td><span class="medio">~</span>Con integraciones pagas</td><td><span class="no">✕</span>A mano y con errores</td></tr>
+          <tr><th>Listas de proveedores</th><td class="magneto"><span class="si">✓</span>Importa cualquier Excel y vincula por código, parte o nombre</td><td><span class="medio">~</span>Formato rígido</td><td><span class="no">✕</span>Copiar y pegar</td></tr>
+          <tr><th>Servicio técnico propio</th><td class="magneto"><span class="si">✓</span>RMA integrado a stock y factura</td><td><span class="medio">~</span>Módulo aparte, si existe</td><td><span class="no">✕</span>Cuaderno</td></tr>
+          <tr><th>Inteligencia artificial</th><td class="magneto"><span class="si">✓</span>Elegís el proveedor y lo cambiás cuando quieras</td><td><span class="medio">~</span>La que viene, si viene</td><td><span class="no">✕</span>No</td></tr>
+          <tr><th>Una función que falta</th><td class="magneto"><span class="si">✓</span>Se construye a medida del negocio</td><td><span class="no">✕</span>"Está en el roadmap"</td><td><span class="medio">~</span>Otra planilla más</td></tr>
+          <tr><th>Respaldo y salida</th><td class="magneto"><span class="si">✓</span>Backup completo en un ZIP, programado</td><td><span class="medio">~</span>Exportación parcial</td><td><span class="medio">~</span>Si alguien se acuerda</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FILOSOFÍA ================= -->
+<section id="filosofia" style="background:linear-gradient(180deg,transparent,var(--fondo-2) 30%,var(--fondo-2) 70%,transparent)">
+  <div class="contenedor">
+    <p class="rotulo revelar">06 · Filosofía</p>
+    <h2 class="titulo revelar">Diseñado "a prueba de boludos". <span class="tenue">Con orgullo.</span></h2>
+    <div class="filosofia-grilla">
+      <div class="reglas-lista">
+        <div class="regla revelar"><span class="n">01</span><div><h4>Nombres explícitos</h4><p>Los botones dicen exactamente lo que hacen. Nada de íconos misteriosos ni menús escondidos.</p></div></div>
+        <div class="regla revelar"><span class="n">02</span><div><h4>Prevención antes que arrepentimiento</h4><p>El sistema guía y pide confirmación antes de cualquier cosa que no se pueda deshacer.</p></div></div>
+        <div class="regla revelar"><span class="n">03</span><div><h4>Visibilidad total</h4><p>Si algo falla, se explica. Si falta algo, se resalta en rojo, amarillo o verde.</p></div></div>
+        <div class="regla revelar"><span class="n">04</span><div><h4>Velocidad de mostrador</h4><p>Atajos de teclado, búsqueda global con Ctrl+K y una consola rápida para el que sabe.</p></div></div>
+        <div class="botones-demo revelar" aria-label="Ejemplos de botones">
+          <span style="background:#27ae60">NUEVA VENTA</span><span style="background:#2980b9">VER STOCK</span><span style="background:#27ae60">CREAR BACKUP AHORA</span><span style="background:#d35400">SINCRONIZAR TABLAS (FIX)</span><span style="background:#c0392b">CANCELAR</span>
+        </div>
+      </div>
+      <div class="terminal revelar" aria-label="Registro de eventos de ejemplo">
+        <div class="ventana-barra"><img src="img/icono.png" alt=""><em>REGISTRO DE EVENTOS · TIEMPO REAL</em></div>
+        <pre id="registro"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MOTOR ================= -->
+<section id="motor">
+  <div class="contenedor">
+    <p class="rotulo revelar">07 · Motor</p>
+    <h2 class="titulo revelar">Tecnología seria, <span class="tenue">sin humo.</span></h2>
+    <p class="intro revelar">Herramientas probadas, ningún servicio del que dependa el día a día. Cada pieza se puede reemplazar sin tirar abajo el resto.</p>
+    <div class="stack">
+      <div class="capa revelar" style="--c:#3776ab"><small>Lenguaje</small><h4>Python 3.11+</h4><p>Un núcleo compartido con conexión a la base, sesiones, seguridad y un registro universal de eventos.</p></div>
+      <div class="capa revelar" style="--c:#41cd52"><small>Interfaz</small><h4>PySide6 · Qt</h4><p>Escritorio nativo de Windows, con tema oscuro, ribbon por área y pestañas que cargan a demanda.</p></div>
+      <div class="capa revelar" style="--c:#4169e1"><small>Datos</small><h4>PostgreSQL 17</h4><p>Esquema versionado como fuente de verdad y un asistente que audita y repara la estructura.</p></div>
+      <div class="capa revelar" style="--c:#009688"><small>Integración</small><h4>FastAPI · :8700</h4><p>La API por la que el asistente ERIK y la app de celular le piden los datos a MAGNETO.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CIERRE ================= -->
+<section class="cierre">
+  <div class="contenedor">
+    <img class="iman revelar" src="img/icono.png" alt="" width="150" height="150">
+    <h2 class="revelar">Un negocio. Un sistema.<br><span style="background:linear-gradient(90deg,var(--rojo-suave),var(--azul-claro));-webkit-background-clip:text;background-clip:text;color:transparent">Una sola verdad.</span></h2>
+    <p class="revelar">MAGNETO es el sistema con el que MAGNUM trabaja todos los días: lo usa el mostrador, el taller, el depósito y la tienda online, y crece al ritmo del negocio.</p>
+    <span class="aviso-uso revelar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Software de uso interno · No se distribuye ni se descarga
+    </span>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="contenedor">
+    <img src="img/logo.png" alt="MAGNETO" width="80" height="22">
+    <span>MAGNETO · By MAGNUM · © 2026</span>
+  </div>
+</footer>
+
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Captura ampliada"><img alt=""><p>Clic o Esc para cerrar</p></div>
+
+<script>
+(function(){
+  const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Campo magnético del hero ---------- */
+  const lienzo = document.getElementById('campo');
+  const ctx = lienzo.getContext('2d');
+  let ancho = 0, alto = 0, particulas = [], polos = [], raton = {x:null,y:null};
+  function dimensionar(){
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    ancho = lienzo.clientWidth; alto = lienzo.clientHeight;
+    lienzo.width = ancho * dpr; lienzo.height = alto * dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const cx = ancho * .5, cy = alto * (ancho > 980 ? .5 : .3);
+    const sep = ancho * (ancho > 980 ? .36 : .3);
+    polos = [{x:cx - sep, y:cy, q: 1, bx:cx - sep, by:cy},{x:cx + sep, y:cy, q:-1, bx:cx + sep, by:cy}];
+    const cantidad = Math.round(Math.min(520, ancho * alto / 2600));
+    particulas = Array.from({length:cantidad}, nueva);
+    ctx.fillStyle = '#0b0d10'; ctx.fillRect(0,0,ancho,alto);
+  }
+  function nueva(){
+    const p = polos[Math.random() < .5 ? 0 : 1];
+    const a = Math.random() * Math.PI * 2, r = 14 + Math.random() * 30;
+    return {x:p.x + Math.cos(a) * r, y:p.y + Math.sin(a) * r, vida: 400 + Math.random() * 600, origen:p.q};
+  }
+  function campo(x, y){
+    let ex = 0, ey = 0;
+    for (const p of polos){
+      const dx = x - p.x, dy = y - p.y, d2 = dx*dx + dy*dy + 400, d = Math.sqrt(d2);
+      ex += p.q * dx / (d2 * d); ey += p.q * dy / (d2 * d);
+    }
+    return [ex, ey];
+  }
+  function cuadro(){
+    ctx.fillStyle = 'rgba(11,13,16,0.035)'; ctx.fillRect(0,0,ancho,alto);
+    for (const p of polos){
+      const tx = raton.x === null ? p.bx : p.bx + (raton.x - p.bx) * .06;
+      const ty = raton.y === null ? p.by : p.by + (raton.y - p.by) * .06;
+      p.x += (tx - p.x) * .04; p.y += (ty - p.y) * .04;
+    }
+    ctx.lineWidth = 1.1;
+    for (let i = 0; i < particulas.length; i++){
+      const s = particulas[i];
+      const [ex, ey] = campo(s.x, s.y);
+      const m = Math.hypot(ex, ey) || 1;
+      const paso = 2.2;
+      const nx = s.x + ex / m * paso * s.origen, ny = s.y + ey / m * paso * s.origen;
+      const mezcla = Math.max(0, Math.min(1, (s.x - (polos[0].x)) / ((polos[1].x - polos[0].x) || 1)));
+      const r = Math.round(224 + (79 - 224) * mezcla), g = Math.round(43 + (140 - 43) * mezcla), b = Math.round(43 + (255 - 43) * mezcla);
+      ctx.strokeStyle = `rgba(${r},${g},${b},0.32)`;
+      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(nx, ny); ctx.stroke();
+      s.x = nx; s.y = ny; s.vida--;
+      let cerca = false;
+      for (const p of polos){ if (p.q !== s.origen && Math.hypot(s.x - p.x, s.y - p.y) < 14) cerca = true; }
+      if (s.vida <= 0 || cerca || s.x < -50 || s.x > ancho + 50 || s.y < -50 || s.y > alto + 50) particulas[i] = nueva();
+    }
+    requestAnimationFrame(cuadro);
+  }
+  dimensionar();
+  addEventListener('resize', dimensionar);
+  lienzo.parentElement.addEventListener('pointermove', e => { const r = lienzo.getBoundingClientRect(); raton = {x:e.clientX - r.left, y:e.clientY - r.top}; });
+  lienzo.parentElement.addEventListener('pointerleave', () => raton = {x:null,y:null});
+  if (!reducido) requestAnimationFrame(cuadro);
+  else { for (let k = 0; k < 220; k++){ /* estampa estática */ for (const s of particulas){ const [ex,ey] = campo(s.x,s.y); const m = Math.hypot(ex,ey)||1; ctx.fillStyle='rgba(120,130,160,.25)'; ctx.fillRect(s.x,s.y,1,1); s.x += ex/m*2*s.origen; s.y += ey/m*2*s.origen; } } }
+
+  /* ---------- Aparición al hacer scroll ---------- */
+  const elementos = document.querySelectorAll('.revelar');
+  if ('IntersectionObserver' in window){
+    const obs = new IntersectionObserver(entradas => {
+      entradas.forEach(en => { if (en.isIntersecting){ en.target.classList.add('visto'); obs.unobserve(en.target); } });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    elementos.forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; obs.observe(el); });
+  } else elementos.forEach(el => el.classList.add('visto'));
+
+  /* ---------- Contadores ---------- */
+  const formato = new Intl.NumberFormat('es-AR');
+  document.querySelectorAll('[data-cuenta]').forEach(el => {
+    const fin = +el.dataset.cuenta; if (reducido) return;
+    const obs = new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) return; obs.disconnect();
+      const t0 = performance.now(), dur = 1600;
+      (function paso(t){ const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4); el.textContent = formato.format(Math.round(fin * e)); if (k < 1) requestAnimationFrame(paso); })(t0);
+    });
+    obs.observe(el);
+  });
+
+  /* ---------- Brillo que sigue al cursor en los pilares ---------- */
+  document.querySelectorAll('.pilar').forEach(p => p.addEventListener('pointermove', e => {
+    const r = p.getBoundingClientRect(); p.style.setProperty('--mx', (e.clientX - r.left) + 'px'); p.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+
+  /* ---------- Pestañas del recorrido ---------- */
+  const pestanias = [...document.querySelectorAll('.pestania')];
+  function activar(t){
+    pestanias.forEach(x => { x.setAttribute('aria-selected', x === t); document.getElementById(x.getAttribute('aria-controls')).classList.toggle('activo', x === t); });
+  }
+  pestanias.forEach((t, i) => {
+    t.addEventListener('click', () => activar(t));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight'){ e.preventDefault(); const s = pestanias[(i + 1) % pestanias.length]; s.focus(); activar(s); }
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft'){ e.preventDefault(); const s = pestanias[(i - 1 + pestanias.length) % pestanias.length]; s.focus(); activar(s); }
+    });
+  });
+
+  /* ---------- Visor de capturas ---------- */
+  const visor = document.getElementById('visor'), visorImg = visor.querySelector('img');
+  function abrir(src, alt){ visorImg.src = src; visorImg.alt = alt || ''; visor.classList.add('abierto'); }
+  document.querySelectorAll('[data-grande]').forEach(f => f.addEventListener('click', () => abrir(f.dataset.grande, f.querySelector('img').alt)));
+  document.querySelectorAll('.panel .ventana').forEach(v => v.addEventListener('click', () => { const im = v.querySelector('img:last-child'); abrir(im.src, im.alt); }));
+  visor.addEventListener('click', () => visor.classList.remove('abierto'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') visor.classList.remove('abierto'); });
+
+  /* ---------- Registro de eventos tipeado ---------- */
+  const lineas = [
+    ['gris','[12:09:00] '],['','Auto-Sync programado: iniciando pipeline maestro\n'],
+    ['gris','[12:09:02] '],['azu','Lista INVID importada · 2.110 artículos · mapeo recordado\n'],
+    ['gris','[12:09:04] '],['','Vinculación: 34 artículos nuevos por número de parte\n'],
+    ['gris','[12:09:05] '],['amar','Dólar por fórmula recalculado · precios ajustados con redondeo\n'],
+    ['gris','[12:09:09] '],['','TiendaNube: 872 publicaciones con stock al día\n'],
+    ['gris','[12:09:11] '],['','Mercado Libre: precio por reglas = igual · sin cambios que subir\n'],
+    ['gris','[12:09:12] '],['roj','Aviso: 3 productos sin foto · resaltados en el listado\n'],
+    ['gris','[12:09:14] '],['','Backup semanal programado · base + config\n'],
+    ['gris','[12:09:15] '],['azu','Listo. Todo sincronizado. ✓\n']
+  ];
+  const registro = document.getElementById('registro');
+  function pintarTodo(){ registro.innerHTML = lineas.map(([c,t]) => c ? `<span class="${c}">${t}</span>` : t).join('') + '<span class="cursor"></span>'; }
+  if (reducido) pintarTodo();
+  else {
+    let iniciado = false;
+    new IntersectionObserver(([en], o) => {
+      if (!en.isIntersecting || iniciado) return; iniciado = true; o.disconnect();
+      let li = 0, ci = 0, html = '';
+      (function tipear(){
+        if (li >= lineas.length){ registro.innerHTML = html + '<span class="cursor"></span>'; return; }
+        const [c, t] = lineas[li];
+        ci++;
+        const parcial = t.slice(0, ci);
+        registro.innerHTML = html + (c ? `<span class="${c}">${parcial}</span>` : parcial) + '<span class="cursor"></span>';
+        if (ci >= t.length){ html += c ? `<span class="${c}">${t}</span>` : t; li++; ci = 0; setTimeout(tipear, t.endsWith('\n') ? 260 : 10); }
+        else setTimeout(tipear, 14);
+      })();
+    }, {threshold:.4}).observe(registro);
+  }
+})();
+</script>
+<!--tiniebla-bar--><div style="all:initial;display:block;background:#0B0A0D;border-top:3px solid #C61F2B;padding:22px 16px 26px;text-align:center;font:500 14px/1.6 Archivo,system-ui,sans-serif;color:#A59DAA"><a href="../" style="display:inline-flex;align-items:center;gap:10px;color:#F2EDE4;text-decoration:none;font-weight:700"><img src="../marca/favicon-48.png" alt="" width="28" height="28" style="display:block">Tiniebla Studio · ver todos los productos</a><div style="margin-top:6px">San Martín de los Andes, Argentina</div></div><!--/tiniebla-bar--></body>
+</html>
