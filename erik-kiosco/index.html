@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ERIK Kiosco: la app de la tablet del mostrador. El cliente que espera charla con ERIK, recorre el catálogo y escanea productos para ver el precio.">
+<meta name="theme-color" content="#14181f">
+<title>ERIK Kiosco · La tablet del mostrador</title>
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{--bg:#14181f;--sup:#1c2430;--alta:#263040;--borde:#33404f;--tx:#f1f4f8;--mut:#a9b4c2;--ten:#7d8897;
+--mag:#2f6fd6;--magc:#5b93ec;--erik:#e2312f;--hay:#4fd38e;--aviso:#f2c063;--u:24px;
+--t:"Barlow Condensed","Arial Narrow",sans-serif;--b:Barlow,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:400 1.0625rem/1.55 var(--b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--magc)}
+:focus-visible{outline:3px solid var(--magc);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2*var(--u));margin-inline:auto}
+h1,h2,h3{font-family:var(--t);font-weight:700;text-transform:uppercase;line-height:1;letter-spacing:.02em}
+header{border-bottom:1px solid var(--borde)}
+header .wrap{display:flex;justify-content:center;align-items:center;gap:12px;padding:18px 0}
+header img{width:44px;height:44px;border-radius:10px}
+header b{font:700 1.6rem/1 var(--t);text-transform:uppercase;letter-spacing:.04em}
+header b span{color:var(--erik)}
+section{border-top:1px solid var(--borde);padding:72px 0}
+.hero{border-top:0;padding:56px 0 72px;text-align:center}
+.tag{display:inline-block;padding:4px 12px;border:1px solid var(--borde);border-radius:99px;color:var(--mut);font-size:.85rem;margin-bottom:18px}
+.hero h1{font-size:clamp(2.6rem,10vw,5.2rem);margin-bottom:18px}
+.hero h1 span{color:var(--erik)}
+.hero p{color:var(--mut);max-width:600px;margin:0 auto}
+.hero .priv{margin-top:14px;font-size:.92rem;color:var(--ten)}
+h2{font-size:clamp(2rem,7vw,3.2rem);margin-bottom:14px;text-align:center}
+.lead{color:var(--mut);max-width:620px;margin:0 auto;text-align:center}
+.nota{color:var(--ten);font-size:.85rem;text-align:center;margin-top:14px}
+
+/* tablet de esquema */
+.tab{width:100%;max-width:560px;margin:40px auto 0;aspect-ratio:16/10;background:#0a0d12;border:2px solid var(--borde);border-radius:26px;padding:12px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.pan{width:100%;height:100%;background:var(--bg);border-radius:14px;overflow:hidden;position:relative;display:flex;flex-direction:column;font-size:clamp(.55rem,1.8vw,.8rem);line-height:1.3}
+.bar{display:flex;align-items:center;gap:6px;padding:6px 10px;background:var(--sup);border-bottom:1px solid var(--borde);color:var(--mut);font-weight:600}
+.bar i{width:14px;height:14px;border-radius:4px;background:var(--erik);flex:none}
+.bar em{margin-left:auto;font-style:normal;color:var(--ten)}
+.cuerpo{flex:1;padding:8px;display:flex;gap:8px;min-height:0}
+.espera{flex:1;display:grid;place-items:center;text-align:center;gap:6px;padding:8px}
+.espera .t{font:700 clamp(1rem,4vw,1.8rem)/1 var(--t);text-transform:uppercase}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
+.tres span{background:var(--sup);border:1px solid var(--borde);border-radius:8px;padding:8px 4px;font-weight:600}
+.tres span::before{content:"";display:block;width:16px;height:16px;margin:0 auto 4px;border-radius:50%;background:var(--mag)}
+.toca{color:var(--mut);animation:lat 2.4s ease-in-out infinite}
+@keyframes lat{50%{opacity:.35}}
+.chat{flex:1;display:flex;flex-direction:column;gap:5px;justify-content:flex-end}
+.bur{max-width:78%;padding:5px 8px;border-radius:10px;background:var(--alta)}
+.bur.cl{align-self:flex-end;background:var(--mag)}
+.bur.ve{background:#1d4232;color:#cdeedd}
+.prod{display:flex;gap:5px}
+.prod span,.card{background:var(--sup);border:1px solid var(--borde);border-radius:7px;padding:5px;flex:1}
+.ph{height:22px;border-radius:4px;background:linear-gradient(135deg,#33404f,#263040);margin-bottom:3px}
+.ok{color:var(--hay);font-weight:600}
+.cons{color:var(--aviso);font-weight:600}
+.grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;align-content:start}
+.grid .ph{height:clamp(18px,5vw,40px)}
+.lado{width:34%;background:var(--sup);border:1px solid var(--borde);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:4px}
+.lado .ph{height:clamp(30px,8vw,70px)}
+.cam{flex:1;border-radius:8px;background:radial-gradient(circle at 50% 50%,#2a3442,#0b0f15);position:relative;overflow:hidden}
+.cam::before{content:"";position:absolute;left:18%;right:18%;top:38%;bottom:38%;border:2px solid var(--hay);border-radius:6px}
+.cam::after{content:"";position:absolute;left:18%;right:18%;top:50%;height:2px;background:var(--erik);box-shadow:0 0 10px var(--erik);animation:esc 2s ease-in-out infinite}
+@keyframes esc{0%,100%{transform:translateY(-14px)}50%{transform:translateY(14px)}}
+.lista{width:40%;display:flex;flex-direction:column;gap:4px}
+.lista div{background:var(--sup);border:1px solid var(--borde);border-radius:6px;padding:4px 6px;display:flex;justify-content:space-between;gap:4px}
+.lista div:first-child{border-color:var(--hay)}
+.franja{background:#4a3d22;color:var(--aviso);padding:4px 8px;font-weight:600;text-align:center}
+.lb{color:var(--ten)}
+@media(prefers-reduced-motion:reduce){.toca,.cam::after{animation:none}}
+
+/* bloques */
+.show{display:grid;grid-template-columns:1fr;gap:8px;align-items:center;margin-top:56px}
+.show h3{font-size:clamp(1.6rem,5vw,2.2rem);color:var(--magc);margin-bottom:10px}
+.show p{color:var(--mut)}
+.show ul{color:var(--mut);padding-left:20px;margin-top:10px}
+.show li{margin:4px 0}
+.show .tab{margin-top:16px}
+.steps{display:grid;grid-template-columns:1fr;gap:36px var(--u);margin-top:44px;text-align:center}
+.step b{display:flex;align-items:center;justify-content:center;width:54px;height:54px;margin:0 auto 14px;border:2px solid var(--erik);border-radius:50%;color:var(--erik);font:700 1.8rem/1 var(--t)}
+.step h3{font-size:1.7rem;margin-bottom:8px}
+.step p{color:var(--mut);max-width:320px;margin:0 auto}
+.cards{display:grid;grid-template-columns:1fr;gap:14px;margin-top:40px}
+.c{background:var(--sup);border:1px solid var(--borde);border-radius:14px;padding:20px}
+.c h3{font-size:1.45rem;margin-bottom:6px}
+.c p{color:var(--mut);font-size:.98rem}
+/* esquema ERIK / MAGNETO */
+.flujo{display:grid;grid-template-columns:1fr;gap:10px;margin:44px auto 0;max-width:900px;align-items:center;text-align:center}
+.nodo{background:var(--sup);border:1px solid var(--borde);border-radius:14px;padding:18px}
+.nodo h3{font-size:1.6rem;margin-bottom:6px}
+.nodo p{color:var(--mut);font-size:.95rem}
+.nodo.yo{border-color:var(--erik)}
+.nodo a{font-weight:600}
+.flecha{color:var(--ten);font:700 1.6rem/1 var(--t)}
+.flecha::before{content:"↓"}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:28px}
+.chips span{background:var(--sup);border:1px solid var(--borde);border-radius:99px;padding:5px 14px;font-size:.92rem}
+.log{max-width:720px;margin:36px auto 0;border-left:2px solid var(--borde);padding-left:22px}
+.log h3{font-size:1.5rem;margin:22px 0 8px;color:var(--magc)}
+.log h3:first-child{margin-top:0}
+.log h3 small{font:400 .95rem/1 var(--b);color:var(--ten);text-transform:none;letter-spacing:0}
+.log ul{color:var(--mut);padding-left:18px}
+.log li{margin:5px 0}
+.log li b{color:var(--tx)}
+footer{border-top:1px solid var(--borde);padding:32px 0 40px;text-align:center;color:var(--mut);font-size:.95rem}
+footer strong{display:block;color:var(--tx);font:700 1.3rem/1 var(--t);letter-spacing:.06em;margin-bottom:8px;text-transform:uppercase}
+@media(min-width:760px){
+ .steps{grid-template-columns:repeat(3,1fr)}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .show{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px}
+ .show.rev .txt{order:2}
+ .show .tab{margin-top:0}
+ .flujo{grid-template-columns:1fr auto 1fr auto 1fr}
+ .flecha::before{content:"↔"}
+}
+</style>
+<!--tiniebla-capa--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"><link rel="stylesheet" href="../marca/tiniebla.css"><script src="../marca/tiniebla.js" defer></script><!--/tiniebla-capa--></head>
+<body>
+<header><div class="wrap">
+ <img src="img/icono.webp" width="44" height="44" alt="">
+ <b>ERIK <span>Kiosco</span></b>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+ <span class="tag">App de tablet · Android · Expo</span>
+ <h1>El mostrador <span>atiende solo</span></h1>
+ <p>La app de la tablet del local de Mag Tecnología. El cliente que espera charla con ERIK, recorre el catálogo y escanea productos para ver el precio, sin esperar a que se libere alguien.</p>
+ <p class="priv">Uso interno del local: el código es privado y la app no se descarga desde acá.</p>
+ <div class="tab" role="img" aria-label="Esquema de la pantalla de espera: tres botones y «Tocá la pantalla para empezar»">
+  <div class="pan">
+   <div class="bar"><i></i>ERIK Kiosco</div>
+   <div class="espera">
+    <div class="tres"><span>Preguntale a ERIK</span><span>Ver productos</span><span>Escanear</span></div>
+    <div class="toca">Tocá la pantalla para empezar</div>
+   </div>
+  </div>
+ </div>
+ <p class="nota">Esquema de la pantalla, con datos de ejemplo.</p>
+</div></section>
+
+<section id="como"><div class="wrap">
+ <h2>Cómo funciona</h2>
+ <p class="lead">La tablet va en un atril en el mostrador, fijada en la app para que nadie salga de ella.</p>
+ <div class="steps">
+  <div class="step"><b>1</b><h3>Se vincula</h3><p>Escanea el QR de la pestaña «Tablet» de ERIK. Si la cámara no puede, se pega el código a mano.</p></div>
+  <div class="step"><b>2</b><h3>El cliente toca</h3><p>Pregunta, busca en el catálogo o pasa productos por la cámara.</p></div>
+  <div class="step"><b>3</b><h3>Responde el local</h3><p>ERIK contesta con los datos de MAGNETO: precio y si hay, al momento.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Pantallas</h2>
+ <p class="lead">Todo lo que ve el cliente, pensado para tocar con el dedo.</p>
+
+ <div class="show">
+  <div class="txt">
+   <h3>Charla con ERIK</h3>
+   <p>El cliente pregunta como le sale y ERIK responde. Los productos que nombra aparecen como tarjetas que se tocan para ver la ficha.</p>
+   <ul>
+    <li>Si un vendedor toma la charla desde ERIK, en la tablet se ve «Te atiende un vendedor del local».</li>
+    <li>«Preguntarle a ERIK» desde una ficha deja la pregunta escrita para cambiarla; no se manda sola.</li>
+    <li>Acostada y ancha, al costado quedan todos los productos que mostró.</li>
+   </ul>
+  </div>
+  <div class="tab" role="img" aria-label="Esquema de la charla: pregunta del cliente y respuesta con tarjetas de productos">
+   <div class="pan">
+    <div class="bar"><i></i>Charla con ERIK</div>
+    <div class="cuerpo"><div class="chat">
+     <div class="bur cl">¿Tienen auriculares inalámbricos?</div>
+     <div class="bur">Sí, mirá estos:</div>
+     <div class="prod"><span><div class="ph"></div>Auricular A <span class="ok">Disponible</span></span><span><div class="ph"></div>Auricular B <span class="cons">Consultá</span></span></div>
+     <div class="bur ve">Te atiende un vendedor del local</div>
+    </div></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="show rev">
+  <div class="txt">
+   <h3>Catálogo y ficha</h3>
+   <p>Buscador, rubros y una grilla con foto, precio y disponibilidad. Si no hay exactamente lo que se buscó, avisa que muestra lo más parecido.</p>
+   <ul>
+    <li>La ficha trae foto grande, descripción y miniaturas de todas las fotos del producto.</li>
+    <li>En la tablet acostada, la ficha se abre en un panel al costado de la grilla.</li>
+    <li>Al cliente nunca se le muestran cantidades: solo «Disponible» o «Consultá disponibilidad».</li>
+   </ul>
+  </div>
+  <div class="tab" role="img" aria-label="Esquema del catálogo con la ficha del producto en un panel al costado">
+   <div class="pan">
+    <div class="bar"><i></i>Ver productos <em>Buscar…</em></div>
+    <div class="cuerpo">
+     <div class="grid">
+      <div class="card"><div class="ph"></div>Producto 1<br><span class="ok">Disponible</span></div>
+      <div class="card"><div class="ph"></div>Producto 2<br><span class="ok">Disponible</span></div>
+      <div class="card"><div class="ph"></div>Producto 3<br><span class="cons">Consultá</span></div>
+      <div class="card"><div class="ph"></div>Producto 4<br><span class="ok">Disponible</span></div>
+      <div class="card"><div class="ph"></div>Producto 5<br><span class="ok">Disponible</span></div>
+      <div class="card"><div class="ph"></div>Producto 6<br><span class="cons">Consultá</span></div>
+     </div>
+     <div class="lado"><div class="ph"></div><b>Producto 2</b><span class="lb">Descripción y fotos</span><span class="ok">Disponible</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="show">
+  <div class="txt">
+   <h3>Escáner continuo</h3>
+   <p>La cámara lee códigos de barras uno atrás de otro sin tocar la tablet. Cada producto queda en una lista al costado, el último arriba y sin repetidos, con su precio.</p>
+   <ul>
+    <li>Un destello verde en toda la pantalla avisa que el código se encontró.</li>
+    <li>Arranca con la cámara de adelante (la tablet va en un atril); un interruptor pasa a la de atrás.</li>
+    <li>Si el código no se lee, se escribe el número de artículo arriba de la lista.</li>
+    <li>La lista se vacía al terminar o cuando la tablet vuelve sola a la espera.</li>
+   </ul>
+  </div>
+  <div class="tab" role="img" aria-label="Esquema del escáner: la cámara a la izquierda y la lista de escaneados a la derecha">
+   <div class="pan">
+    <div class="bar"><i></i>Escanear <em>Cámara de adelante</em></div>
+    <div class="cuerpo">
+     <div class="cam"></div>
+     <div class="lista"><div><span>Producto C</span><b>$ —</b></div><div><span>Producto B</span><b>$ —</b></div><div><span>Producto A</span><b>$ —</b></div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Sin la PC, sigue mostrando precios</h2>
+ <p class="lead">Si la tablet no llega a ERIK y el local configuró el respaldo, el catálogo, las fichas y el escáner buscan directo en la tienda online de Tiendanube, con un permiso que solo deja leer productos.</p>
+ <div class="tab" role="img" aria-label="Esquema del modo respaldo con la franja de aviso abajo">
+  <div class="pan">
+   <div class="bar"><i></i>Ver productos</div>
+   <div class="cuerpo"><div class="grid">
+    <div class="card"><div class="ph"></div>Producto 1<br><span class="ok">Disponible</span></div>
+    <div class="card"><div class="ph"></div>Producto 2<br><span class="cons">Consultá</span></div>
+    <div class="card"><div class="ph"></div>Producto 3<br><span class="ok">Disponible</span></div>
+   </div></div>
+   <div class="franja">Sin conexión con el local: precios e info de la tienda online. Confirmalos en el mostrador</div>
+  </div>
+ </div>
+ <div class="cards">
+  <div class="c"><h3>Vuelve sola</h3><p>Cada 30 segundos busca a ERIK otra vez y, si lo encuentra, sigue con él.</p></div>
+  <div class="c"><h3>Nunca un catálogo vacío</h3><p>Sin ERIK ni respaldo dice «Sin conexión con el local»; si no se pudo consultar, lo dice, en vez de decir que no hay productos.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Para el personal</h2>
+ <p class="lead">Manteniendo apretado el logo del local unos segundos se abren los ajustes, protegidos con un PIN de 4 números.</p>
+ <div class="cards">
+  <div class="c"><h3>Modo admin</h3><p>En la ficha y en el escáner muestra el stock (total, del local y online) y los códigos: artículo, código de barras y si está en la tienda online.</p></div>
+  <div class="c"><h3>Listas guardadas</h3><p>Lo escaneado se guarda como lista con nombre y queda en la tablet aunque se reinicie. Se abre, se exporta o se borra.</p></div>
+  <div class="c"><h3>PDF y Excel</h3><p>Exporta la lista y abre el menú de compartir de Android. Lleva precio, disponibilidad y total, nunca cantidades en stock.</p></div>
+  <div class="c"><h3>Cámara y versión</h3><p>Zoom, foco automático o fijo y «Reenfocar». La app busca versiones nuevas y se actualiza desde los ajustes.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Cualquier pantalla</h2>
+ <div class="cards">
+  <div class="c"><h3>Gira con la tablet</h3><p>Acostada o parada, cada pantalla se acomoda; en el escáner parado, la cámara va arriba y la lista abajo. Respeta el bloqueo de rotación de Android.</p></div>
+  <div class="c"><h3>Del celu a la tablet grande</h3><p>Las medidas se escalan según el lado corto de la pantalla, todo lo que se toca mide al menos 48 dp y el contenido no se estira de punta a punta.</p></div>
+  <div class="c"><h3>Vuelve a la espera</h3><p>Por inactividad, o con «Terminar», vuelve a la pantalla de espera y borra lo del cliente anterior.</p></div>
+  <div class="c"><h3>Avisos claros</h3><p>Si ERIK la pone en pausa se ve el aviso de pausa; si se renovó el vínculo, «Esta tablet no está vinculada».</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>La familia</h2>
+ <p class="lead">ERIK Kiosco es solo la pantalla del mostrador. Habla únicamente con ERIK, y ERIK es quien le pide los datos a MAGNETO.</p>
+ <div class="flujo">
+  <div class="nodo yo"><h3>ERIK Kiosco</h3><p>La tablet: charla, catálogo y escáner para el cliente.</p></div>
+  <div class="flecha" aria-hidden="true"></div>
+  <div class="nodo"><h3>ERIK</h3><p>El asistente del local. Tiene la pestaña «Tablet» para vincularla, pausarla y elegir las promos.</p><p><a href="../erik/">Ver ERIK →</a></p></div>
+  <div class="flecha" aria-hidden="true"></div>
+  <div class="nodo"><h3>MAGNETO</h3><p>El sistema de gestión: productos, precios y stock.</p><p><a href="../magneto/">Ver MAGNETO →</a></p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Novedades</h2>
+ <div class="log">
+  <h3>1.2.0 <small>· 1 de diciembre de 2026</small></h3>
+  <ul>
+   <li><b>Respaldo de Tiendanube:</b> sin la PC, la tablet sigue mostrando precios de la tienda online.</li>
+   <li><b>Número de artículo</b> en el escáner, para cuando el código no se lee.</li>
+   <li><b>Destello verde</b> cuando un código se encuentra.</li>
+   <li><b>Modo admin</b> con stock y códigos, <b>listas guardadas</b> y <b>exportar en PDF y Excel</b>.</li>
+   <li><b>Todas las fotos</b> del producto en la ficha, con miniaturas.</li>
+   <li>Las tarjetas de la espera ahora son botones, y la pregunta a ERIK ya no se manda sola.</li>
+  </ul>
+  <h3>1.1.0</h3>
+  <ul>
+   <li>Escáner continuo con la lista al costado, la app gira con la tablet y se actualiza sola.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Tecnología</h2>
+ <p class="lead">Una app Android hecha con las mismas herramientas que MAGNETITO, que entra en una tablet de 32 bits.</p>
+ <div class="chips">
+  <span>React Native</span><span>Expo SDK 58</span><span>Expo Router</span><span>TypeScript</span><span>expo-camera</span><span>expo-secure-store</span><span>expo-print</span><span>fflate</span><span>API de Tiendanube</span>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <strong>ERIK Kiosco</strong>
+ San Martín de los Andes, Argentina
+</div></footer>
+<!--tiniebla-bar--><div class="tn-grano" aria-hidden="true"></div><div class="tn-barra" role="contentinfo" aria-label="Tiniebla Studio"><div class="tn-term"><span><span class="tn-user">tiniebla@studio</span>:<span class="tn-ruta">~/erik-kiosco</span>$</span><a href="../">cd ~ <span class="tn-com"># ver todos los productos</span></a><span class="tn-cursor" aria-hidden="true"></span></div><div class="tn-pie"><img src="../marca/favicon-48.png" alt="" width="22" height="22"><b>Tiniebla Studio</b><i>//</i><span>San Martín de los Andes, Argentina</span><i>\m/</i></div></div><!--/tiniebla-bar--></body>
+</html>
