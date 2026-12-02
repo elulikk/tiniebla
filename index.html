@@ -14,7 +14,9 @@
 <link rel="apple-touch-icon" href="marca/app-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Grenze+Gotisch:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="marca/tiniebla.css">
+<script src="marca/tiniebla.js" defer></script>
 <style>
 :root{
   --bg:#0B0A0D; --bg2:#141218; --line:#2A2630;
@@ -135,6 +137,92 @@ p{margin:0}
   .principios div{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ======================================================================
+   Sello Tiniebla: heavy metal + programador + un toque gamer
+   (los títulos h1/h2 en gótica los pone marca/tiniebla.css)
+   ====================================================================== */
+:root{--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--metal:'Grenze Gotisch',Georgia,serif;--verde:#7CFF6B;--azul:#6CB6FF;--dim:#6E6675}
+body{background:radial-gradient(1100px 560px at 85% -10%,rgba(198,31,43,.14),transparent 60%) fixed,var(--bg)}
+h1{font-size:clamp(2.6rem,6.4vw,4.6rem);text-shadow:0 2px 0 #000,0 0 46px rgba(198,31,43,.25)}
+h2{font-size:clamp(1.6rem,3vw,2.1rem)}
+
+/* Menú lateral como árbol de archivos */
+.side{background:linear-gradient(180deg,#0e0c11,var(--bg))}
+.nav a{font-family:var(--mono);font-size:.86rem}
+.nav .grupo>a::before{content:"▸ ";color:var(--dim)}
+.nav .grupo.abierto>a::before{content:"▾ ";color:var(--red2)}
+.nav .grupo>ul a::before{content:"├ ";color:var(--dim)}
+.nav .grupo>ul li:last-child a::before{content:"└ "}
+.nav a[aria-current]{background:linear-gradient(90deg,rgba(198,31,43,.16),transparent)}
+.side .pie{font-family:var(--mono);font-size:.76rem;color:var(--dim)}
+.side .pie::before{content:"// ";color:var(--red)}
+.bar button{font-family:var(--mono);border-radius:0}
+
+/* Portada: prompt, jefa final y pinchos */
+.prompt{font:400 .86rem var(--mono);color:var(--mut);margin:0 0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prompt b{color:var(--verde);font-weight:400}.prompt i{font-style:normal;color:var(--azul)}
+.cur{display:inline-block;width:.6em;height:1.1em;background:var(--red2);vertical-align:-.18em;margin-left:4px;animation:tn-parpadeo 1s steps(1) infinite}
+.portada{border-bottom:0;padding-bottom:30px}
+.arena{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.arena::before,.arena::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.arena::before{inset:0;background:repeating-conic-gradient(rgba(198,31,43,.6) 0 3deg,transparent 3deg 12deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 78%,#000 79% 93%,transparent 94%);mask:radial-gradient(closest-side,transparent 78%,#000 79% 93%,transparent 94%);
+  animation:girar 40s linear infinite}
+.arena::after{inset:9%;border:1px dashed rgba(242,237,228,.18);animation:girar 60s linear infinite reverse}
+.portada .arena img{width:78%;filter:drop-shadow(0 20px 50px rgba(198,31,43,.35))}
+@keyframes girar{to{transform:rotate(360deg)}}
+.vida{margin-top:10px;font:700 .66rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.vida span{display:block;margin-bottom:6px}
+.vida div{height:9px;border:1px solid #3a333f;padding:1px;background:#0e0c11}
+.vida div::before{content:"";display:block;height:100%;background:repeating-linear-gradient(90deg,var(--red2) 0 12px,var(--red) 12px 14px);box-shadow:0 0 10px rgba(224,52,63,.5)}
+.pinchos{height:16px;margin:0 0 4px;opacity:.85;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='16'%3E%3Cpath d='M0 16 L11 0 L22 16Z' fill='%23C61F2B'/%3E%3C/svg%3E") repeat-x bottom/22px 16px}
+
+/* Índice de rubros: comentarios de código y lista de niveles */
+.indice .ruta{display:block;font:400 .78rem var(--mono);color:var(--red2);letter-spacing:.06em;margin-bottom:4px}
+.indice p{font-family:var(--mono);font-size:.84rem;color:var(--dim)}
+.indice p::before{content:"// ";color:var(--red)}
+.indice li a{font-family:var(--mono);font-size:.92rem}
+.indice li a::before{content:"▶";color:transparent;margin-right:-.4em;transition:color .15s,margin .15s}
+.indice li a:hover::before{color:var(--red2);margin-right:.6em}
+.indice li a span{font-size:.78rem;margin-left:auto}
+
+/* Filas de un rubro: selección de nivel */
+.intro{font-size:1.05rem}
+.fila{position:relative;padding:22px 14px;margin:0 -14px;transition:background .2s}
+.fila:hover{background:linear-gradient(90deg,rgba(198,31,43,.1),transparent 70%)}
+.fila .mini,.portada-prod{border-radius:0;position:relative;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.fila .mini::after,.portada-prod::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.22) 2px 3px)}
+.fila .mini img{filter:grayscale(.55) contrast(1.05);transition:filter .35s,transform .45s}
+.fila:hover .mini img{filter:none;transform:scale(1.04)}
+.fila h2{font-size:1.9rem}
+.tipo{font-family:var(--mono);font-size:.8rem;letter-spacing:.04em}
+.fila .tipo::before{content:"> "}
+.mini.tipografico span,.portada-prod.tipografico span{font-family:var(--metal);font-stretch:100%;font-weight:700}
+.mini.tipografico span{font-size:1.6rem}
+
+/* Ficha de un producto */
+.ficha .tipo{font-size:.86rem}
+.btn{font-family:var(--mono);font-size:.86rem;letter-spacing:.06em;text-transform:uppercase;border-radius:0}
+.btn.principal::before{content:"▶ "}
+.funciones h2::before{content:"$ ls ";font:400 .9rem var(--mono);color:var(--verde);vertical-align:middle}
+.funciones a{font-family:var(--mono);font-size:.92rem}
+.funciones a::before{content:"./";color:var(--dim)}
+
+/* Cómo trabajamos: hoja de personaje */
+.principios dt{font:700 .86rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.principios dt::before{content:"[+] ";color:var(--verde)}
+
+/* Pie: una línea de terminal */
+.pie-vista{font:400 .8rem/1.7 var(--mono);color:var(--dim)}
+.pie-vista b{color:var(--verde);font-weight:400}.pie-vista i{font-style:normal;color:var(--azul)}
+
+@media(max-width:900px){
+  .portada .jefa{width:190px;order:-1}
+  .portada .arena img{width:78%}
+  .fila{margin:0;padding:20px 0}
+  .prompt{font-size:.78rem}
+}
 </style>
 </head>
 <body>
@@ -252,16 +340,21 @@ p{margin:0}
     return '<div class="mini tipografico" style="--c:'+p.color+'"><span>'+esc(p.nombre)+'</span></div>';
   }
   function pieVista(){
-    return '<p class="pie-vista">Tiniebla Studio, hecho por <a href="https://github.com/elulikk">elulikk</a> en San Martín de los Andes.</p>';
+    return '<p class="pie-vista"><b>tiniebla@studio</b>:<i>~</i>$ whoami<br>Tiniebla Studio, hecho por <a href="https://github.com/elulikk">elulikk</a> en San Martín de los Andes. \\m/</p>';
+  }
+  function prompt(dir,cmd){
+    return '<p class="prompt"><b>tiniebla@studio</b>:<i>~'+dir+'</i>$ '+cmd+'<span class="cur" aria-hidden="true"></span></p>';
   }
 
   function vistaInicio(){
-    var h='<div class="portada"><div><h1>Tiniebla Studio</h1>'+
+    var h='<div class="portada"><div>'+prompt('','./tiniebla --start')+'<h1>Tiniebla Studio</h1>'+
       '<p class="intro">Software hecho en San Martín de los Andes: sistemas para negocios, herramientas de taller, apps de celular y juegos. Cada producto tiene su propia página.</p></div>'+
-      '<img src="marca/perra-oscuro.svg" alt="Tiniebla, la perra negra del logo" width="250" height="255"></div>';
+      '<div class="jefa"><div class="arena"><img src="marca/perra-oscuro.svg" alt="Tiniebla, la perra negra del logo" width="250" height="255"></div>'+
+      '<div class="vida" aria-hidden="true"><span>Tiniebla · jefa final</span><div></div></div></div></div>'+
+      '<div class="pinchos" aria-hidden="true"></div>';
     h+='<div class="indice">';
     RUBROS.forEach(function(r){
-      h+='<section><h2><a href="'+ruta(r.id)+'">'+esc(r.titulo)+'</a></h2><p>'+esc(r.intro)+'</p><ul>';
+      h+='<section><span class="ruta">~/'+r.id+'</span><h2><a href="'+ruta(r.id)+'">'+esc(r.titulo)+'</a></h2><p>'+esc(r.intro)+'</p><ul>';
       deRubro(r.id).forEach(function(p){
         h+='<li><a href="'+ruta(r.id,p.id)+'">'+esc(p.nombre)+'<span>'+esc(p.tipo.split(',')[0])+'</span></a></li>';
       });
@@ -272,7 +365,7 @@ p{margin:0}
   }
 
   function vistaRubro(r){
-    var h='<h1>'+esc(r.titulo)+'</h1><p class="intro">'+esc(r.intro)+'</p><div class="filas">';
+    var h=prompt('/'+r.id,'ls')+'<h1>'+esc(r.titulo)+'</h1><p class="intro">'+esc(r.intro)+'</p><div class="filas">';
     deRubro(r.id).forEach(function(p){
       h+='<a class="fila" href="'+ruta(r.id,p.id)+'">'+miniatura(p)+
         '<div><h2>'+esc(p.nombre)+'</h2><p class="tipo">'+esc(p.tipo)+'</p><p>'+esc(p.desc)+'</p></div></a>';
@@ -340,5 +433,6 @@ p{margin:0}
   ir();
 })();
 </script>
+<div class="tn-grano" aria-hidden="true"></div>
 </body>
 </html>

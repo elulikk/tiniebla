@@ -1,0 +1,76 @@
+/* Capa Tiniebla: el sello heavy metal / programador / gamer que comparten todas las páginas del sitio.
+   Se carga después del estilo propio de cada producto, así que solo pisa lo justo:
+   títulos en gótica, navegación y rótulos en monospace, botones con esquinas cortadas,
+   grano + scanlines encima de todo y la barra de terminal del pie.
+   Las páginas con skins propios (Fixi, <html data-skin>) conservan sus tipografías y botones. */
+
+:root{
+  --tn-negro:#0B0A0D; --tn-carbon:#141218; --tn-linea:#2A2630;
+  --tn-hueso:#F2EDE4; --tn-gris:#A59DAA; --tn-rojo:#C61F2B; --tn-rojo2:#E0343F; --tn-verde:#7CFF6B;
+  --tn-metal:'Grenze Gotisch','UnifrakturCook',Georgia,serif;
+  --tn-mono:'JetBrains Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;
+  scrollbar-color:var(--tn-rojo) var(--tn-negro);
+}
+::selection{background:var(--tn-rojo);color:#fff}
+
+/* ---------- Títulos en gótica (legibles: nunca en mayúsculas forzadas ni itálica) ---------- */
+:root:not([data-skin]) :is(h1,h2){
+  font-family:var(--tn-metal)!important;
+  font-weight:700!important;
+  font-style:normal!important;
+  text-transform:none!important;
+  letter-spacing:.005em!important;
+  line-height:1.04;
+}
+
+/* ---------- Navegación y rótulos como código ---------- */
+:root:not([data-skin]) nav a{font-family:var(--tn-mono)!important;letter-spacing:-.01em}
+:root:not([data-skin]) :is(.tag,.kicker,.rotulo,.migas){font-family:var(--tn-mono)!important;letter-spacing:.04em}
+
+/* ---------- Botones con esquinas cortadas, tipo placa de metal ---------- */
+:root:not([data-skin]) :is(.btn,.boton){
+  border-radius:0!important;
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+}
+
+/* ---------- Grano de fotocopia + scanlines de monitor CRT, encima de todo ---------- */
+.tn-grano{position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.075;
+  background:
+    repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.55) 2px 3px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- Barra del pie: una línea de terminal ---------- */
+.tn-barra{all:initial;display:block;position:relative;background:var(--tn-negro);color:var(--tn-gris);
+  font:400 13px/1.7 var(--tn-mono);padding:30px 16px 30px;text-align:center;border-top:1px solid var(--tn-linea)}
+.tn-barra::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;pointer-events:none;
+  background:linear-gradient(135deg,transparent 6px,var(--tn-rojo) 6px 7px,transparent 7px) 0 0/14px 10px,
+             linear-gradient(-135deg,transparent 6px,var(--tn-rojo) 6px 7px,transparent 7px) 0 0/14px 10px}
+.tn-barra *{box-sizing:border-box;font:inherit;color:inherit}
+.tn-term{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 .55em;
+  background:var(--tn-carbon);border:1px solid var(--tn-linea);border-left:3px solid var(--tn-rojo);padding:10px 16px;max-width:100%}
+.tn-term .tn-user{color:var(--tn-verde)}
+.tn-term .tn-ruta{color:#6CB6FF}
+.tn-term a{color:var(--tn-hueso);text-decoration:none;font-weight:700}
+.tn-term a:hover{color:#fff;text-shadow:0 0 12px var(--tn-rojo)}
+.tn-term a:focus-visible{outline:2px solid var(--tn-rojo2);outline-offset:3px}
+.tn-term .tn-com{color:#6E6675;font-weight:400}
+.tn-cursor{display:inline-block;width:.6em;height:1.1em;background:var(--tn-rojo2);vertical-align:-.15em;animation:tn-parpadeo 1s steps(1) infinite}
+.tn-pie{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;margin-top:14px;font-size:12px;letter-spacing:.04em}
+.tn-pie img{display:block;width:22px;height:22px}
+.tn-pie b{font:400 18px/1 var(--tn-metal);color:var(--tn-hueso);letter-spacing:.02em}
+.tn-pie i{font-style:normal;color:var(--tn-rojo2)}
+@keyframes tn-parpadeo{50%{opacity:0}}
+
+/* ---------- Modo dios (↑↑↓↓←→←→ B A) ---------- */
+.tn-dios body{animation:tn-temblor .09s 14 linear}
+.tn-aviso{position:fixed;left:50%;top:50%;z-index:2147483001;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;
+  font:700 clamp(2.4rem,8vw,5rem)/1 var(--tn-metal);color:#fff;text-align:center;white-space:nowrap;
+  background:rgba(11,10,13,.9);border:1px solid var(--tn-rojo);padding:.4em .6em .5em;
+  text-shadow:3px 0 var(--tn-rojo),-3px 0 #2ff3ff,0 0 40px var(--tn-rojo);transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .25s}
+.tn-aviso small{display:block;margin-top:10px;font:700 .9rem/1 var(--tn-mono);letter-spacing:.3em;color:var(--tn-verde);text-shadow:none}
+.tn-dios .tn-aviso{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.tn-dios .tn-grano{opacity:.22;background-color:rgba(198,31,43,.18)}
+@keyframes tn-temblor{0%{transform:translate(0)}25%{transform:translate(3px,-2px)}50%{transform:translate(-3px,2px)}75%{transform:translate(2px,3px)}100%{transform:translate(0)}}
+
+@media(prefers-reduced-motion:reduce){.tn-cursor{animation:none}.tn-dios body{animation:none}}
+@media print{.tn-grano,.tn-barra{display:none}}

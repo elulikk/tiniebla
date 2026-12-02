@@ -369,6 +369,10 @@ def main():
         s = s[:i] + tarjetas_portada() + s[j:]
         idx.write_text(s, encoding="utf-8", newline="\n")
         print("ok portada")
+    # Sello Tiniebla (fuentes, grano, barra de terminal) en las subpáginas recién generadas.
+    import tiniebla_capa
+    for a in AREAS:
+        tiniebla_capa.aplicar(RAIZ / a["slug"] / "index.html")
 
 
 if __name__ == "__main__":
