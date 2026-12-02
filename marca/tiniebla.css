@@ -74,3 +74,4 @@
 
 @media(prefers-reduced-motion:reduce){.tn-cursor{animation:none}.tn-dios body{animation:none}}
 @media print{.tn-grano,.tn-barra{display:none}}
+.tn-embebida .tn-grano,.tn-embebida .tn-barra{display:none!important}

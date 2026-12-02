@@ -217,7 +217,24 @@ h2{font-size:clamp(1.6rem,3vw,2.1rem)}
 .pie-vista{font:400 .8rem/1.7 var(--mono);color:var(--dim)}
 .pie-vista b{color:var(--verde);font-weight:400}.pie-vista i{font-style:normal;color:var(--azul)}
 
+/* Proyecto abierto adentro: la landing ocupa todo el panel y el menú lateral queda */
+body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;position:sticky;top:0}
+.proyecto{display:flex;flex-direction:column;height:100%}
+.barra-proy{display:flex;align-items:stretch;gap:14px;padding:0 0 0 16px;min-height:46px;border-bottom:1px solid var(--line);background:#0e0c11;white-space:nowrap}
+.barra-proy .migas{margin:0;align-self:center;font-size:.76rem;color:var(--dim)}
+.barra-proy .migas a{color:var(--mut);text-decoration:none}
+.pestanas{display:flex;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.pestanas a{display:flex;align-items:center;font:400 .8rem var(--mono);color:var(--mut);text-decoration:none;padding:0 13px;border-bottom:2px solid transparent}
+.pestanas a:hover{color:var(--ink);background:rgba(198,31,43,.08)}
+.pestanas a[aria-current]{color:var(--ink);border-bottom-color:var(--red)}
+.aparte{display:grid;place-items:center;width:46px;border-left:1px solid var(--line);color:var(--mut);text-decoration:none;font:700 1rem var(--mono)}
+.aparte:hover{color:var(--ink);background:var(--red)}
+.marco{flex:1;width:100%;border:0;display:block;background:var(--bg)}
+
 @media(max-width:900px){
+  body.en-proyecto .vista{height:calc(100dvh - 58px);top:58px}
+  body.en-proyecto .app{min-height:0}
+  .barra-proy .migas{display:none}
   .portada .jefa{width:190px;order:-1}
   .portada .arena img{width:78%}
   .fila{margin:0;padding:20px 0}
@@ -261,36 +278,36 @@ h2{font-size:clamp(1.6rem,3vw,2.1rem)}
 <script>
 (function(){
   var RUBROS=[
-    {id:'negocio',menu:'Negocio',titulo:'Para tu negocio',intro:'Gestión, ventas y atención para comercios y servicios.'},
-    {id:'herramientas',menu:'Herramientas',titulo:'Herramientas de taller',intro:'Para servicio técnico y para quien desarrolla.'},
-    {id:'apps',menu:'Apps de celular',titulo:'Apps de celular',intro:'Android primero, livianas y sin cuenta.'},
-    {id:'juegos',menu:'Juegos',titulo:'Juegos y experimentos',intro:'Para jugar en el navegador o en la compu.'}
+    {id:'software',menu:'Software',titulo:'Software',intro:'Sistemas para negocios y herramientas de escritorio y de taller.'},
+    {id:'juegos',menu:'Juegos',titulo:'Juegos',intro:'Para jugar en el navegador o en la compu.'},
+    {id:'experimentos',menu:'Experimentos',titulo:'Experimentos',intro:'Pruebas, ideas raras y versiones que quedaron atrás.'},
+    {id:'celular',menu:'Soft para celular',titulo:'Soft para celular',intro:'Apps de Android y tablet, livianas y sin cuenta.'}
   ];
   var PRODUCTOS=[
-    {id:'magneto',rubro:'negocio',nombre:'MAGNETO',tipo:'ERP de escritorio',img:'magneto/img/tiendanube-dashboard.webp',href:'magneto/',
+    {id:'magneto',rubro:'software',nombre:'MAGNETO',tipo:'ERP de escritorio',img:'magneto/img/tiendanube-dashboard.webp',href:'magneto/',
       desc:'Mostrador, stock, caja, proveedores, servicio técnico, TiendaNube y Mercado Libre en un solo sistema.',
       subs:[['Mostrador','magneto/mostrador/'],['Tiendas online','magneto/tiendas-online/'],['Proveedores','magneto/proveedores/'],['Taller y equipo','magneto/taller-y-equipo/'],['Seguridad','magneto/seguridad/']]},
-    {id:'fixi',rubro:'negocio',nombre:'Fixi',tipo:'Marketplace de servicio técnico',img:'fixi/img/01.jpg',href:'fixi/',
+    {id:'fixi',rubro:'celular',nombre:'Fixi',tipo:'Marketplace de servicio técnico',img:'fixi/img/01.jpg',href:'fixi/',
       desc:'Contá qué se rompió y los técnicos de tu zona te ofertan precio, plazo y reputación.'},
-    {id:'advanced-whatsapp',rubro:'negocio',nombre:'Advanced WhatsApp',tipo:'Para escritorio y Android',img:'advanced-whatsapp/screenshots/24.png',href:'advanced-whatsapp/',
+    {id:'advanced-whatsapp',rubro:'software',nombre:'Advanced WhatsApp',tipo:'Para escritorio y Android',img:'advanced-whatsapp/screenshots/24.png',href:'advanced-whatsapp/',
       desc:'WhatsApp Desktop para Windows con resúmenes con IA, mensajes programados y notas de voz.'},
-    {id:'excelcleaner',rubro:'negocio',nombre:'Excel Reaper',tipo:'Para Windows, gratis',img:'excelcleaner/img/captura-resultado.png',href:'excelcleaner/',
+    {id:'excelcleaner',rubro:'software',nombre:'Excel Reaper',tipo:'Para Windows, gratis',img:'excelcleaner/img/captura-resultado.png',href:'excelcleaner/',
       desc:'Adelgaza los Excel que pesan muchísimo o tardan en abrir. Sin instalar, sin tocar tu original.'},
-    {id:'inkoverflow',rubro:'herramientas',nombre:'InkOverflow',tipo:'Escritorio, impresoras Epson',color:'#2f7bd8',href:'inkoverflow/',
+    {id:'inkoverflow',rubro:'software',nombre:'InkOverflow',tipo:'Escritorio, impresoras Epson',color:'#2f7bd8',href:'inkoverflow/',
       desc:'Banco de trabajo para EcoTank por USB: almohadillas, limpieza, reseteo de contadores e informe en PDF.'},
-    {id:'nodiscnolive',rubro:'herramientas',nombre:'NoDiscNoLive',tipo:'Escritorio, Windows',color:'#d8892f',href:'nodiscnolive/',
+    {id:'nodiscnolive',rubro:'software',nombre:'NoDiscNoLive',tipo:'Escritorio, Windows',color:'#d8892f',href:'nodiscnolive/',
       desc:'Diagnóstico de discos con las causas probables de la falla y un informe en PDF, en español.'},
-    {id:'mindweaver',rubro:'herramientas',nombre:'MindWeaver',tipo:'App web',color:'#8a4fd8',href:'mindweaver/',
+    {id:'mindweaver',rubro:'experimentos',nombre:'MindWeaver',tipo:'App web',color:'#8a4fd8',href:'mindweaver/',
       desc:'Mapas mentales para planificar proyectos y armar tutoriales, con asistente de IA y exportación a PDF.'},
-    {id:'editron',rubro:'herramientas',nombre:'EdiTron',tipo:'Para desarrollo',color:'#2fb38a',href:'editron/',
+    {id:'editron',rubro:'software',nombre:'EdiTron',tipo:'Para desarrollo',color:'#2fb38a',href:'editron/',
       desc:'Editor visual de package.json que además genera lo necesario para compilar apps de Google AI Studio en Windows.'},
-    {id:'anvil',rubro:'apps',nombre:'ANVIL',tipo:'Android, APK de 1,1 MB',img:'anvil/img/home.webp',href:'anvil/',
+    {id:'anvil',rubro:'celular',nombre:'ANVIL',tipo:'Android, APK de 1,1 MB',img:'anvil/img/home.webp',href:'anvil/',
       desc:'Torneos, prácticas y juntadas de levantamiento olímpico, desde el celu.'},
-    {id:'mapworld',rubro:'apps',nombre:'MapWorld',tipo:'App web y Android',img:'mapworld/screenshots/10.webp',href:'mapworld/',
+    {id:'mapworld',rubro:'celular',nombre:'MapWorld',tipo:'App web y Android',img:'mapworld/screenshots/10.webp',href:'mapworld/',
       desc:'Dibujá o generá continentes y pueblos, o convertí una zona real del mundo en un mapa dibujado.'},
     {id:'fogata-master',rubro:'juegos',nombre:'Fogata Master',tipo:'En el navegador, hecho con Phaser 3',img:'fogata-master/screenshots/16.webp',href:'fogata-master/',
       desc:'Arrastrá la leña, encajala en la fogata y mirá cómo el calor hace crecer todo.'},
-    {id:'into-the-void',rubro:'juegos',nombre:'Into the Void',tipo:'En el navegador, hecho con Three.js',img:'into-the-void/screenshots/1.webp',href:'into-the-void/',
+    {id:'into-the-void',rubro:'experimentos',nombre:'Into the Void',tipo:'En el navegador, hecho con Three.js',img:'into-the-void/screenshots/1.webp',href:'into-the-void/',
       desc:'El sistema solar completo a escala real 1:1, con nave, planetas procedurales y atmósferas.'},
     {id:'warmachine',rubro:'juegos',nombre:'WARMACHINE',tipo:'Hecho con Godot 4',color:'#C61F2B',href:'warmachine/',
       desc:'Shooter-RPG de plataformas en 2D con armas, enemigos e ítems definidos como datos.'}
@@ -374,20 +391,56 @@ h2{font-size:clamp(1.6rem,3vw,2.1rem)}
     return {html:h,titulo:r.titulo+' · '+TITULO};
   }
 
-  function vistaProducto(r,p){
-    var h='<div class="ficha"><p class="migas"><a href="#/">Inicio</a> / <a href="'+ruta(r.id)+'">'+esc(r.menu)+'</a></p>'+
-      '<h1>'+esc(p.nombre)+'</h1><p class="tipo">'+esc(p.tipo)+'</p><p class="desc">'+esc(p.desc)+'</p>';
-    if(p.img)h+='<div class="portada-prod"><img src="'+p.img+'" alt="Captura de '+esc(p.nombre)+'"></div>';
-    else h+='<div class="portada-prod tipografico" style="--c:'+p.color+'"><span>'+esc(p.nombre)+'</span></div>';
-    h+='<div class="acciones"><a class="btn principal" href="'+p.href+'">Abrir la página de '+esc(p.nombre)+'</a>'+
-      '<a class="btn" href="'+ruta(r.id)+'">Ver más de '+esc(r.menu.toLowerCase())+'</a></div>';
-    if(p.subs){
-      h+='<div class="funciones"><h2>Funciones de '+esc(p.nombre)+'</h2><ul>';
-      p.subs.forEach(function(s){h+='<li><a href="'+s[1]+'">'+esc(s[0])+'</a></li>'});
-      h+='</ul></div>';
+  /* ---------- proyecto abierto adentro: el menú lateral queda, la landing va en un marco ---------- */
+  function slugDe(href){return href.split('/').filter(Boolean).pop()}
+  function srcDe(p,sub){
+    var s=sub&&p.subs?p.subs.filter(function(x){return slugDe(x[1])===sub})[0]:null;
+    return s?s[1]:p.href;
+  }
+  function barraProyecto(p,sub){
+    var h='<p class="migas"><a href="#/">~</a>/<a href="'+ruta(p.rubro)+'">'+p.rubro+'</a>/'+esc(p.id)+'</p><nav class="pestanas" aria-label="Secciones de '+esc(p.nombre)+'">'+
+      '<a href="'+ruta(p.rubro,p.id)+'"'+(sub?'':' aria-current="page"')+'>'+esc(p.nombre)+'</a>';
+    (p.subs||[]).forEach(function(s){
+      var sl=slugDe(s[1]);
+      h+='<a href="'+ruta(p.rubro,p.id)+'/'+sl+'"'+(sl===sub?' aria-current="page"':'')+'>'+esc(s[0])+'</a>';
+    });
+    return h+'</nav><a class="aparte" href="'+srcDe(p,sub)+'" target="_blank" rel="noopener" title="Abrir en una pestaña nueva">↗</a>';
+  }
+  var abierto=null, $marco=null;
+  function abrirProyecto(p,sub){
+    document.body.classList.add('en-proyecto');
+    var src=srcDe(p,sub);
+    if(abierto!==p||!$marco){
+      $vista.innerHTML='<div class="proyecto"><div class="barra-proy"></div><iframe class="marco" title="'+esc(p.nombre)+'"></iframe></div>';
+      $marco=$vista.querySelector('.marco');
+      $marco.addEventListener('load',alCargarMarco);
+      $marco.src=src;
+    } else {
+      var actual=''; try{actual=$marco.contentWindow.location.pathname}catch(e){}
+      if(actual!==new URL(src,location.href).pathname)$marco.src=src;
     }
-    h+='</div>'+pieVista();
-    return {html:h,titulo:p.nombre+' · '+TITULO};
+    abierto=p;
+    $vista.querySelector('.barra-proy').innerHTML=barraProyecto(p,sub);
+    document.title=p.nombre+' · '+TITULO;
+  }
+  /* Si dentro del marco se navega a otra landing (o a una subpágina), el menú y la dirección acompañan. */
+  function alCargarMarco(){
+    var ruta_; try{ruta_=$marco.contentWindow.location.pathname}catch(e){return}
+    var base=location.pathname.replace(/[^\/]*$/,'');
+    var rel=ruta_.indexOf(base)===0?ruta_.slice(base.length):null;
+    if(rel===null)return;
+    if(rel===''||rel==='index.html'){location.hash='#/';return}
+    var q=null;
+    PRODUCTOS.forEach(function(x){if(rel.indexOf(x.href)===0&&(!q||x.href.length>q.href.length))q=x});
+    if(!q)return;
+    var sub='';
+    (q.subs||[]).forEach(function(s){if(rel.indexOf(s[1])===0)sub=slugDe(s[1])});
+    var h=ruta(q.rubro,q.id)+(sub?'/'+sub:'');
+    if(location.hash!==h)history.replaceState(null,'',h);
+    abierto=q;
+    $vista.querySelector('.barra-proy').innerHTML=barraProyecto(q,sub);
+    document.title=q.nombre+' · '+TITULO;
+    marcarMenu(q.rubro,q.id);
   }
 
   function vistaPrincipios(){
@@ -403,9 +456,17 @@ h2{font-size:clamp(1.6rem,3vw,2.1rem)}
     var partes=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
     var r=rubro(partes[0]), p=r&&partes[1]?prod(partes[1]):null;
     if(p&&p.rubro!==r.id)p=null;
+    if(r&&p){
+      abrirProyecto(p,partes[2]||'');
+      marcarMenu(r.id,p.id);
+      cerrarMenu();
+      primera=false;
+      return;
+    }
+    document.body.classList.remove('en-proyecto');
+    abierto=null; $marco=null;
     var v, rid='', pid='';
     if(partes[0]==='como-trabajamos'){v=vistaPrincipios();rid='como-trabajamos'}
-    else if(r&&p){v=vistaProducto(r,p);rid=r.id;pid=p.id}
     else if(r){v=vistaRubro(r);rid=r.id}
     else v=vistaInicio();
     $vista.innerHTML=v.html;
