@@ -1,0 +1,116 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ERIK – Asistente de ventas y atención con IA</title><meta name="description" content="ERIK contesta los WhatsApp de los clientes con precios, stock y links reales sacados de MAGNETO, atiende el chat de la barra lateral del ERP y le pasa la charla a una persona cuando hace falta."><style>
+:root{--bg:#14161b;--ink:#eceef2;--mut:#9aa0ab;--card:#1d2027;--line:#2c313b;--brand:#e5484d;--onbrand:#1a0607;--font:system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);overflow-x:hidden}
+img{max-width:100%}
+.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:40px;align-items:center;margin:84px 0}
+.show.rev{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.show.rev .txt{order:2}
+.show h3{font-size:1.6rem;margin:0 0 10px;color:var(--brand)}.show p{margin:0 0 10px;color:var(--mut);font-size:1.05rem}
+.figs{display:grid;gap:22px}.figs img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);box-shadow:0 18px 48px rgba(0,0,0,.45);cursor:zoom-in}
+.more{margin:64px 0 14px}
+@media(max-width:820px){.show{grid-template-columns:1fr;gap:18px;margin:56px 0}.show.rev{grid-template-columns:1fr}.show.rev .txt{order:0}}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}.js .rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;place-items:center;z-index:20}.lb.on{display:grid}.lb img{max-width:96vw;max-height:94vh}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:18px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap}
+nav b{margin-right:auto;color:var(--brand)}nav a{color:var(--mut);text-decoration:none;font-size:.92rem}nav a:hover{color:var(--ink)}
+header{padding:56px 0 40px;text-align:center}
+header .logo{width:132px;height:132px;display:block;margin:0 auto 14px;filter:drop-shadow(0 10px 30px rgba(229,72,77,.35))}
+.tag{display:inline-block;padding:3px 12px;border:1px solid var(--line);border-radius:99px;color:var(--mut);font-size:.82rem;margin-bottom:14px}
+h1{margin:0 0 12px;font-size:clamp(2.2rem,7vw,3.8rem);line-height:1.05;color:var(--brand)}
+header p.lead{margin:0 auto;max-width:640px;color:var(--mut);font-size:1.15rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:28px 0 0}
+.btn{padding:12px 22px;border-radius:12px;border:2px solid var(--brand);color:var(--brand);font-weight:700;text-decoration:none}
+.btn.primary{background:var(--brand);color:var(--onbrand)}.btn:hover{filter:brightness(1.12)}
+section{margin:56px 0}h2{font-size:1.5rem;margin:0 0 16px;color:var(--brand)}
+section>p{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card b{display:block;margin-bottom:4px}.card span{color:var(--mut);font-size:.95rem}
+.flujo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:8px 0 22px}
+.flujo .nodo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.flujo .nodo.erik{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand),0 10px 30px rgba(229,72,77,.18)}
+.flujo .nodo b{display:block;font-family:var(--mono);letter-spacing:.08em}.flujo .nodo span{color:var(--mut);font-size:.88rem}
+.flujo .flecha{font-family:var(--mono);color:var(--brand);text-align:center;font-size:.8rem;line-height:1.3}
+@media(max-width:720px){.flujo{grid-template-columns:1fr}.flujo .flecha{transform:none}.flujo .flecha::after{content:""}}
+table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:600}
+.tabla{overflow-x:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:.88rem}
+.log{border-left:2px solid var(--line);margin-left:6px;padding-left:22px}
+.day{position:relative;margin-bottom:18px}.day::before{content:"";position:absolute;left:-29px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--brand)}
+.day h3{margin:0 0 4px;font-size:1rem}.day h3 small{color:var(--mut);font-weight:400}
+.day p{margin:0;color:var(--mut)}
+.aviso{border:1px dashed var(--line);border-radius:12px;padding:14px 18px;color:var(--mut);font-size:.95rem}
+footer{border-top:1px solid var(--line);color:var(--mut);text-align:center;font-size:.88rem;padding:28px 0 44px}footer a{color:inherit}
+</style><link rel="icon" type="image/png" href="../marca/favicon-32.png"><!--tiniebla-capa--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"><link rel="stylesheet" href="../marca/tiniebla.css"><script src="../marca/tiniebla.js" defer></script><!--/tiniebla-capa--></head><body><nav><div class="wrap"><b>ERIK</b><a href="#features">Qué hace</a><a href="#conexion">MAGNETO y WhatsApp</a><a href="#puestos">Varias PCs</a><a href="#tecnologia">Tecnología</a><a href="#changelog">Changelog</a></div></nav>
+<header class="hero"><div class="wrap"><img class="logo" src="img/logo.png" alt="Logo de ERIK: un imán rojo dentro de una burbuja de chat" width="132" height="132"><span class="tag">App de escritorio · Python · IA</span><h1>ERIK</h1><p class="lead">El asistente de ventas y atención del local. Contesta los WhatsApp de los clientes con precios, stock y links reales sacados de MAGNETO, atiende el chat de la barra lateral del ERP y le pasa la charla a una persona cuando hace falta.</p><div class="cta"><a class="btn primary" href="#features">Qué hace</a><a class="btn" href="../magneto/">Conocé MAGNETO</a><a class="btn" href="#changelog">Changelog</a></div></div></header>
+<div class="wrap">
+<section id="features"><h2>Qué hace</h2>
+<article class="show"><div class="txt rv"><h3>Responde con datos reales</h3><p>ERIK no inventa: cada precio, cada «hay stock» y cada link de producto sale de MAGNETO en el momento. Manda los productos como tarjetas con foto, nombre y precio, y si el cliente responde citando una, sabe de cuál habla.</p><p>Si MAGNETO no responde, avisa que no pudo consultar. Nunca dice que no hay stock por las dudas.</p></div><div class="figs"><img class="rv" src="img/splash.webp" alt="Pantalla de inicio de ERIK con su logo y la barra de carga" loading="lazy"></div></article>
+<article class="show rev"><div class="txt rv"><h3>Aprende las reglas del local</h3><p>En la pestaña Memoria se cargan las reglas del negocio (horarios, pagos, envíos), guías de venta por rubro, precios de servicios técnicos y un diccionario que traduce cómo lo dice el cliente a cómo se busca en el catálogo («cámara para la compu» → webcam).</p><p>Las respuestas repetidas (saludo, horario, cierre, datos para transferir, garantía) salen armadas, sin gastar IA.</p></div><div class="figs"><img class="rv" src="img/memoria.webp" alt="Pestaña Memoria de ERIK: reglas del negocio, guías por rubro, precios de servicios y diccionario" loading="lazy"></div></article>
+<article class="show"><div class="txt rv"><h3>La IA la elegís vos</h3><p>Gemini, Groq, OpenAI o Claude: se elige el proveedor y el modelo, se prueba cuánto tarda y recién ahí se activa. Cada PC puede usar sus propias claves, y la pestaña Estadísticas muestra quién usó la IA, con qué modelo y cuánto costó.</p><p>Tiene un modo sarcástico experimental y puede llevar el «estado actual» de cada cliente para no preguntar dos veces lo mismo.</p></div><div class="figs"><img class="rv" src="img/modelo-ia.webp" alt="Pestaña Modelo de IA de ERIK con proveedor, modelo, claves y opciones experimentales" loading="lazy"></div></article>
+<article class="show rev"><div class="txt rv"><h3>Comandos rápidos para el equipo</h3><p><code>.art</code>, <code>.stock</code>, <code>.dolar</code> y <code>.pedidos</code> responden directo con datos de MAGNETO, sin pasar por la IA, y pueden salir en PDF. Solo los usan los números y usuarios autorizados; si otro contacto lo intenta, ERIK no los ejecuta.</p></div><div class="figs"><img class="rv" src="img/permisos.webp" alt="Pestaña Permisos de ERIK con la lista de autorizados para los comandos rápidos" loading="lazy"></div></article>
+<h3 class="more">Y además</h3>
+<div class="grid">
+<div class="card rv"><b>Sabe cuándo callarse</b><span>Si le piden una persona, pagar o reservar, deriva el chat. Si contesta alguien del local, ERIK se pausa en esa charla unos días (configurable) y después vuelve.</span></div>
+<div class="card rv"><b>Sugiere sin mandar</b><span>En una charla en pausa arma la respuesta que hubiera dado y la deja arriba del cuadro de escribir, con variantes Corta y Cálida. La persona elige si la usa.</span></div>
+<div class="card rv"><b>Presupuestos en PDF</b><span>Si el cliente pide un presupuesto formal, ERIK lo arma en MAGNETO (sin mover stock ni caja) y manda el PDF por WhatsApp.</span></div>
+<div class="card rv"><b>Audios y fotos</b><span>Las notas de voz llegan transcriptas, y cada imagen del chat tiene un botón «Leer»: OCR común, gratis y sin mandar la foto a ningún lado, o interpretación con IA.</span></div>
+<div class="card rv"><b>Criterio de vendedor</b><span>En repuestos que tienen que calzar exacto (cargadores, baterías, tóners) no ofrece «lo más cercano», y si preguntan por un equipo en el taller no intenta venderle otro.</span></div>
+<div class="card rv"><b>Aviso de envío</b><span>A quien quiere comprar le pregunta una sola vez si es de la zona y le cuenta cuánto sale el envío y desde qué monto es gratis.</span></div>
+<div class="card rv"><b>Honesto con el cliente</b><span>La primera vez en el día que le contesta a alguien, avisa que es un asistente con IA y que puede pedir una persona.</span></div>
+<div class="card rv"><b>Tablet del mostrador</b><span>Atiende también en una tablet del local con catálogo, escáner de códigos y promos; si alguien pide un vendedor, avisa en la PC.</span></div>
+<div class="card rv"><b>Se actualiza sola</b><span>Busca versión nueva cada tres horas, la prueba en una copia aparte y la instala mientras sigue atendiendo. Si algo falla, queda la de antes.</span></div>
+</div></section>
+
+<section id="conexion"><h2>Cómo se conecta con MAGNETO y MAGSAPP</h2>
+<p>ERIK nació adentro de <a href="../magneto/" style="color:var(--brand)">MAGNETO</a>, el ERP del local, y se separó para tener su propia app, su base y su API. Hoy trae adentro el WhatsApp de escritorio que antes era la app MAGSAPP.</p>
+<div class="flujo rv">
+<div class="nodo"><b>WhatsApp</b><span>Integrado (antes MAGSAPP): chats, adjuntos, notas de voz. Corre en el mismo proceso.</span></div>
+<div class="flecha">mensajes →<br>← respuestas</div>
+<div class="nodo erik"><b>ERIK</b><span>Entiende el pedido, consulta y arma la respuesta con IA.</span></div>
+<div class="flecha">consultas →<br>← datos</div>
+<div class="nodo"><b>MAGNETO</b><span>Productos, stock, clientes y taller, por su API del asistente.</span></div>
+</div>
+<div class="grid">
+<div class="card rv"><b>ERIK → MAGNETO</b><span>ERIK nunca lee las tablas del ERP: todo dato pasa por la API de asistente de MAGNETO. Si falta un dato, se agrega el endpoint en MAGNETO.</span></div>
+<div class="card rv"><b>MAGNETO → ERIK</b><span>La barra lateral de chat de MAGNETO le habla a la API de ERIK, y sus botones abren ERIK directo en la sección que haga falta.</span></div>
+<div class="card rv"><b>WhatsApp + ERIK, una sola ventana</b><span>La ventana de WhatsApp es la principal y ERIK va adentro como sección. Cada chat tiene la franja de ERIK: quién responde, pausa, reglas y demora de ese contacto.</span></div>
+</div></section>
+
+<section id="puestos"><h2>Una PC servidor y varios puestos</h2>
+<p>Hay un solo ERIK servidor (WhatsApp, base, IA y MAGNETO) y los puestos que hagan falta: otras PCs que atienden el mismo WhatsApp en paralelo, aunque estén en otra red. Un puesto ve los mismos chats, escribe, pule, sugiere, resume y transcribe, pero nunca contesta solo.</p>
+<div class="grid">
+<div class="card rv"><b>Vinculación con código</b><span>El servidor da un código y el puesto lo pega. Cada puesto tiene su propia clave, que se puede quitar o renovar.</span></div>
+<div class="card rv"><b>Llega por donde pueda</b><span>Prueba Tailscale, la red del local o un túnel, en ese orden. Los mensajes llegan en vivo por WebSocket.</span></div>
+<div class="card rv"><b>Instala sin GitHub</b><span>En PCs donde no se puede instalar Git ni Python, el puesto baja ERIK del servidor y hasta trae un Python portable.</span></div>
+</div></section>
+
+<section id="tecnologia"><h2>Tecnología</h2>
+<div class="chips"><span>Python 3.11+</span><span>PySide6 / Qt</span><span>FastAPI</span><span>PostgreSQL</span><span>SQLite</span><span>Node.js</span><span>Baileys</span><span>WebSocket</span><span>Gemini · Groq · OpenAI · Claude</span><span>Tailscale</span><span>ngrok</span><span>pytest</span></div>
+<p class="aviso" style="margin-top:22px">ERIK es una herramienta interna: el código no es público y no hay descarga. Las capturas son de la app vacía, sin datos de clientes.</p>
+</section>
+
+<section id="changelog"><h2>Changelog</h2><div class="log">
+<div class="day rv"><h3>1.13 <small>· 2 de diciembre de 2026</small></h3><p>ERIK puede arrancar sola al prender la PC y sacar WhatsApp Desktop del inicio. Los botones de los mensajes pasan al costado de la burbuja.</p></div>
+<div class="day rv"><h3>1.12 <small>· 2 de diciembre de 2026</small></h3><p>Botón «Leer» al lado de cada imagen: OCR común o interpretación con IA.</p></div>
+<div class="day rv"><h3>1.11 <small>· 2 de diciembre de 2026</small></h3><p>Botón «Actualizar ERIK» con barra de progreso; sigue atendiendo hasta el reinicio del final.</p></div>
+<div class="day rv"><h3>1.10 <small>· 2 de diciembre de 2026</small></h3><p>Interfaz más viva: luz que sigue al cursor, botones que se hunden y animaciones chiquitas.</p></div>
+<div class="day rv"><h3>1.9 <small>· 2 de diciembre de 2026</small></h3><p>Imagen con los pasos para comprar con envío, y «Mandar artículos» busca en todo MAGNETO.</p></div>
+<div class="day rv"><h3>1.8 <small>· 2 de diciembre de 2026</small></h3><p>Aviso de envío a domicilio; si piden un servicio, ERIK no ofrece productos.</p></div>
+<div class="day rv"><h3>1.7 <small>· 25 de noviembre al 1 de diciembre de 2026</small></h3><p>Tarjetas de productos desde la franja de ERIK, «Que responda ERIK», enlaces de WhatsApp del navegador, y arreglos para recibir en vivo.</p></div>
+<div class="day rv"><h3>1.6 <small>· 24 de noviembre de 2026</small></h3><p>Estadísticas de uso de IA, claves por PC y sugerencias de ERIK en las charlas en pausa.</p></div>
+<div class="day rv"><h3>1.5 <small>· 24 de noviembre de 2026</small></h3><p>ERIK en varias PCs: un servidor y sus puestos.</p></div>
+<div class="day rv"><h3>1.4 <small>· 16 al 24 de noviembre de 2026</small></h3><p>Más criterio en las charlas, respuestas armadas sin IA, diccionario del cliente y presupuestos en PDF.</p></div>
+<div class="day rv"><h3>1.3 <small>· 12 al 14 de noviembre de 2026</small></h3><p>Tablet del local, tarjetas de producto y comandos internos.</p></div>
+<div class="day rv"><h3>1.2 <small>· 10 al 12 de noviembre de 2026</small></h3><p>MAGSAPP pasa a ser parte de ERIK: WhatsApp y ERIK en una sola ventana.</p></div>
+<div class="day rv"><h3>1.1 <small>· 4 al 6 de noviembre de 2026</small></h3><p>Respuestas más cortas, pausa cuando contesta una persona y menos gasto de tokens.</p></div>
+<div class="day rv"><h3>1.0 <small>· 3 de noviembre de 2026</small></h3><p>ERIK se separa de MAGNETO y pasa a tener su propia app, su base y su API.</p></div>
+</div>
+<div class="figs" style="margin-top:28px"><img class="rv" src="img/novedades.webp" alt="Pestaña Novedades de ERIK con el historial de versiones" loading="lazy"></div>
+</section>
+</div>
+<footer><div class="wrap">ERIK · hecho por <a href="https://github.com/elulikk">elulikk</a> · trabaja con <a href="../magneto/">MAGNETO</a></div></footer>
+<div class="lb" onclick="this.classList.remove('on')"><img alt=""></div><script>document.documentElement.classList.add("js");var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll(".rv").forEach(function(n){io.observe(n)});document.querySelectorAll(".figs img").forEach(i=>i.onclick=()=>{const l=document.querySelector(".lb");l.querySelector("img").src=i.src;l.classList.add("on")})</script><!--tiniebla-bar--><div class="tn-grano" aria-hidden="true"></div><div class="tn-barra" role="contentinfo" aria-label="Tiniebla Studio"><div class="tn-term"><span><span class="tn-user">tiniebla@studio</span>:<span class="tn-ruta">~/erik</span>$</span><a href="../">cd ~ <span class="tn-com"># ver todos los productos</span></a><span class="tn-cursor" aria-hidden="true"></span></div><div class="tn-pie"><img src="../marca/favicon-48.png" alt="" width="22" height="22"><b>Tiniebla Studio</b><i>//</i><span>San Martín de los Andes, Argentina</span><i>\m/</i></div></div><!--/tiniebla-bar--></body></html>
