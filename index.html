@@ -287,9 +287,9 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
     {id:'magneto',rubro:'software',nombre:'MAGNETO',tipo:'ERP de escritorio',img:'magneto/img/tiendanube-dashboard.webp',href:'magneto/',
       desc:'Mostrador, stock, caja, proveedores, servicio técnico, TiendaNube y Mercado Libre en un solo sistema.',
       subs:[['Mostrador','magneto/mostrador/'],['Tiendas online','magneto/tiendas-online/'],['Proveedores','magneto/proveedores/'],['Taller y equipo','magneto/taller-y-equipo/'],['Seguridad','magneto/seguridad/']]},
-    {id:'fixi',rubro:'celular',nombre:'Fixi',tipo:'Marketplace de servicio técnico',img:'fixi/img/01.jpg',href:'fixi/',
+    {id:'fixi',rubro:'experimentos',nombre:'Fixi',tipo:'Marketplace de servicio técnico',img:'fixi/img/01.jpg',href:'fixi/',
       desc:'Contá qué se rompió y los técnicos de tu zona te ofertan precio, plazo y reputación.'},
-    {id:'advanced-whatsapp',rubro:'software',nombre:'Advanced WhatsApp',tipo:'Para escritorio y Android',img:'advanced-whatsapp/screenshots/24.png',href:'advanced-whatsapp/',
+    {id:'advanced-whatsapp',rubro:'software',tambien:['celular'],nombre:'Advanced WhatsApp',tipo:'Para escritorio y Android',img:'advanced-whatsapp/screenshots/24.png',href:'advanced-whatsapp/',
       desc:'WhatsApp Desktop para Windows con resúmenes con IA, mensajes programados y notas de voz.'},
     {id:'excelcleaner',rubro:'software',nombre:'Excel Reaper',tipo:'Para Windows, gratis',img:'excelcleaner/img/captura-resultado.png',href:'excelcleaner/',
       desc:'Adelgaza los Excel que pesan muchísimo o tardan en abrir. Sin instalar, sin tocar tu original.'},
@@ -299,11 +299,11 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
       desc:'Editor de mapas mentales de escritorio: pestañas de mapas, editor de nodo con Markdown, plantillas y archivos compatibles con MindWeaver 1.'},
     {id:'inkoverflow',rubro:'software',nombre:'InkOverflow',tipo:'Escritorio, impresoras Epson',img:'inkoverflow/screenshots/resumen.webp',href:'inkoverflow/',
       desc:'Banco de trabajo para EcoTank por USB: almohadillas, limpieza, reseteo de contadores e informe en PDF.'},
-    {id:'nodiscnolive',rubro:'software',nombre:'NoDiscNoLive',tipo:'Escritorio, Windows',color:'#d8892f',href:'nodiscnolive/',
+    {id:'nodiscnolive',rubro:'experimentos',nombre:'NoDiscNoLive',tipo:'Escritorio, Windows',color:'#d8892f',href:'nodiscnolive/',
       desc:'Diagnóstico de discos con las causas probables de la falla y un informe en PDF, en español.'},
-    {id:'mindweaver',rubro:'experimentos',nombre:'MindWeaver',tipo:'App web, versión anterior',img:'mindweaver/screenshots/lienzo.webp',href:'mindweaver/',
+    {id:'mindweaver',rubro:'software',nombre:'MindWeaver',tipo:'App web, versión anterior',img:'mindweaver/screenshots/lienzo.webp',href:'mindweaver/',
       desc:'Mapas mentales para planificar proyectos y armar tutoriales, con editor de nodos en Markdown y exportación a PDF.'},
-    {id:'editron',rubro:'software',nombre:'EdiTron',tipo:'Para desarrollo',color:'#2fb38a',href:'editron/',
+    {id:'editron',rubro:'experimentos',nombre:'EdiTron',tipo:'Para desarrollo',color:'#2fb38a',href:'editron/',
       desc:'Editor visual de package.json que además genera lo necesario para compilar apps de Google AI Studio en Windows.'},
     {id:'erik-kiosco',rubro:'celular',nombre:'ERIK Kiosco',tipo:'Tablet del mostrador',color:'#e5484d',href:'erik-kiosco/',
       desc:'La tablet del local: el cliente que espera charla con ERIK, recorre el catálogo y escanea productos para ver el precio.'},
@@ -332,7 +332,7 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function rubro(id){return RUBROS.filter(function(r){return r.id===id})[0]}
   function prod(id){return PRODUCTOS.filter(function(p){return p.id===id})[0]}
-  function deRubro(id){return PRODUCTOS.filter(function(p){return p.rubro===id})}
+  function deRubro(id){return PRODUCTOS.filter(function(p){return p.rubro===id||(p.tambien&&p.tambien.indexOf(id)>-1)})}
   function ruta(r,p){return '#/'+r+(p?'/'+p:'')}
 
   /* ---------- menú ---------- */
@@ -343,7 +343,7 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
       deRubro(r.id).forEach(function(p){h+='<li><a href="'+ruta(r.id,p.id)+'" data-r="'+r.id+'" data-p="'+p.id+'">'+esc(p.nombre)+'</a></li>'});
       h+='</ul></li>';
     });
-    h+='<li><a href="#/como-trabajamos" data-r="como-trabajamos">Cómo trabajamos</a></li></ul>';
+    h+='</ul>';
     $nav.innerHTML=h;
   }
   function marcarMenu(r,p){
@@ -461,7 +461,7 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
   function ir(){
     var partes=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
     var r=rubro(partes[0]), p=r&&partes[1]?prod(partes[1]):null;
-    if(p&&p.rubro!==r.id)p=null;
+    if(p&&p.rubro!==r.id&&!(p.tambien&&p.tambien.indexOf(r.id)>-1))p=null;
     if(r&&p){
       abrirProyecto(p,partes[2]||'');
       marcarMenu(r.id,p.id);
