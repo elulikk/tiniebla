@@ -30,3 +30,11 @@ con primeros planos de las capturas. Se generan con:
     python _herramientas/magneto_subpaginas.py   # páginas + tarjetas de la portada
 
 El texto de cada función está en `AREAS` dentro de `magneto_subpaginas.py`. El estilo compartido está en `magneto/estilo.css`.
+
+## Caja de scripts
+
+`caja-de-scripts/` muestra el código de los scripts del repo elulikk/caja-de-scripts. Se regenera con el clon al lado de este repo:
+
+    python _herramientas/caja_de_scripts.py   # lee ../caja-de-scripts y aplica la capa Tiniebla
+
+Para sumar un script: agregarlo al repo y a `SCRIPTS` en el generador.
