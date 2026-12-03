@@ -186,6 +186,13 @@ h2{font-size:clamp(1.6rem,3vw,2.1rem)}
 .indice li a::before{content:"▶";color:transparent;margin-right:-.4em;transition:color .15s,margin .15s}
 .indice li a:hover::before{color:var(--red2);margin-right:.6em}
 .indice li a span{font-size:.78rem;margin-left:auto}
+/* Ícono de cada app al lado del nombre (marca/iconos/<id>.webp, o la inicial si no tiene) */
+.indice li a{justify-content:flex-start;align-items:center}
+.ico{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;margin-right:12px;border-radius:7px;overflow:hidden;
+  font:800 .95rem/1 var(--mono);font-style:normal;color:#fff;background:var(--c,var(--bg2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.ico img{width:100%;height:100%;object-fit:contain;display:block}
+.ico.con-img{background:none;box-shadow:none}
+.fila h2 .ico{width:34px;height:34px;border-radius:8px;vertical-align:-5px;font-size:1.1rem}
 
 /* Filas de un rubro: selección de nivel */
 .intro{font-size:1.05rem}
@@ -366,6 +373,12 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
     if(p.img)return '<div class="mini"><img src="'+p.img+'" alt="" loading="lazy"></div>';
     return '<div class="mini tipografico" style="--c:'+p.color+'"><span>'+esc(p.nombre)+'</span></div>';
   }
+  var ICONOS=['magneto','advanced-whatsapp','excelcleaner','erik','erik-kiosco','inkoverflow','nodiscnolive','fixi',
+    'anvil','mapworld','fogata-master','into-the-void','warmachine'];
+  function icono(p){
+    if(ICONOS.indexOf(p.id)>-1)return '<i class="ico con-img" aria-hidden="true"><img src="marca/iconos/'+p.id+'.webp" alt="" width="28" height="28" loading="lazy"></i>';
+    return '<i class="ico" aria-hidden="true" style="--c:'+(p.color||'#4a3f55')+'">'+esc(p.nombre.charAt(0))+'</i>';
+  }
   function pieVista(){
     return '<p class="pie-vista"><b>tiniebla@studio</b>:<i>~</i>$ whoami<br>Tiniebla Studio, hecho por <a href="https://github.com/elulikk">elulikk</a> en San Martín de los Andes. \\m/</p>';
   }
@@ -383,7 +396,7 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
     RUBROS.forEach(function(r){
       h+='<section><span class="ruta">~/'+r.id+'</span><h2><a href="'+ruta(r.id)+'">'+esc(r.titulo)+'</a></h2><p>'+esc(r.intro)+'</p><ul>';
       deRubro(r.id).forEach(function(p){
-        h+='<li><a href="'+ruta(r.id,p.id)+'">'+esc(p.nombre)+'<span>'+esc(p.tipo.split(',')[0])+'</span></a></li>';
+        h+='<li><a href="'+ruta(r.id,p.id)+'">'+icono(p)+esc(p.nombre)+'<span>'+esc(p.tipo.split(',')[0])+'</span></a></li>';
       });
       h+='</ul></section>';
     });
@@ -395,7 +408,7 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
     var h=prompt('/'+r.id,'ls')+'<h1>'+esc(r.titulo)+'</h1><p class="intro">'+esc(r.intro)+'</p><div class="filas">';
     deRubro(r.id).forEach(function(p){
       h+='<a class="fila" href="'+ruta(r.id,p.id)+'">'+miniatura(p)+
-        '<div><h2>'+esc(p.nombre)+'</h2><p class="tipo">'+esc(p.tipo)+'</p><p>'+esc(p.desc)+'</p></div></a>';
+        '<div><h2>'+icono(p)+esc(p.nombre)+'</h2><p class="tipo">'+esc(p.tipo)+'</p><p>'+esc(p.desc)+'</p></div></a>';
     });
     h+='</div>'+pieVista();
     return {html:h,titulo:r.titulo+' · '+TITULO};
