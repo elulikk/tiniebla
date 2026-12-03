@@ -1,5 +1,6 @@
 /* Capa Tiniebla: saludo en la consola, modo dios (código Konami) y modo "adentro del sitio". */
 (function(){
+  const yo = document.currentScript;
   /* Abierta dentro del marco de la portada: sin barra del pie ni grano (ya los pone la portada),
      y los links a otros sitios (GitHub, descargas externas) se abren en una pestaña nueva. */
   let embebida = false;
@@ -39,4 +40,49 @@
     raiz.classList.remove('tn-dios'); void raiz.offsetWidth; raiz.classList.add('tn-dios');
     clearTimeout(timer); timer = setTimeout(() => raiz.classList.remove('tn-dios'), 2200);
   });
+
+  /* Modo pro (intro + efectos al pasar el mouse): solo en compus potentes.
+     En celular, tablet o compu floja no se descarga nada y el sitio queda como siempre.
+     Para probar: ?fx=on fuerza el modo pro, ?fx=off lo apaga, ?fx=auto vuelve a detectar. */
+  const ls = {
+    get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
+  };
+  const pedido = new URLSearchParams(location.search).get('fx');
+  if (pedido === 'on' || pedido === 'off') ls.set('tn-fx-forzar', pedido);
+  if (pedido === 'auto') { ls.set('tn-fx-forzar', null); ls.set('tn-fx', null); }
+  const forzar = ls.get('tn-fx-forzar');
+  const mm = q => matchMedia(q).matches;
+  const potente = () => {
+    if (!mm('(hover: hover) and (pointer: fine) and (min-width: 1024px)')) return false; // celular / tablet
+    if (mm('(prefers-reduced-motion: reduce)')) return false;
+    if (navigator.connection && navigator.connection.saveData) return false;
+    if ((navigator.hardwareConcurrency || 0) < 8) return false;
+    if (navigator.deviceMemory && navigator.deviceMemory < 8) return false;
+    const medido = ls.get('tn-fx'); // "si", o "no:<fecha>" si la última prueba de fluidez falló
+    if (medido && medido.startsWith('no:') && Date.now() - Number(medido.slice(3)) < 7 * 864e5) return false;
+    return true;
+  };
+  if (forzar !== 'off' && (forzar === 'on' || potente())) {
+    const base = (yo && yo.src || '').replace(/tiniebla\.js[^/]*$/, '');
+    let intro = false;
+    if (!embebida) {
+      const clave = 'tn-intro:' + location.pathname;
+      try { intro = !sessionStorage.getItem(clave); sessionStorage.setItem(clave, '1'); } catch (e) {}
+    }
+    let tapa = null;
+    if (intro) { // pantalla negra al instante; fx.js arranca la intro encima
+      tapa = document.createElement('div');
+      tapa.className = 'tn-fx-tapa';
+      tapa.setAttribute('aria-hidden', 'true');
+      tapa.style.cssText = 'position:fixed;inset:0;background:#0B0A0D;z-index:2147483000';
+      document.documentElement.appendChild(tapa);
+      setTimeout(() => { if (tapa.isConnected && !tapa.dataset.viva) tapa.remove(); }, 2500);
+    }
+    window.TN_FX = { base, intro, tapa, embebida, forzado: forzar === 'on', ls };
+    const s = document.createElement('script');
+    s.src = base + 'fx.js';
+    s.onerror = () => { if (tapa) tapa.remove(); };
+    document.head.appendChild(s);
+  }
 })();

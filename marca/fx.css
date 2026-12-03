@@ -1,0 +1,67 @@
+/* Modo pro de Tiniebla (lo carga marca/fx.js solo en compus potentes). */
+
+/* ---------- Intro: un tubo CRT que se prende ---------- */
+.tn-fx-intro{position:fixed;inset:0;z-index:2147483000;background:#050407;overflow:hidden;
+  font-family:var(--tn-mono,'JetBrains Mono',monospace);color:var(--tn-hueso,#F2EDE4);cursor:pointer}
+.tn-fx-tubo{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:24px;
+  background:radial-gradient(ellipse at center,#1a1419 0%,#0B0A0D 62%,#050407 100%);
+  transform:scale(0,.004);transform-origin:center}
+.tn-fx-tubo::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.28) 2px 3px),
+             radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65) 100%)}
+.tn-fx-intro.prende .tn-fx-tubo{animation:tnfx-prende .38s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes tnfx-prende{
+  0%{transform:scale(0,.004);filter:brightness(5)}
+  45%{transform:scale(1,.004);filter:brightness(5)}
+  100%{transform:scale(1,1);filter:brightness(1)}}
+
+.tn-fx-perra{width:170px;height:auto;opacity:0;filter:drop-shadow(0 0 34px rgba(198,31,43,.55))}
+.tn-fx-intro.prende .tn-fx-perra{animation:tnfx-perra .7s .25s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes tnfx-perra{0%{opacity:0;transform:scale(.8) translateY(12px)}60%{opacity:1}100%{opacity:1;transform:none}}
+
+.tn-fx-titulo{position:relative;display:block;font-family:var(--tn-metal,'Grenze Gotisch',serif);font-weight:700;
+  font-size:clamp(2.6rem,7vw,5.6rem);line-height:1;color:var(--tn-hueso,#F2EDE4);
+  text-shadow:0 0 30px rgba(198,31,43,.6),0 0 2px #fff}
+.tn-fx-titulo::before,.tn-fx-titulo::after{content:attr(data-t);position:absolute;inset:0;opacity:0;pointer-events:none}
+.tn-fx-titulo::before{color:#E0343F}
+.tn-fx-titulo::after{color:#3ef0ff}
+.tn-fx-intro.glitch .tn-fx-titulo::before{animation:tnfx-g1 .45s steps(2) 1}
+.tn-fx-intro.glitch .tn-fx-titulo::after{animation:tnfx-g2 .45s steps(2) 1}
+.tn-fx-intro.glitch .tn-fx-titulo{animation:tnfx-tiembla .45s steps(3) 1}
+@keyframes tnfx-g1{
+  0%{opacity:.9;transform:translate(-6px,0);clip-path:inset(10% 0 55% 0)}
+  30%{opacity:.9;transform:translate(5px,1px);clip-path:inset(60% 0 8% 0)}
+  60%{opacity:.9;transform:translate(-3px,-1px);clip-path:inset(30% 0 40% 0)}
+  100%{opacity:0;transform:none}}
+@keyframes tnfx-g2{
+  0%{opacity:.8;transform:translate(6px,0);clip-path:inset(50% 0 20% 0)}
+  30%{opacity:.8;transform:translate(-5px,-1px);clip-path:inset(5% 0 70% 0)}
+  60%{opacity:.8;transform:translate(3px,1px);clip-path:inset(70% 0 5% 0)}
+  100%{opacity:0;transform:none}}
+@keyframes tnfx-tiembla{0%{transform:translate(2px,0) skewX(-4deg)}50%{transform:translate(-2px,0) skewX(3deg)}100%{transform:none}}
+
+.tn-fx-cmd{margin:0;font-size:clamp(.9rem,1.4vw,1.1rem);color:var(--tn-gris,#A59DAA);letter-spacing:.02em}
+.tn-fx-user{color:var(--tn-verde,#7CFF6B)}
+.tn-fx-cmd i{font-style:normal;color:#6fa8ff}
+.tn-fx-tipeo{color:var(--tn-hueso,#F2EDE4)}
+.tn-fx-cur{display:inline-block;width:.6em;height:1.1em;margin-left:2px;vertical-align:-.18em;background:var(--tn-verde,#7CFF6B);animation:tnfx-cur .9s steps(1) infinite}
+@keyframes tnfx-cur{50%{opacity:0}}
+
+/* Salida: la pantalla se aleja y se desvanece sobre el sitio */
+.tn-fx-intro.sale{animation:tnfx-sale .42s ease-in forwards;pointer-events:none}
+.tn-fx-intro.sale .tn-fx-tubo>*{animation:tnfx-sale-txt .42s ease-in forwards}
+@keyframes tnfx-sale{to{opacity:0}}
+@keyframes tnfx-sale-txt{to{transform:scale(1.18);filter:blur(6px);opacity:0}}
+
+/* ---------- Efectos al pasar el mouse: inclinación 3D + brillo que sigue al cursor ---------- */
+html.tn-fx [data-fx]{transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .35s,filter .35s}
+html.tn-fx .tn-fx-on{
+  transform:perspective(900px) rotateX(var(--fx-rx,0deg)) rotateY(var(--fx-ry,0deg)) scale(1.025)!important;
+  transition:transform .12s ease-out,box-shadow .35s,filter .35s;
+  box-shadow:0 26px 60px -18px rgba(0,0,0,.8),0 0 0 1px rgba(198,31,43,.4);
+  z-index:1}
+html.tn-fx img.tn-fx-on{filter:brightness(1.07) saturate(1.1)}
+.tn-fx-brillo{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .35s;
+  background:radial-gradient(circle at var(--fx-x,50%) var(--fx-y,50%),rgba(255,255,255,.17),rgba(198,31,43,.09) 35%,transparent 62%);
+  mix-blend-mode:screen}
+.tn-fx-on>.tn-fx-brillo{opacity:1}

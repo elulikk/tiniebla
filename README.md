@@ -21,6 +21,17 @@ de `index.html` y correr
 
 San Martín de los Andes, Argentina
 
+## Modo pro (intro + efectos al pasar el mouse)
+
+`marca/tiniebla.js` decide si la compu es potente (mouse, pantalla de 1024 px o más, 8+ núcleos,
+8 GB si el navegador lo informa, sin "reducir movimiento" ni ahorro de datos). Solo entonces carga
+`marca/fx.js` + `marca/fx.css`: una intro tipo tubo CRT (una vez por sesión y por página, se saltea
+con un clic o una tecla) e inclinación 3D con brillo en miniaturas, tarjetas y capturas. En celular,
+tablet o compu floja no se descarga nada. La intro mide la fluidez: si no llega a ~45 fps se anota
+"no" por 7 días.
+
+Para probar: `?fx=on` fuerza el modo pro, `?fx=off` lo apaga, `?fx=auto` vuelve a detectar.
+
 ## MAGNETO: subpáginas de funciones
 
 `magneto/` tiene cinco subpáginas (mostrador, tiendas-online, proveedores, taller-y-equipo, seguridad)
