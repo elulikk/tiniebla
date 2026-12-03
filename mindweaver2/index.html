@@ -49,8 +49,8 @@ code{font-family:var(--mono);font-size:.88em;background:var(--card);border:1px s
 details summary{cursor:pointer;color:var(--brand);font-weight:600;margin:6px 0}
 footer{border-top:1px solid var(--line);color:var(--mut);text-align:center;font-size:.88rem;padding:28px 0 44px}footer a{color:inherit}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;place-items:center;z-index:20}.lb.on{display:grid}.lb img{max-width:96vw;max-height:94vh}
-</style><link rel="icon" type="image/png" href="../marca/favicon-32.png"><!--tiniebla-capa--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"><link rel="stylesheet" href="../marca/tiniebla.css"><script src="../marca/tiniebla.js" defer></script><!--/tiniebla-capa--></head><body><nav><div class="wrap"><b>MindWeaver 2</b><a href="#features">Qué hace</a><a href="#atajos">Atajos</a><a href="#descargar">Descargar</a><a href="#changelog">Changelog</a></div></nav>
-<header><div class="wrap"><span class="tag new">Versión nueva · App de escritorio · Python + Qt</span><h1>MindWeaver<small> 2</small></h1><p class="lead">Editor de mapas mentales de escritorio, hecho desde cero en Python + Qt (PySide6). Ribbon con pestañas de colores y favoritos, varios mapas abiertos a la vez, editor de nodo con Markdown y «dientes», plantillas y archivos que siguen abriendo en MindWeaver 1.</p><div class="cta"><a class="btn primary" href="#descargar">Descargar v0.2.0</a><a class="btn" href="https://github.com/elulikk/MindWeaver2">Código en GitHub</a></div><p class="prev">¿Buscás la app web? <a href="../mindweaver/">MindWeaver 1 · versión anterior</a></p>
+</style><link rel="icon" type="image/png" href="../marca/favicon-32.png"><!--tiniebla-capa--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"><link rel="stylesheet" href="../marca/tiniebla.css"><script src="../marca/tiniebla.js" defer></script><!--/tiniebla-capa--></head><body><nav><div class="wrap"><b>MindWeaver 2</b><a href="#features">Qué hace</a><a href="#atajos">Atajos</a><a href="#changelog">Changelog</a></div></nav>
+<header><div class="wrap"><span class="tag new">Versión nueva · App de escritorio · Python + Qt</span><h1>MindWeaver<small> 2</small></h1><p class="lead">Editor de mapas mentales de escritorio, hecho desde cero en Python + Qt (PySide6). Ribbon con pestañas de colores y favoritos, varios mapas abiertos a la vez, editor de nodo con Markdown y «dientes», plantillas y archivos que siguen abriendo en MindWeaver 1.</p><div class="cta"><a class="btn" href="https://github.com/elulikk/MindWeaver2">Código en GitHub</a></div><p class="prev">¿Buscás la app web? <a href="../mindweaver/">MindWeaver 1 · versión anterior</a></p>
 <div class="hero-shot"><img src="img/mapa-estado.webp" alt="MindWeaver 2 con un mapa para lanzar una app: ramas de colores, nodos completados, tiempos y un nodo fijado" width="1400" height="836"></div></div></header>
 <div class="wrap">
 <section id="features"><h2>Qué hace</h2><div class="grid">
@@ -106,13 +106,6 @@ footer{border-top:1px solid var(--line);color:var(--mut);text-align:center;font-
 
 <section><h2>Tecnología</h2><div class="chips"><span>Python 3.11+</span><span>Qt 6 · PySide6</span><span>QGraphicsView</span><span>pytest (Qt offscreen)</span><span>Windows</span><span>Formato JSON de MindWeaver 1</span></div></section>
 
-<section id="descargar"><h2>Descargar y usar</h2><p style="color:var(--mut);margin:0 0 16px">Todavía no hay instalador: se corre con Python (3.11 o superior). La última versión publicada es la <b style="color:var(--ink)">v0.2.0</b>.</p><div class="steps">
-<div class="card rv"><b>1 · Bajalo</b><p>Cloná el repo (así se actualiza con <code>git pull</code> desde la app) o bajá el zip de la versión.</p><pre>git clone https://github.com/elulikk/MindWeaver2</pre><div class="cta" style="justify-content:flex-start;margin-top:14px"><a class="btn primary" href="https://github.com/elulikk/MindWeaver2/archive/refs/tags/v0.2.0.zip">Zip v0.2.0</a></div></div>
-<div class="card rv"><b>2 · Instalalo</b><p>En la carpeta del proyecto, en PowerShell:</p><pre>python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"</pre></div>
-<div class="card rv"><b>3 · Abrilo</b><p>Doble clic en <code>INICIAR_MINDWEAVER2.bat</code>, o:</p><pre>.\.venv\Scripts\python -m mindweaver2</pre><p><code>--sin-splash</code> la abre sin la animación. Configuración, sesión y log van en <code>%APPDATA%\MindWeaver2</code>.</p></div>
-</div></section>
 
 <section id="changelog"><h2>Changelog</h2><div class="log">
 <div class="day rv"><h3>Sin publicar <small>· en el repo, rumbo a la próxima versión</small></h3>
