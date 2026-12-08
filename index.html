@@ -321,6 +321,8 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
       desc:'La tablet del local: el cliente que espera charla con ERIK, recorre el catálogo y escanea productos para ver el precio.'},
     {id:'anvil',rubro:'celular',nombre:'ANVIL',tipo:'Android, APK de 1,1 MB',img:'anvil/img/home.webp',href:'anvil/',
       desc:'Torneos, prácticas y juntadas de levantamiento olímpico, desde el celu.'},
+    {id:'faraday-lab',rubro:'celular',tambien:['software'],nombre:'Faraday Lab',tipo:'App web, celular y PC',img:'faraday-lab/img/resistencia.webp',color:'#ffb020',href:'faraday-lab/',
+      desc:'Capacitores y resistencias en el taller: código impreso a pF/nF/µF con tensión y tolerancia, bandas de color a ohm y ohm a colores.'},
     {id:'mapworld',rubro:'celular',nombre:'MapWorld',tipo:'App web y Android',img:'mapworld/screenshots/10.webp',href:'mapworld/',
       desc:'Dibujá o generá continentes y pueblos, o convertí una zona real del mundo en un mapa dibujado.'},
     {id:'fogata-master',rubro:'juegos',nombre:'Fogata Master',tipo:'En el navegador, hecho con Phaser 3',img:'fogata-master/screenshots/16.webp',href:'fogata-master/',
@@ -378,7 +380,7 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
     if(p.img)return '<div class="mini"><img src="'+p.img+'" alt="" loading="lazy"></div>';
     return '<div class="mini tipografico" style="--c:'+p.color+'"><span>'+esc(p.nombre)+'</span></div>';
   }
-  var ICONOS=['magneto','advanced-whatsapp','excelcleaner','erik','erik-kiosco','inkoverflow','nodiscnolive','fixi',
+  var ICONOS=['faraday-lab','magneto','advanced-whatsapp','excelcleaner','erik','erik-kiosco','inkoverflow','nodiscnolive','fixi',
     'anvil','mapworld','fogata-master','into-the-void','warmachine'];
   function icono(p){
     if(ICONOS.indexOf(p.id)>-1)return '<i class="ico con-img" aria-hidden="true"><img src="marca/iconos/'+p.id+'.webp" alt="" width="28" height="28" loading="lazy"></i>';

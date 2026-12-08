@@ -1,0 +1,64 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Faraday Lab – Capacitores y resistencias en el celu</title><meta name="description" content="Calculadora de capacitores y resistencias para el taller: código impreso a pF, nF y µF con tensión y tolerancia, bandas de color a ohm y ohm a colores. Gratis, en el navegador, sin instalar."><style>
+:root{--bg:#101318;--ink:#eef0f3;--mut:#8a93a4;--card:#181c23;--line:#2c3340;--brand:#ffb020;--onbrand:#1a1206;--font:system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;color:var(--ink);font:16px/1.6 var(--font);overflow-x:clip;
+  background:radial-gradient(900px 600px at 85% -10%,rgba(255,176,32,.13),transparent 70%),radial-gradient(800px 600px at 0% 40%,rgba(47,154,74,.07),transparent 70%),var(--bg)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:18px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap}
+nav b{margin-right:auto;color:var(--brand)}nav a{color:var(--mut);text-decoration:none;font-size:.92rem}nav a:hover{color:var(--ink)}
+header{padding:72px 0 30px;text-align:center;position:relative}
+.tag{display:inline-block;padding:3px 12px;border:1px solid var(--line);border-radius:99px;color:var(--mut);font-size:.82rem;margin-bottom:14px}
+h1{margin:0 0 12px;font-size:clamp(2.4rem,8vw,4.2rem);line-height:1.05;color:var(--brand);text-shadow:0 0 40px rgba(255,176,32,.3)}
+header p.lead{margin:0 auto;max-width:640px;color:var(--mut);font-size:1.15rem}
+.cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:26px 0 0}
+.cta a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.cta a.pri{background:var(--brand);border-color:var(--brand);color:var(--onbrand)}
+.cta a:hover{filter:brightness(1.08)}
+/* resistencia decorativa: bandas que se leen solas */
+.res{display:flex;align-items:center;justify-content:center;margin:34px auto 0;max-width:420px}
+.res i{flex:1;height:4px;background:#b7bcc4;border-radius:2px}
+.res div{display:flex;gap:14px;padding:0 26px;height:64px;border-radius:30px;background:linear-gradient(#ecd9ad,#cfb27a 45%,#9c7f4c);align-items:stretch;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.res span{width:16px}
+.res-txt{color:var(--mut);font-size:.9rem;margin-top:10px}
+.telefonos{display:flex;justify-content:center;gap:22px;margin:46px auto 0;flex-wrap:wrap}
+.tel{width:min(250px,80vw);border-radius:30px;padding:9px;background:#05060a;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,176,32,.12)}
+.tel img{width:100%;height:auto;display:block;border-radius:22px;cursor:zoom-in}
+.tel:nth-child(1){transform:rotate(-3deg) translateY(14px)}.tel:nth-child(3){transform:rotate(3deg) translateY(14px)}
+section{margin:64px 0}h2{font-size:1.5rem;margin:0 0 16px;color:var(--brand)}
+.show{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:center;margin:84px 0}
+.show.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.show.rev .txt{order:2}
+.show h3{font-size:1.6rem;margin:0 0 10px;color:var(--brand)}.show p{margin:0 0 10px;color:var(--mut);font-size:1.05rem}
+.show ul{margin:8px 0 0;padding-left:18px;color:var(--mut)}.show li{margin:4px 0}
+.show .tel{margin:0 auto;transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card b{display:block;margin-bottom:4px}.card span{color:var(--mut);font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:.88rem}
+code{font-family:var(--mono);font-size:.9em;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:0 6px;color:var(--ink)}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}.js .rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;place-items:center;z-index:20}.lb.on{display:grid}.lb img{max-width:96vw;max-height:94vh}
+footer{border-top:1px solid var(--line);color:var(--mut);text-align:center;font-size:.88rem;padding:28px 0 44px}footer a{color:inherit}
+@media(max-width:820px){.show,.show.rev{grid-template-columns:1fr;gap:18px;margin:56px 0}.show.rev .txt{order:0}.tel:nth-child(1),.tel:nth-child(3){transform:none}.telefonos .tel:not(:nth-child(2)){display:none}}
+</style><link rel="icon" type="image/png" href="../marca/favicon-32.png"><!--tiniebla-capa--><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"><link rel="stylesheet" href="../marca/tiniebla.css"><script src="../marca/tiniebla.js" defer></script><!--/tiniebla-capa--></head><body><nav><div class="wrap"><b>Faraday Lab</b><a href="#funciones">Qué hace</a><a href="#detalles">Detalles</a><a href="https://elulikk.github.io/faraday-lab/">Abrir la app</a></div></nav>
+<header><div class="wrap"><span class="tag">App web · Celular y PC · Gratis, sin instalar</span><h1>Faraday Lab</h1><p class="lead">Capacitores y resistencias, resueltos en el taller: leé el código impreso de un capacitor, traducí las bandas de color de una resistencia o buscá qué colores lleva el valor que necesitás.</p>
+<div class="cta"><a class="pri" href="https://elulikk.github.io/faraday-lab/">⚡ Abrir Faraday Lab</a><a href="https://github.com/elulikk/faraday-lab">Código en GitHub</a></div>
+<div class="res" aria-hidden="true"><i></i><div><span style="background:#2f9a4a"></span><span style="background:#f07a1a"></span><span style="background:#2f9a4a"></span><span style="background:#d8322f"></span></div><i></i></div>
+<p class="res-txt">Verde · Naranja · Verde · Rojo = 5,3 MΩ ±2%</p>
+<div class="telefonos"><div class="tel"><img src="img/capacitor.webp" alt="Código GY112J leído: 1,1 nF, 5000 V, ±5% – Faraday Lab" width="375" height="812"></div><div class="tel"><img src="img/resistencia.webp" alt="Bandas verde, naranja, verde y rojo: 5,3 MΩ – Faraday Lab" width="375" height="812"></div><div class="tel"><img src="img/a-colores.webp" alt="1000 Ω pasado a marrón, negro y rojo – Faraday Lab" width="375" height="812"></div></div></div></header>
+<div class="wrap">
+<section id="funciones"><h2>Qué hace</h2>
+<article class="show"><div class="txt rv"><h3>🔤 El código impreso del capacitor</h3><p>Escribís lo que dice el capacitor (<code>104K</code>, <code>2A473J</code>, <code>GY112J</code>) y te da el valor en pF, nF y µF, con la unidad más cómoda destacada.</p><ul><li>El prefijo de tensión (1H, 2A, 2J, GY…) se detecta solo: te dice la tensión máxima.</li><li>La letra final te da la tolerancia.</li><li>Te muestra cada parte del código y qué significa, y marca en rojo lo que no cierra.</li></ul></div><div class="tel rv"><img src="img/capacitor.webp" alt="Pestaña Capacitor con el código desarmado – Faraday Lab" loading="lazy" width="375" height="812"></div></article>
+<article class="show rev"><div class="txt rv"><h3>🎨 De bandas de color a ohm</h3><p>Tocás la banda en el dibujo o en los botones y elegís el color de una paleta grande, pensada para el dedo. Al elegir uno pasa sola a la banda siguiente.</p><p>El valor sale en Ω, kΩ y MΩ, con la tolerancia de la cuarta banda.</p></div><div class="tel rv"><img src="img/resistencia.webp" alt="Pestaña Resistencia con la paleta de colores – Faraday Lab" loading="lazy" width="375" height="812"></div></article>
+<article class="show"><div class="txt rv"><h3>🔁 De ohm a colores</h3><p>Escribís el valor (en Ω, kΩ o MΩ) o lo vas armando con ±1, 10, 100, 1k y 1M; si dejás el dedo apretado, repite.</p><p>Si el valor no se puede pintar exacto con dos cifras, te avisa y te dice cuál es el más cercano.</p></div><div class="tel rv"><img src="img/a-colores.webp" alt="Pestaña Ω a colores con los botones de suma y resta – Faraday Lab" loading="lazy" width="375" height="812"></div></article>
+</section>
+<section id="detalles"><h2>Detalles</h2><div class="grid">
+<div class="card rv"><b>📱 Hecha para el celu</b><span>Pestañas abajo al alcance del pulgar, botones grandes y el botón atrás del teléfono funciona. Se instala con «Agregar a pantalla de inicio».</span></div>
+<div class="card rv"><b>💾 Se acuerda</b><span>Lo último que cargaste en cada pestaña y los códigos recientes quedan guardados en el teléfono. Sin cuenta.</span></div>
+<div class="card rv"><b>📋 Tocá y copiá</b><span>Tocás cualquier resultado y queda copiado, listo para pegar en un presupuesto o un chat.</span></div>
+<div class="card rv"><b>🔄 Se actualiza sola</b><span>Cuando sale una versión nueva te avisa con las novedades y la instala con un botón, sin perder lo que estabas haciendo.</span></div>
+<div class="card rv"><b>📊 Nació de un Excel</b><span>Es la planilla CAPACITORES.xlsm del taller, con las mismas tablas y fórmulas, pasada a la web.</span></div>
+</div></section>
+<section><h2>Tecnología</h2><div class="chips"><span>React</span><span>TypeScript</span><span>Vite</span><span>PWA</span><span>GitHub Pages</span></div></section>
+</div><footer><div class="wrap">Faraday Lab · Tiniebla Studio · San Martín de los Andes, Argentina</div></footer><div class="lb" onclick="this.classList.remove('on')"><img alt=""></div><script>document.documentElement.classList.add("js");var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll(".rv").forEach(function(n){io.observe(n)});document.querySelectorAll(".tel img").forEach(function(i){i.onclick=function(){var l=document.querySelector(".lb");l.querySelector("img").src=i.src;l.classList.add("on")}})</script><!--tiniebla-bar--><div class="tn-grano" aria-hidden="true"></div><div class="tn-barra" role="contentinfo" aria-label="Tiniebla Studio"><div class="tn-term"><span><span class="tn-user">tiniebla@studio</span>:<span class="tn-ruta">~/faraday-lab</span>$</span><a href="../">cd ~ <span class="tn-com"># ver todos los productos</span></a><span class="tn-cursor" aria-hidden="true"></span></div><div class="tn-pie"><img src="../marca/favicon-48.png" alt="" width="22" height="22"><b>Tiniebla Studio</b><i>//</i><span>San Martín de los Andes, Argentina</span><i>\m/</i></div></div><!--/tiniebla-bar--></body></html>
