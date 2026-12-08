@@ -244,10 +244,12 @@ h2{font-size:clamp(1.6rem,3vw,2.1rem)}
    El scroll mueve la cámara; cada rubro es una placa flotando colgada de cadenas.
    ====================================================================== */
 body.en-infierno .vista{max-width:none;padding:0}
+/* el grano de pantalla en su propia capa: así no se repinta cada vez que cambia el canvas */
+body.en-infierno .tn-grano{will-change:transform}
 .descenso{position:relative;height:500vh}
 .escenario{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;perspective:900px;perspective-origin:50% 50%;
   background:radial-gradient(130% 90% at 50% 58%,#2b0608 0%,#14040a 42%,#08050b 78%)}
-.escenario::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;
+.escenario::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;will-change:transform;
   background:radial-gradient(ellipse at 50% 50%,transparent 52%,rgba(0,0,0,.7) 100%)}
 .camara{position:absolute;inset:0;transform-origin:50% 50%}
 .infierno-fondo{position:absolute;inset:0;width:100%;height:100%;display:block}
