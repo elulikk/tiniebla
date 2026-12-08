@@ -109,12 +109,6 @@ p{margin:0}
 .funciones li:last-child a{border-bottom:1px solid var(--line)}
 .funciones a:hover{color:var(--red2)}
 
-/* ---------- cómo trabajamos ---------- */
-.principios{margin:36px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}
-.principios div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
-.principios dt{font-family:var(--head);font-stretch:125%;font-weight:900;font-size:1.1rem;line-height:1.2}
-.principios dd{margin:0;color:var(--mut)}
-
 .pie-vista{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem}
 .pie-vista a{color:var(--ink)}
 
@@ -136,7 +130,6 @@ p{margin:0}
   .indice{grid-template-columns:1fr;gap:34px}
   .fila{grid-template-columns:1fr;gap:14px}
   .fila .mini{aspect-ratio:16/9}
-  .principios div{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -359,10 +352,6 @@ body.en-infierno .sonda{display:block}
 .funciones a{font-family:var(--mono);font-size:.92rem}
 .funciones a::before{content:"./";color:var(--dim)}
 
-/* Cómo trabajamos: hoja de personaje */
-.principios dt{font:700 .86rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
-.principios dt::before{content:"[+] ";color:var(--verde)}
-
 /* Pie: una línea de terminal */
 .pie-vista{font:400 .8rem/1.7 var(--mono);color:var(--dim)}
 .pie-vista b{color:var(--verde);font-weight:400}.pie-vista i{font-style:normal;color:var(--azul)}
@@ -511,12 +500,6 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
     {id:'la-noche-de-los-8-minutos',rubro:'videos',nombre:'La noche de los 8 minutos',tipo:'Video narrado, 7 minutos',img:'la-noche-de-los-8-minutos/img/miniatura.webp',color:'#74ACDF',href:'la-noche-de-los-8-minutos/',
       desc:'Inglaterra ya festejaba. Faltaban 8 minutos. Argentina, Inglaterra y una cuenta que quedó abierta desde 1986.'}
   ];
-  var PRINCIPIOS=[
-    ['A prueba de cualquiera','Una cosa principal por pantalla, palabras simples y botones grandes.'],
-    ['Nada se pierde','Colas con reintento, guardado seguro y backups con un clic.'],
-    ['Rápido en el equipo real','Medido en un celu de gama media o una PC de oficina, no en la de desarrollo.'],
-    ['Local primero','Tus datos viven en tu máquina, salvo que haga falta otra cosa.']
-  ];
   var TITULO='Tiniebla Studio';
 
   var $vista=document.getElementById('vista'), $nav=document.getElementById('nav');
@@ -611,7 +594,7 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
     });
     h+='<section class="nivel nivel-fin" data-nombre="El trono" aria-label="El trono"><div class="placa fin">'+
       '<span class="ruta">Fin del pasillo · el trono</span><h2>Llegaste al trono</h2>'+
-      '<p>Desde acá se hace todo el software. ¿Querés saber cómo? <a href="#/como-trabajamos">Cómo trabajamos</a>.</p>'+
+      '<p>Desde acá se hace todo el software.</p>'+
       '<button type="button" class="subir">▼ Volver a la entrada</button>'+pieVista()+'</div></section>';
     h+='</div></div><div class="hud" aria-hidden="true"><span class="hud-prof">-000 m</span><span class="hud-nivel">Superficie</span></div></div></div>';
     return {html:h,titulo:TITULO+' · Apps, herramientas y juegos',descenso:true};
@@ -673,7 +656,7 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
       h+='</ul></section>';
     });
     h+='<section class="trono-fin"><svg viewBox="-20 -36 40 38" width="96" height="91" aria-hidden="true">'+tronoSVG(0,0,1.25)+'</svg>'+
-      '<h2>Llegaste al trono</h2><p>Desde acá se hace todo el software. ¿Querés saber cómo? <a href="#/como-trabajamos">Cómo trabajamos</a>.</p></section>';
+      '<h2>Llegaste al trono</h2><p>Desde acá se hace todo el software.</p></section>';
     h+='</div>'+pieVista();
     return {html:h,titulo:TITULO+' · Apps, herramientas y juegos'};
   }
@@ -741,13 +724,6 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
     marcarMenu(q.rubro,q.id);
   }
 
-  function vistaPrincipios(){
-    var h='<h1>Cómo trabajamos</h1><p class="intro">Lo que tienen en común todos los productos.</p><dl class="principios">';
-    PRINCIPIOS.forEach(function(x){h+='<div><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd></div>'});
-    h+='</dl>'+pieVista();
-    return {html:h,titulo:'Cómo trabajamos · '+TITULO};
-  }
-
   /* ---------- ruteo ---------- */
   var primera=true;
   function ir(){
@@ -764,8 +740,7 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
     document.body.classList.remove('en-proyecto');
     abierto=null; $marco=null;
     var v, rid='', pid='';
-    if(partes[0]==='como-trabajamos'){v=vistaPrincipios();rid='como-trabajamos'}
-    else if(r){v=vistaRubro(r);rid=r.id}
+    if(r){v=vistaRubro(r);rid=r.id}
     else v=vistaInicio();
     document.body.classList.toggle('en-infierno',!!v.descenso);
     $vista.innerHTML=v.html;
