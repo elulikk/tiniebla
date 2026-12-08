@@ -17,6 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Grenze+Gotisch:wght@600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="marca/tiniebla.css">
 <script src="marca/tiniebla.js" defer></script>
+<script src="marca/infierno.js"></script>
 <style>
 :root{
   --bg:#0B0A0D; --bg2:#141218; --line:#2A2630;
@@ -71,10 +72,10 @@ p{margin:0}
 .indice h2 a{text-decoration:none}
 .indice h2 a:hover{color:var(--red2)}
 .indice p{color:var(--mut);font-size:.95rem;margin:6px 0 10px}
-.indice ul{list-style:none;margin:0;padding:0}
-.indice li a{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line);text-decoration:none;font-weight:700}
-.indice li a span{color:var(--mut);font-weight:400;font-size:.9rem;text-align:right}
-.indice li a:hover{color:var(--red2)}
+:is(.indice,.placa) ul{list-style:none;margin:0;padding:0}
+:is(.indice,.placa) li a{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line);text-decoration:none;font-weight:700}
+:is(.indice,.placa) li a span{color:var(--mut);font-weight:400;font-size:.9rem;text-align:right}
+:is(.indice,.placa) li a:hover{color:var(--red2)}
 
 /* ---------- filas de un rubro ---------- */
 .filas{margin-top:36px;border-top:1px solid var(--line)}
@@ -182,17 +183,160 @@ h2{font-size:clamp(1.6rem,3vw,2.1rem)}
 .indice .ruta{display:block;font:400 .78rem var(--mono);color:var(--red2);letter-spacing:.06em;margin-bottom:4px}
 .indice p{font-family:var(--mono);font-size:.84rem;color:var(--dim)}
 .indice p::before{content:"// ";color:var(--red)}
-.indice li a{font-family:var(--mono);font-size:.92rem}
-.indice li a::before{content:"▶";color:transparent;margin-right:-.4em;transition:color .15s,margin .15s}
-.indice li a:hover::before{color:var(--red2);margin-right:.6em}
-.indice li a span{font-size:.78rem;margin-left:auto}
+:is(.indice,.placa) li a{font-family:var(--mono);font-size:.92rem}
+:is(.indice,.placa) li a::before{content:"▶";color:transparent;margin-right:-.4em;transition:color .15s,margin .15s}
+:is(.indice,.placa) li a:hover::before{color:var(--red2);margin-right:.6em}
+:is(.indice,.placa) li a span{font-size:.78rem;margin-left:auto}
 /* Ícono de cada app al lado del nombre (marca/iconos/<id>.webp, o la inicial si no tiene) */
-.indice li a{justify-content:flex-start;align-items:center}
+:is(.indice,.placa) li a{justify-content:flex-start;align-items:center}
 .ico{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;margin-right:12px;border-radius:7px;overflow:hidden;
   font:800 .95rem/1 var(--mono);font-style:normal;color:#fff;background:var(--c,var(--bg2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
 .ico img{width:100%;height:100%;object-fit:contain;display:block}
 .ico.con-img{background:none;box-shadow:none}
 .fila h2 .ico{width:34px;height:34px;border-radius:8px;vertical-align:-5px;font-size:1.1rem}
+
+
+/* Botones del índice con hover a lo Macromedia Flash (2000s):
+   botón gel que se despliega, destello que cruza, ícono que rebota y texto con glow */
+:is(.indice,.placa) li a{position:relative;isolation:isolate;overflow:hidden;margin:0 -10px;padding:9px 10px;
+  transition:color .12s,text-shadow .2s,transform .35s cubic-bezier(.34,1.9,.5,1)}
+:is(.indice,.placa) li a::before{transition:color .15s,margin .4s cubic-bezier(.34,2.2,.5,1)}
+:is(.indice,.placa) li a::after{content:"";position:absolute;z-index:-1;inset:0;opacity:0;pointer-events:none;
+  background:
+    linear-gradient(105deg,transparent 30%,rgba(255,255,255,.65) 47%,rgba(255,255,255,.15) 53%,transparent 68%) no-repeat -150% 0/55% 100%,
+    linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.06) 49%,rgba(0,0,0,.28) 50%,rgba(255,90,100,.18)),
+    linear-gradient(90deg,#b81d29,rgba(198,31,43,.35) 75%,rgba(198,31,43,.08));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(0,0,0,.6),inset 0 0 14px rgba(255,120,130,.35);
+  transform:scaleX(.08);transform-origin:left center;
+  transition:opacity .12s,transform .45s cubic-bezier(.34,1.5,.5,1)}
+:is(.indice,.placa) li a:hover,:is(.indice,.placa) li a:focus-visible{color:#fff;text-shadow:0 1px 0 #000,0 0 10px rgba(255,140,150,.9);transform:translateX(4px)}
+:is(.indice,.placa) li a:hover::before,:is(.indice,.placa) li a:focus-visible::before{color:#fff;margin-right:.6em}
+:is(.indice,.placa) li a:hover::after,:is(.indice,.placa) li a:focus-visible::after{opacity:1;transform:none;animation:flash-destello .75s .12s ease-out both}
+:is(.indice,.placa) li a:hover span,:is(.indice,.placa) li a:focus-visible span{color:#ffd9dc}
+:is(.indice,.placa) li a:hover .ico,:is(.indice,.placa) li a:focus-visible .ico{animation:flash-boing .65s ease-out both}
+:is(.indice,.placa) li a:active{transform:translateX(4px) scale(.97);transition-duration:.05s}
+:is(.indice,.placa) li a:active::after{filter:brightness(1.35)}
+@keyframes flash-destello{from{background-position:-150% 0,0 0,0 0}to{background-position:260% 0,0 0,0 0}}
+@keyframes flash-boing{
+  0%{transform:scale(1) rotate(0)}
+  25%{transform:scale(1.45) rotate(-14deg);filter:brightness(1.6) drop-shadow(0 0 6px #fff)}
+  50%{transform:scale(.88) rotate(8deg)}
+  70%{transform:scale(1.18) rotate(-4deg)}
+  85%{transform:scale(1.06) rotate(1deg)}
+  100%{transform:scale(1.12) rotate(0);filter:drop-shadow(0 0 4px rgba(255,140,150,.8))}}
+/* Al apretar: destello blanco, onda expansiva desde el clic y el ícono da una vuelta */
+:is(.indice,.placa) li a.pum{animation:flash-pum .32s cubic-bezier(.34,1.9,.5,1) both}
+:is(.indice,.placa) li a.pum::after{filter:brightness(1.8) saturate(1.3)}
+:is(.indice,.placa) li a.pum .ico{animation:flash-giro .32s ease-in both}
+.onda{position:absolute;z-index:-1;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;pointer-events:none;
+  border:3px solid #fff;box-shadow:0 0 12px #fff,inset 0 0 10px rgba(255,180,190,.9);animation:flash-onda .45s ease-out forwards}
+.chispa{position:absolute;z-index:1;width:5px;height:5px;margin:-2px 0 0 -2px;background:#fff;pointer-events:none;
+  box-shadow:0 0 6px #fff,0 0 10px var(--red2);animation:flash-chispa .45s ease-out forwards}
+@keyframes flash-pum{0%{transform:translateX(4px) scale(1)}30%{transform:translateX(4px) scale(.92,.86)}65%{transform:translateX(8px) scale(1.05,1.08)}100%{transform:translateX(4px) scale(1)}}
+@keyframes flash-giro{from{transform:scale(1.12) rotate(0)}to{transform:scale(1.5) rotate(360deg);filter:brightness(2) drop-shadow(0 0 8px #fff)}}
+@keyframes flash-onda{from{transform:scale(.3);opacity:1}to{transform:scale(22);opacity:0;border-width:1px}}
+@keyframes flash-chispa{from{transform:translate(0,0) scale(1.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){:is(.indice,.placa) li a.pum,:is(.indice,.placa) li a.pum .ico,.onda,.chispa{animation:none}.onda,.chispa{display:none}}
+@media(prefers-reduced-motion:reduce){:is(.indice,.placa) li a:hover .ico,:is(.indice,.placa) li a:hover::after{animation:none}:is(.indice,.placa) li a:hover{transform:none}}
+
+/* ======================================================================
+   Descenso al infierno (marca/infierno.js): la portada es un menú 3D.
+   El scroll mueve la cámara; cada rubro es una placa flotando colgada de cadenas.
+   ====================================================================== */
+body.en-infierno .vista{max-width:none;padding:0}
+.descenso{position:relative;height:500vh}
+.escenario{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;perspective:900px;perspective-origin:50% 50%;
+  background:radial-gradient(130% 90% at 50% 58%,#2b0608 0%,#14040a 42%,#08050b 78%)}
+.escenario::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;
+  background:radial-gradient(ellipse at 50% 50%,transparent 52%,rgba(0,0,0,.7) 100%)}
+.camara{position:absolute;inset:0;transform-origin:50% 50%}
+.infierno-fondo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mundo{position:absolute;inset:0;transform-style:preserve-3d;perspective:900px;perspective-origin:50% 50%;pointer-events:none}
+.nivel{position:absolute;left:50%;top:50%;width:min(540px,84%);will-change:transform,opacity;pointer-events:none;visibility:hidden}
+.nivel-portada{width:min(900px,90%);visibility:visible}
+/* cadenas de las que cuelga cada placa */
+.nivel:not(.nivel-portada)::before,.nivel:not(.nivel-portada)::after{content:"";position:absolute;bottom:calc(100% - 6px);width:9px;height:900px;
+  background:repeating-linear-gradient(to bottom,#4a383e 0 12px,#1a1216 12px 14px,transparent 14px 17px,#3a2a30 17px 19px);
+  border-left:2px solid #2a1e22;border-right:2px solid #2a1e22;opacity:.85}
+.nivel::before{left:16%}.nivel::after{right:16%}
+.placa{position:relative;padding:30px 28px 16px;max-height:min(76vh,700px);max-height:min(76dvh,700px);overflow:auto;scrollbar-width:thin;scrollbar-color:#5a1a22 transparent;
+  background:linear-gradient(180deg,rgba(34,10,14,.96),rgba(12,8,12,.97) 40%);
+  border:1px solid #6a1d26;
+  box-shadow:0 0 0 1px #000,0 0 50px rgba(198,31,43,.28),0 30px 70px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,140,140,.18),inset 0 0 70px rgba(198,31,43,.1);
+  transition:box-shadow .4s,border-color .4s}
+.placa::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;opacity:.9;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14'%3E%3Cpath d='M0 0 L11 14 L22 0Z' fill='%23C61F2B'/%3E%3C/svg%3E") repeat-x top/22px 14px}
+.de-frente .placa{border-color:#b52a35;box-shadow:0 0 0 1px #000,0 0 80px rgba(238,72,82,.45),0 0 160px rgba(255,90,30,.18),0 30px 70px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,160,160,.3),inset 0 0 70px rgba(198,31,43,.16)}
+.placa .ruta{display:block;font:400 .74rem var(--mono);color:var(--red2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.placa h2{font-size:clamp(2rem,4.2vw,2.8rem);text-shadow:0 2px 0 #000,0 0 30px rgba(238,72,82,.55)}
+.placa h2 a{text-decoration:none}
+.placa h2 a:hover{color:var(--red2)}
+.placa-cab p{font:400 .8rem/1.5 var(--mono);color:var(--dim);margin:6px 0 12px}
+.placa-cab p::before{content:"// ";color:var(--red)}
+.placa-todo{display:block;text-align:right;margin-top:10px;font:400 .76rem var(--mono);color:var(--mut);text-decoration:none;letter-spacing:.04em}
+.placa-todo:hover{color:#fff;text-shadow:0 0 8px var(--red2)}
+.nivel-portada .portada{padding:34px 36px 30px;border:0;
+  background:radial-gradient(ellipse at 70% 40%,rgba(198,31,43,.14),transparent 60%),rgba(10,8,12,.86);
+  box-shadow:0 0 0 1px rgba(198,31,43,.3),0 0 60px rgba(0,0,0,.6)}
+.bajar{margin-top:18px;text-align:center;font:400 .78rem var(--mono);color:var(--mut);letter-spacing:.16em;text-transform:uppercase}
+.bajar b{display:block;font-size:1.4rem;color:var(--red2);animation:bajar 1.4s ease-in-out infinite;text-shadow:0 0 12px var(--red2)}
+@keyframes bajar{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.placa.fin{text-align:center}
+.placa.fin h2{margin:6px 0 10px}
+.placa.fin p{color:var(--mut);margin:0 0 12px}
+.placa.fin .pie-vista{margin-top:18px;text-align:left}
+.subir{margin-top:6px;font:700 .8rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;cursor:pointer;
+  background:linear-gradient(180deg,#e0343f,#9e1520 50%,#7d0f19 51%,#b41d28);border:1px solid #ff8088;padding:11px 20px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 24px rgba(238,72,82,.45);transition:transform .25s cubic-bezier(.34,1.9,.5,1),filter .15s}
+.subir:hover{transform:scale(1.06);filter:brightness(1.2)}
+.subir:active{transform:scale(.95)}
+/* HUD: profundidad y nivel, como en un juego */
+.hud{position:absolute;z-index:6;left:22px;right:22px;bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none;
+  font:400 .72rem var(--mono);color:var(--mut);letter-spacing:.14em;text-transform:uppercase}
+.hud-prof{font:700 1.5rem var(--mono);letter-spacing:.04em;color:var(--red2);text-shadow:0 0 14px rgba(238,72,82,.7)}
+.hud-prof::before{content:"profundidad";display:block;font:400 .62rem var(--mono);letter-spacing:.16em;color:var(--dim)}
+.hud-nivel{color:var(--ink);text-shadow:0 0 10px rgba(238,72,82,.6)}
+.hud-nivel::before{content:"▼ ";color:var(--red2)}
+@media(max-width:900px){
+  .escenario{top:58px;height:calc(100vh - 58px);height:calc(100dvh - 58px)}
+  .placa{padding:26px 18px 12px}
+  .nivel-portada .portada{padding:24px 20px}
+  .nivel-portada .arena img{width:70%}
+  .hud{left:14px;right:14px;bottom:10px}
+  .hud-prof{font-size:1.15rem}
+}
+
+/* ======================================================================
+   Menú lateral pro: íconos, cuenta por rubro, hover gel y sonda de profundidad
+   ====================================================================== */
+.nav a{position:relative;transition:color .15s,padding .3s cubic-bezier(.34,1.8,.5,1),background .2s,text-shadow .2s}
+.nav a:hover{color:#fff;padding-left:18px;text-shadow:0 0 8px rgba(255,120,130,.55);
+  background:linear-gradient(90deg,rgba(198,31,43,.32),rgba(198,31,43,.06) 70%,transparent)}
+.nav .grupo>ul a:hover{padding-left:18px}
+.nav .cuenta{float:right;margin-top:1px;padding:0 6px;font:400 .68rem/1.5 var(--mono);color:var(--dim);border:1px solid var(--line);transition:color .2s,border-color .2s}
+.nav .grupo>a:hover .cuenta,.nav .grupo.abierto>a .cuenta,.nav .grupo.aca>a .cuenta{color:var(--red2);border-color:rgba(238,72,82,.5)}
+.nav .grupo>ul .ico{width:18px;height:18px;margin-right:8px;border-radius:4px;font-size:.62rem;vertical-align:-4px;transition:transform .35s cubic-bezier(.34,2,.5,1)}
+.nav .grupo>ul a:hover .ico{transform:scale(1.25) rotate(-8deg)}
+.nav a[aria-current]::after{content:"";position:absolute;left:-5px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;
+  background:var(--red2);box-shadow:0 0 8px var(--red2),0 0 18px var(--red);animation:latido 1.6s ease-in-out infinite}
+.nav .grupo.aca>a{color:#fff;border-left-color:var(--red2);background:linear-gradient(90deg,rgba(198,31,43,.26),transparent 80%);text-shadow:0 0 10px rgba(238,72,82,.5)}
+@keyframes latido{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.6}}
+.sonda{display:none;padding:14px 6px 0;border-top:1px solid var(--line);font:400 .74rem var(--mono);color:var(--dim)}
+body.en-infierno .sonda{display:block}
+.sonda-tit{display:flex;justify-content:space-between;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;font-size:.66rem}
+.sonda-tit b{color:var(--red2);font-weight:700;letter-spacing:.04em;font-size:.8rem;text-shadow:0 0 8px rgba(238,72,82,.6)}
+.sonda ol{list-style:none;margin:0;padding:0 0 0 20px;position:relative}
+.sonda ol::before{content:"";position:absolute;left:5px;top:9px;bottom:9px;width:6px;background:#140f13;border:1px solid #3a2a30}
+.sonda ol::after{content:"";position:absolute;left:7px;top:10px;width:2px;height:calc((100% - 20px) * var(--prof,0));
+  background:linear-gradient(#ffb36b,#ff5a2a 40%,var(--red2));box-shadow:0 0 8px #ff5a2a,0 0 14px var(--red)}
+.sonda button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--mut);font:inherit;padding:3px 0;cursor:pointer;position:relative;transition:color .15s,padding .25s cubic-bezier(.34,1.8,.5,1)}
+.sonda button::before{content:"";position:absolute;left:-19px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#140f13;border:1px solid #5a3a40;transition:background .2s,box-shadow .2s}
+.sonda button i{font-style:normal;color:var(--dim);display:inline-block;min-width:2.6em}
+.sonda button:hover{color:#fff;padding-left:5px}
+.sonda button.aca{color:#fff}
+.sonda button.aca i{color:var(--red2)}
+.sonda button.aca::before{background:var(--red2);box-shadow:0 0 8px var(--red2),0 0 16px var(--red)}
+@media(prefers-reduced-motion:reduce){.nav a[aria-current]::after,.bajar b{animation:none}}
 
 /* Filas de un rubro: selección de nivel */
 .intro{font-size:1.05rem}
@@ -261,6 +405,10 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
   <aside class="side" id="menu">
     <a class="logo" href="#/" aria-label="Tiniebla Studio, inicio"><img src="marca/logo-horizontal-oscuro.svg" alt="Tiniebla Studio" width="140" height="45"></a>
     <nav class="nav" id="nav" aria-label="Secciones"></nav>
+    <div class="sonda" id="sonda" aria-label="Profundidad del descenso">
+      <span class="sonda-tit">Profundidad <b id="sonda-m">-000 m</b></span>
+      <ol id="sonda-niveles"></ol>
+    </div>
     <div class="pie">
       Hecho por <a href="https://github.com/elulikk">elulikk</a><br>
       San Martín de los Andes, Argentina
@@ -286,10 +434,10 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
 (function(){
   var RUBROS=[
     {id:'software',menu:'Software',titulo:'Software',intro:'Sistemas para negocios y herramientas de escritorio y de taller.'},
+    {id:'videos',menu:'Videos',titulo:'Videos',intro:'Videos narrados y animados, hechos con código e IA.'},
     {id:'juegos',menu:'Juegos',titulo:'Juegos',intro:'Para jugar en el navegador o en la compu.'},
     {id:'experimentos',menu:'Experimentos',titulo:'Experimentos',intro:'Pruebas, ideas raras y versiones que quedaron atrás.'},
-    {id:'celular',menu:'Soft para celular',titulo:'Soft para celular',intro:'Apps de Android y tablet, livianas y sin cuenta.'},
-    {id:'videos',menu:'Videos',titulo:'Videos',intro:'Videos narrados y animados, hechos con código e IA.'}
+    {id:'celular',menu:'Soft para celular',titulo:'Soft para celular',intro:'Apps de Android y tablet, livianas y sin cuenta.'}
   ];
   var PRODUCTOS=[
     {id:'magneto',rubro:'software',nombre:'MAGNETO',tipo:'ERP de escritorio',img:'magneto/img/tiendanube-dashboard.webp',href:'magneto/',
@@ -307,7 +455,7 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
       desc:'Editor de mapas mentales de escritorio: pestañas de mapas, editor de nodo con Markdown, plantillas y archivos compatibles con MindWeaver 1.'},
     {id:'inkoverflow',rubro:'software',nombre:'InkOverflow',tipo:'Escritorio, impresoras Epson',img:'inkoverflow/screenshots/resumen.webp',href:'inkoverflow/',
       desc:'Banco de trabajo para EcoTank por USB: almohadillas, limpieza, reseteo de contadores e informe en PDF.'},
-    {id:'visor-enshrouded',rubro:'software',nombre:'Visor de Enshrouded',tipo:'Escritorio, solo lectura',img:'visor-enshrouded/screenshots/cofres-por-base.webp',href:'visor-enshrouded/',
+    {id:'visor-enshrouded',rubro:'juegos',nombre:'Visor de Enshrouded',tipo:'Escritorio, solo lectura',img:'visor-enshrouded/screenshots/cofres-por-base.webp',href:'visor-enshrouded/',
       desc:'Mirá tus partidas de Enshrouded sin tocarlas: personaje, cofres por base, misiones con su nombre real y resumen en PDF.'},
     {id:'mendeleev',rubro:'software',nombre:'Mendeleev',tipo:'Escritorio, Python + Qt',img:'mendeleev/img/tabla-tarjeta.webp',color:'#9b7bff',href:'mendeleev/',
       desc:'Tabla periódica de escritorio: 118 elementos con más de 60 propiedades en español, mapa de calor, comparación y un exportador de tablas para imprimir.'},
@@ -357,13 +505,29 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
   function armarMenu(){
     var h='<ul><li><a href="#/" data-r="">Inicio</a></li>';
     RUBROS.forEach(function(r){
-      h+='<li class="grupo" data-g="'+r.id+'"><a href="'+ruta(r.id)+'" data-r="'+r.id+'">'+esc(r.menu)+'</a><ul>';
-      deRubro(r.id).forEach(function(p){h+='<li><a href="'+ruta(r.id,p.id)+'" data-r="'+r.id+'" data-p="'+p.id+'">'+esc(p.nombre)+'</a></li>'});
+      var ps=deRubro(r.id);
+      h+='<li class="grupo" data-g="'+r.id+'"><a href="'+ruta(r.id)+'" data-r="'+r.id+'">'+esc(r.menu)+'<span class="cuenta" aria-label="'+ps.length+(ps.length===1?' producto':' productos')+'">'+ps.length+'</span></a><ul>';
+      ps.forEach(function(p){h+='<li><a href="'+ruta(r.id,p.id)+'" data-r="'+r.id+'" data-p="'+p.id+'">'+icono(p)+esc(p.nombre)+'</a></li>'});
       h+='</ul></li>';
     });
     h+='</ul>';
     $nav.innerHTML=h;
+    /* sonda de profundidad: un botón por nivel del descenso, vuela hasta ahí */
+    var s='<li><button type="button" data-i="0"><i>0</i>Superficie</button></li>';
+    RUBROS.forEach(function(r,i){s+='<li><button type="button" data-i="'+(i+1)+'"><i>'+ROMANOS[i]+'</i>'+esc(r.menu)+'</button></li>'});
+    s+='<li><button type="button" data-i="'+(RUBROS.length+1)+'"><i>666</i>El fondo</button></li>';
+    document.getElementById('sonda-niveles').innerHTML=s;
   }
+  document.getElementById('sonda-niveles').addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('button');
+    if(b&&window.TN_INFIERNO){window.TN_INFIERNO.ir(+b.getAttribute('data-i'));cerrarMenu()}
+  });
+  /* el nivel que está de frente se marca en el menú lateral y en la sonda */
+  document.addEventListener('tn-nivel',function(e){
+    var rid=e.detail.rubro, i=e.detail.i;
+    Array.prototype.forEach.call($nav.querySelectorAll('.grupo'),function(g){g.classList.toggle('aca',!!rid&&g.getAttribute('data-g')===rid)});
+    Array.prototype.forEach.call(document.querySelectorAll('#sonda-niveles button'),function(b){b.classList.toggle('aca',+b.getAttribute('data-i')===i)});
+  });
   function marcarMenu(r,p){
     Array.prototype.forEach.call($nav.querySelectorAll('a'),function(a){
       var ra=a.getAttribute('data-r'), pa=a.getAttribute('data-p');
@@ -381,7 +545,9 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
     return '<div class="mini tipografico" style="--c:'+p.color+'"><span>'+esc(p.nombre)+'</span></div>';
   }
   var ICONOS=['faraday-lab','magneto','advanced-whatsapp','excelcleaner','erik','erik-kiosco','inkoverflow','nodiscnolive','fixi',
-    'anvil','mapworld','fogata-master','into-the-void','warmachine'];
+    'anvil','mapworld','fogata-master','into-the-void','warmachine',
+    'visor-enshrouded','mendeleev','mindweaver','mindweaver2'];
+  var ROMANOS=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
   function icono(p){
     if(ICONOS.indexOf(p.id)>-1)return '<i class="ico con-img" aria-hidden="true"><img src="marca/iconos/'+p.id+'.webp" alt="" width="28" height="28" loading="lazy"></i>';
     return '<i class="ico" aria-hidden="true" style="--c:'+(p.color||'#4a3f55')+'">'+esc(p.nombre.charAt(0))+'</i>';
@@ -393,12 +559,40 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
     return '<p class="prompt"><b>tiniebla@studio</b>:<i>~'+dir+'</i>$ '+cmd+'<span class="cur" aria-hidden="true"></span></p>';
   }
 
-  function vistaInicio(){
-    var h='<div class="portada"><div>'+prompt('','./tiniebla --start')+'<h1>Tiniebla Studio</h1>'+
+  function portadaHTML(){
+    return '<div class="portada"><div>'+prompt('','./tiniebla --start')+'<h1>Tiniebla Studio</h1>'+
       '<p class="intro">Software hecho en San Martín de los Andes: sistemas para negocios, herramientas de taller, apps de celular y juegos. Cada producto tiene su propia página.</p></div>'+
       '<div class="jefa"><div class="arena"><img src="marca/perra-oscuro.svg" alt="Tiniebla, la perra negra del logo" width="250" height="255"></div>'+
-      '<div class="vida" aria-hidden="true"><span>Tiniebla · jefa final</span><div></div></div></div></div>'+
-      '<div class="pinchos" aria-hidden="true"></div>';
+      '<div class="vida" aria-hidden="true"><span>Tiniebla · jefa final</span><div></div></div></div></div>';
+  }
+  function liProducto(r,p){
+    return '<li><a href="'+ruta(r.id,p.id)+'">'+icono(p)+esc(p.nombre)+'<span>'+esc(p.tipo.split(',')[0])+'</span></a></li>';
+  }
+
+  /* Portada en 3D: un descenso al infierno donde cada rubro es una placa flotando */
+  function vistaDescenso(){
+    var h='<div class="descenso"><div class="escenario"><div class="camara">'+
+      '<canvas class="infierno-fondo" aria-hidden="true"></canvas><div class="mundo">'+
+      '<section class="nivel nivel-portada" data-nombre="Superficie" aria-label="Portada">'+portadaHTML()+
+      '<p class="bajar" aria-hidden="true">scrolleá para descender<b>▼</b></p></section>';
+    RUBROS.forEach(function(r,i){
+      var ps=deRubro(r.id);
+      h+='<section class="nivel" data-rubro="'+r.id+'" data-nombre="Nivel '+ROMANOS[i]+' · '+esc(r.menu)+'" aria-labelledby="niv-'+r.id+'"><div class="placa">'+
+        '<div class="placa-cab"><span class="ruta">Nivel '+ROMANOS[i]+' · ~/'+r.id+'</span><h2 id="niv-'+r.id+'"><a href="'+ruta(r.id)+'">'+esc(r.titulo)+'</a></h2><p>'+esc(r.intro)+'</p></div><ul>';
+      ps.forEach(function(p){h+=liProducto(r,p)});
+      h+='</ul><a class="placa-todo" href="'+ruta(r.id)+'">ver '+(ps.length===1?'el producto':'los '+ps.length)+' con fotos →</a></div></section>';
+    });
+    h+='<section class="nivel nivel-fin" data-nombre="El fondo · -666 m" aria-label="El fondo"><div class="placa fin">'+
+      '<span class="ruta">El fondo · -666 m</span><h2>Llegaste al fondo</h2>'+
+      '<p>Acá abajo se hace todo el software. ¿Querés saber cómo? <a href="#/como-trabajamos">Cómo trabajamos</a>.</p>'+
+      '<button type="button" class="subir">▲ Volver a la superficie</button>'+pieVista()+'</div></section>';
+    h+='</div></div><div class="hud" aria-hidden="true"><span class="hud-prof">-000 m</span><span class="hud-nivel">Superficie</span></div></div></div>';
+    return {html:h,titulo:TITULO+' · Apps, herramientas y juegos',descenso:true};
+  }
+
+  function vistaInicio(){
+    if(window.TN_INFIERNO)return vistaDescenso();
+    var h=portadaHTML()+'<div class="pinchos" aria-hidden="true"></div>';
     h+='<div class="indice">';
     RUBROS.forEach(function(r){
       h+='<section><span class="ruta">~/'+r.id+'</span><h2><a href="'+ruta(r.id)+'">'+esc(r.titulo)+'</a></h2><p>'+esc(r.intro)+'</p><ul>';
@@ -439,6 +633,7 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
   var abierto=null, $marco=null;
   function abrirProyecto(p,sub){
     document.body.classList.add('en-proyecto');
+    document.body.classList.remove('en-infierno');
     var src=srcDe(p,sub);
     if(abierto!==p||!$marco){
       $vista.innerHTML='<div class="proyecto"><div class="barra-proy"></div><iframe class="marco" title="'+esc(p.nombre)+'"></iframe></div>';
@@ -499,8 +694,10 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
     if(partes[0]==='como-trabajamos'){v=vistaPrincipios();rid='como-trabajamos'}
     else if(r){v=vistaRubro(r);rid=r.id}
     else v=vistaInicio();
+    document.body.classList.toggle('en-infierno',!!v.descenso);
     $vista.innerHTML=v.html;
     document.title=v.titulo;
+    if(!v.descenso)Array.prototype.forEach.call($nav.querySelectorAll('.grupo.aca'),function(g){g.classList.remove('aca')});
     marcarMenu(rid,pid);
     cerrarMenu();
     window.scrollTo(0,0);
@@ -517,6 +714,27 @@ body.en-proyecto .vista{max-width:none;padding:0;height:100vh;height:100dvh;posi
   document.getElementById('menu').addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a');
     if(a&&a.getAttribute('href')===location.hash)cerrarMenu();
+  });
+
+  /* ---------- clic estilo Flash en los botones del índice: animación y después navega ---------- */
+  var quieto=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $vista.addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('.subir')){if(window.TN_INFIERNO)window.TN_INFIERNO.ir(0);return}
+    var a=e.target.closest&&e.target.closest(':is(.indice,.placa) li a');
+    if(!a||quieto||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    if(a.classList.contains('pum')){e.preventDefault();return}
+    e.preventDefault();
+    var r=a.getBoundingClientRect(), x=(e.clientX||r.left+r.width/2)-r.left, y=(e.clientY||r.top+r.height/2)-r.top;
+    var o=document.createElement('span');o.className='onda';o.style.left=x+'px';o.style.top=y+'px';a.appendChild(o);
+    for(var i=0;i<10;i++){
+      var c=document.createElement('span'),ang=i/10*Math.PI*2+Math.random()*.4,d=28+Math.random()*34;
+      c.className='chispa';c.style.left=x+'px';c.style.top=y+'px';
+      c.style.setProperty('--dx',Math.cos(ang)*d+'px');c.style.setProperty('--dy',Math.sin(ang)*d*.6+'px');
+      a.appendChild(c);
+    }
+    a.classList.add('pum');
+    var destino=a.getAttribute('href');
+    setTimeout(function(){location.hash=destino},340);
   });
 
   armarMenu();
