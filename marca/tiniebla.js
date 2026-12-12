@@ -68,7 +68,7 @@
     let intro = false;
     if (!embebida) {
       const clave = 'tn-intro:' + location.pathname;
-      try { intro = !sessionStorage.getItem(clave); sessionStorage.setItem(clave, '1'); } catch (e) {}
+      try { intro = !document.documentElement.hasAttribute('data-sin-intro') && !sessionStorage.getItem(clave); sessionStorage.setItem(clave, '1'); } catch (e) {}
     }
     let tapa = null;
     if (intro) { // pantalla negra al instante; fx.js arranca la intro encima

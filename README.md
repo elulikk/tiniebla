@@ -31,6 +31,7 @@ tablet o compu floja no se descarga nada. La intro mide la fluidez: si no llega 
 "no" por 7 días.
 
 Para probar: `?fx=on` fuerza el modo pro, `?fx=off` lo apaga, `?fx=auto` vuelve a detectar.
+Una página con `<html data-sin-intro>` no muestra la intro (la usa MAGNETO).
 
 ## MAGNETO: subpáginas de funciones
 
