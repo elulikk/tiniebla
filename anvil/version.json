@@ -1,0 +1,13 @@
+{
+  "version": "1.8.0",
+  "codename": "Se actualiza sola",
+  "fecha": "12-dic-2026",
+  "apk": "https://github.com/elulikk/tiniebla/releases/download/anvil-v1.8.0/ANVIL-v1.8.0.apk",
+  "sha256": "a9659790f65f10d2f85295b9a578291dcae0c2cde6acce6679675d7bd1128ddc",
+  "tamano": 1177810,
+  "novedades": [
+    "ANVIL busca versiones nuevas y las baja mientras la usás. Cuando está lista aparece «Actualizar ANVIL» en Eventos, con lo que trae.",
+    "Acerca de, en el menú de los tres puntitos: versión, quién la hace y el botón para buscar actualizaciones.",
+    "Si una actualización falla, seguís con la versión que tenías y tus datos no se tocan."
+  ]
+}
