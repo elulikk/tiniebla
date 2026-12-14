@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "codename": "Multimonitor",
+  "fecha": "14-dic-2026",
+  "zip": "https://github.com/elulikk/tiniebla/releases/download/anvil-escritorio-v2.0.0/ANVIL-Escritorio-v2.0.0.zip",
+  "sha256": "18c63bd6f1e212c2422d9bd04a456298d9f95d544e5be74677da3e2cadfd9d0b",
+  "tamano": 74331383,
+  "novedades": [
+    "Pantallas: cada monitor muestra algo distinto. Marcador, orden de salida, planilla, podio, carga de discos, reloj, decisión del juez o espera.",
+    "En vivo desde el celu: lo que marcás en la competencia se ve en los monitores al instante, con el mismo reloj.",
+    "Desde el celu también elegís qué muestra cada monitor, llamás al atleta y mandás mensajes.",
+    "Mientras el celu transmite, personas, eventos y videos se guardan solos en la PC.",
+    "Cualquier pestaña se puede separar en su propia ventana y llevarla a otro monitor.",
+    "Pitidos del reloj en los parlantes de la PC.",
+    "ANVIL Escritorio busca versiones nuevas sola y las deja listas para instalar con un botón.",
+    "Instalador propio: un botón y queda el ícono en el escritorio, sin ser administrador.",
+    "Acerca de y Novedades, arriba a la derecha."
+  ]
+}
