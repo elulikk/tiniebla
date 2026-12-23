@@ -12,6 +12,12 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#0B
 main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;padding:64px 20px;text-align:center}
 h1{margin:0;font-size:clamp(3rem,10vw,5.5rem)}
 p{margin:0;max-width:34ch;text-wrap:balance}
+.obra{display:grid;gap:10px;width:min(340px,100%);font-size:1rem}
+.obra span{display:flex;justify-content:space-between}
+progress{appearance:none;width:100%;height:12px;border:1px solid #6E6675;background:#141218}
+progress::-webkit-progress-bar{background:#141218}
+progress::-webkit-progress-value{background:#E0343F}
+progress::-moz-progress-bar{background:#E0343F}
 .btn{background:#C61F2B;color:#fff;font-weight:700;text-decoration:none;padding:14px 34px}
 .btn:hover{background:#E0343F}
 .btn:focus-visible{outline:2px solid #fff;outline-offset:-5px}
@@ -21,6 +27,7 @@ p{margin:0;max-width:34ch;text-wrap:balance}
 <main>
   <h1>SMA 3D</h1>
   <p>San Martín de los Andes en 3D, para caminar, andar en bici o volar desde el navegador.</p>
+  <label class="obra"><span>Trabajo en progreso <b>5%</b></span><progress max="100" value="5">5%</progress></label>
   <a class="btn" href="https://elulikk.github.io/sma3d/">Abrir SMA 3D</a>
 </main>
 <!--tiniebla-bar--><div class="tn-grano" aria-hidden="true"></div><div class="tn-barra" role="contentinfo" aria-label="Tiniebla Studio"><div class="tn-term"><span><span class="tn-user">tiniebla@studio</span>:<span class="tn-ruta">~/sma3d</span>$</span><a href="../">cd ~ <span class="tn-com"># ver todos los productos</span></a><span class="tn-cursor" aria-hidden="true"></span></div><div class="tn-pie"><img src="../marca/favicon-48.png" alt="" width="22" height="22"><b>Tiniebla Studio</b><i>//</i><span>San Martín de los Andes, Argentina</span><i>\m/</i></div></div><!--/tiniebla-bar--></body>
